@@ -1,81 +1,117 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="SickTv - Ad-Free Android TV and Google TV Launcher with Wireless ADB Debloater" width="100%" />
+
 # SickTv for Android TV & Google TV
 
-A clean, customizable, and lightweight home screen launcher and debloating setup for universal Android TV and Google TV devices.
+**Ad-free, lightweight custom launcher and wireless ADB debloater for Android TV, Google TV, and Fire TV — remove bloatware and install a clean home screen straight from your Android phone, no PC or root required.**
 
-This repository provides the launcher app, mobile companion installer, package management profiles, and setup guides for universal TV devices. Device-specific debloat profiles and package lists are available under [examples/](examples/).
+[![Latest Release](https://img.shields.io/github/v/release/Sayan201/SickTv?style=flat-square&color=ff4d57)](https://github.com/Sayan201/SickTv/releases/latest)
+[![Supported TVs](https://img.shields.io/badge/supported%20TVs-562%20models-1f6feb?style=flat-square)](examples/README.md)
+[![Downloads](https://img.shields.io/github/downloads/Sayan201/SickTv/total?style=flat-square&color=2ea043)](https://github.com/Sayan201/SickTv/releases)
+[![Android 8+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square)](https://github.com/Sayan201/SickTv/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-grey?style=flat-square)](LICENSE)
 
-## The home screen
+[**Download APKs**](https://github.com/Sayan201/SickTv/releases/latest) · [**Supported TVs (562)**](examples/README.md) · [**How to Debloat**](#how-to-debloat-android-tv--google-tv-without-a-pc) · [**Troubleshooting**](docs/TROUBLESHOOTING.md) · [**FAQ**](#frequently-asked-questions-faq)
 
-- **Customizable app slots in the dock (3 to 6 apps per row).** Configurable directly from Launcher Settings, with intelligent focus navigation and wrapping. Long-press an app to open a modern liquid-glass flyout menu to move it left/right or open its App Info.
-- **Bing Daily Wallpaper Engine with rotation fallback.** Automatically fetches Bing's daily picture with adaptive luminance contrast detection for navigation pills, falling back to bundled Unsplash photos ([docs/wallpaper-sources.md](docs/wallpaper-sources.md)) if offline.
-- **Greeting, clock, and weather.** Weather is shown in Celsius using approximate device location and Open-Meteo, with automatic IP-based geolocation fallback.
-- **A wide weather bar below the clock.** Displays live temperature and condition on the left, with local city name and source on the right.
-- **A combined CPU and memory tile.** One translucent button-style tile shows both usage percentages immediately to the left of Inputs.
-- **Liquid-glass Inputs, Wi-Fi, and Settings pills.**
-  - **Inputs flyout:** Smooth glass panel showing all active TV input sources.
-  - **Settings flyout:** 2-option menu offering quick access to **System Settings** and **Launcher Settings**.
-  - **GitHub Update Checker:** Checks GitHub Releases for new updates and highlights the Settings pill and Launcher Settings with a notification dot badge.
-- **Launcher Settings:**
-  - Choose dock row column count (3, 4, 5, or 6 apps per row).
-  - Configurable screensaver idle timer (3 min, 5 min, 10 min, 15 min, or Never).
-  - 1-tap screensaver preview and shortcut to TV Screensaver settings.
-  - In-app GitHub release update check and download.
-- **Standby mode & Ambient Screensaver.** Fixed direct-to-sleep issues with official Android TV `dream_info` metadata, `FLAG_KEEP_SCREEN_ON`, and an in-app idle timeout fallback that displays yesterday's Bing daily photo with bottom-left clock and soft contrast scrim.
-- **Remote navigation.** Seamless directional navigation across dock and app rows with focus preservation.
+</div>
 
-The launcher is the native Android app in the `launcher` folder, with application ID `com.sayan.tvhome`.
+---
 
-## Device debloat and package profiles
+SickTv replaces ad-heavy stock TV home screens with a fast, minimal, liquid-glass Android TV launcher (`com.sayan.tvhome`) and pairs it with **SickTv Companion** (`app.sicktv`), a phone app that discovers your TV over Wi-Fi, safely disables bloatware and telemetry using reversible `pm disable-user` commands, and manages launchers over wireless ADB.
 
-Device-specific debloat lists and package records are documented in [examples/](examples/):
+## Before vs After
 
-- `debloat.txt` lists bloatware packages safe to disable for user 0 across 90+ TV models and streaming devices.
-- The debloat workflow uses Android's `pm disable-user` command; it does not uninstall packages, making changes safe and reversible.
-- The **SickTv** companion app reads these curated lists and enables 1-tap debloating directly from your mobile phone.
+![Side-by-side comparison of cluttered stock Android TV home screen versus clean ad-free SickTv launcher](docs/stock-vs-new-side.jpg)
 
-## Install on the TV with SickTv Companion
+## Key Features
 
-The companion mobile app **SickTv** (`app.sicktv`) runs directly on your Android phone to discover your TV, debloat it, and manage launchers over wireless ADB without needing a computer or command-line scripts.
+### SickTv Launcher (`com.sayan.tvhome`) — for Android TV & Google TV
+- **Clean, ad-free home screen:** Zero sponsored rows, banners, or recommendation clutter — just your apps in a customizable 3-to-6-column dock with smooth D-pad focus and long-press move/App Info menu.
+- **Bing Daily Wallpaper Engine:** Automatically loads Bing's daily photo with adaptive light/dark pill contrast and bundled offline fallback photos ([wallpaper credits](docs/wallpaper-sources.md)).
+- **Live weather, greeting, and clock:** Celsius weather bar using approximate location or IP geolocation via Open-Meteo.
+- **Interactive CPU & Memory tile with Hybrid Clear Cache:** Shows live CPU and RAM usage beside Inputs. Select it to clear caches (runs `pm trim-caches 999G` over local loopback ADB `127.0.0.1:5555` when enabled, clears launcher cache, and reclaims idle background RAM) or long-press to open TV Storage settings.
+- **Liquid-glass top controls:** Acrylic dropdown menus for TV **Inputs** (HDMI/AV/tuner), **Wi-Fi** networks, and **Settings** (System Settings, Launcher Settings, and GitHub update check with notification badge).
+- **Ambient screensaver & standby mode:** Configurable idle timer (3, 5, 10, 15 min, or Never) with yesterday's Bing photo and a soft-scrim clock using `DreamService` metadata and `FLAG_KEEP_SCREEN_ON`.
 
-### Features of SickTv Companion:
-- **Wireless ADB Discovery & Pairing:** Automatically finds Android TVs on your local Wi-Fi network and connects seamlessly.
-- **1-Click Curated Debloating:** Safely disables manufacturer bloatware, telemetry, and background services for over 90+ TV models.
-- **Launcher Manager & Catalog:**
-  - **SickTv Launcher** (`com.sayan.tvhome`) as the primary recommended launcher with direct 1-tap install and updates.
-  - Catalog of popular third-party launchers (CleanYourTv, Projectivy Launcher, FLauncher, AT4K Launcher, Monet Launcher).
-  - **Restore Stock Home:** 1-tap restore option to safely re-enable the factory default home screen that came with your TV at any time.
+| Clean Home Screen | TV Inputs Menu | Ambient Clock Screensaver |
+| :---: | :---: | :---: |
+| ![SickTv Launcher clean home screen with daily wallpaper, weather bar, CPU/RAM tile, and custom app dock](docs/new-home.jpg) | ![SickTv liquid-glass TV Inputs dropdown showing HDMI and AV sources](docs/inputs-menu.jpg) | ![SickTv ambient clock screensaver over Bing daily photo](docs/clock-screensaver.png) |
 
-### How to use SickTv:
-1. Ensure your phone and Android TV are connected to the same Wi-Fi network.
-2. Enable **Network Debugging** (or **Wireless Debugging** on Android 11+) in your TV's Developer options.
-3. Open **SickTv** on your phone. It automatically scans your local network and discovers your TV.
-4. Select your TV, review the debloat list for your model, and tap to disable bloatware.
-5. In the launcher tab, select **SickTv Launcher** to automatically install and set it as your default home screen (or choose **Restore Stock Home** if you ever wish to return to the factory launcher).
+### SickTv Companion (`app.sicktv`) — for Android Phones
+- **No PC, no root, no command line:** Automatically discovers Android TV and Google TV devices on your local Wi-Fi and connects via wireless ADB (pairing supported on Android 11+).
+- **1-tap reversible debloating:** Disables manufacturer bloatware, telemetry, ACR tracking, and background junk safely for user `0` using curated profiles covering **562 TV models**.
+- **Built-in Launcher Manager:** Install and switch between **SickTv Launcher**, CleanYourTv, Projectivy Launcher, FLauncher, AT4K Launcher, and Monet Launcher — or tap **Restore Stock Home** to revert at any time.
+- **Unified Apps, Files & Tweaks workspace:** Sideload APKs, browse/manage running and built-in TV apps, transfer files, clear all TV app caches, and control your TV with the built-in remote.
+- **AGSL Liquid Glass UI:** Refractive crystal lower navigation capsule with velocity jelly physics and selectable wallpapers (Cosmic Nebula, Zangetsu Obsidian, Deep Aurora).
 
-## Downloads & GitHub Releases
+## Supported Smart TVs & Streaming Devices (562 Models)
 
-Every push to `main` and release tag automatically builds, signs, and publishes the 2 official APK packages to the repository's [GitHub Releases](https://github.com/Sayan201/SickTv/releases):
+Curated, community-tested debloat profiles synced from [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) are available in [**examples/**](examples/README.md) and loaded automatically by SickTv Companion:
 
-- **`launcher.apk`**: SickTv Launcher for Android TV (`com.sayan.tvhome`).
-- **`sicktv-companion.apk`**: SickTv Companion app for Android phones (`app.sicktv`).
+- **Google & NVIDIA:** Chromecast with Google TV (4K & HD), Google TV Streamer 4K, NVIDIA Shield TV & Shield TV Pro, onn. 4K Streaming Box
+- **Major TV Brands:** Sony Bravia, TCL, Xiaomi / Redmi (Mi TV & Mi Box S), Hisense, Philips, Samsung/Tizen-free Android TV OEMs, Haier, Skyworth / Coocaa, Toshiba, Sharp, JVC, Acer, Thomson, BenQ, CHiQ, Metz, OnePlus, Realme
+- **Amazon Fire TV** *(debloat only — Fire OS locks Home):* Fire TV Stick 4K / 4K Max / Lite / 3rd Gen and Fire TV Omni / 4K smart TVs
+- **Projectors & Streaming Boxes:** Anker Nebula, XGIMI, Epson, Formovie, Dangbei, Wanbo, Homatics, Mecool, RockTek, Formuler
 
-## Useful files
+Don't see your exact model? Browse the full index in [examples/README.md](examples/README.md) — SickTv also matches profiles by manufacturer so you can review and safely customize packages manually.
 
-| Path | Purpose |
-|---|---|
-| [launcher/](launcher/) | Android TV launcher source and build scripts |
-| [launcher/companion/](launcher/companion/) | SickTv mobile companion source and device catalog |
-| [tools/](tools/) | ADB connection and package disable/restore utilities |
-| [Device profiles](examples/) | Curated package debloat inventories and device notes |
-| [Wallpaper credits](docs/wallpaper-sources.md) | Sources and credits for Microsoft Bing Daily Wallpaper Engine and offline photos |
-| [config.xml](launcher/app/src/main/res/values/config.xml) | Launcher defaults and settings |
+## How to Debloat Android TV & Google TV Without a PC
 
-## Privacy and safety
+1. Connect your **Android phone** and your **TV** to the same Wi-Fi network.
+2. On the TV, open **Settings → System → About**, tap **Build** 7 times to unlock Developer options, then enable **Network Debugging** (or **Wireless Debugging** on Android 11+).
+3. Download and install **`sicktv-companion.apk`** on your phone from [GitHub Releases](https://github.com/Sayan201/SickTv/releases/latest).
+4. Open **SickTv**, select your discovered TV (enter the pairing code if prompted on Android 11+), and review the curated debloat list for your model to disable unwanted bloatware.
+5. Open the **Launcher** tab and tap **SickTv Launcher** to install and set it as your default home screen (or tap **Restore Stock Home** whenever you want to return to the factory launcher).
+6. Turn off Network/Wireless Debugging when you finish setup (unless you want the launcher's CPU/MEM tile to run local `pm trim-caches` on port `5555`).
 
-This repository contains no private Wi-Fi credentials, personal account data, or private signing keys. Review the device profile in [examples/](examples/) before disabling packages on your TV.
+## Downloads (GitHub Releases)
 
-When setup is finished, turn off Network/ADB debugging in your TV's Developer options and revoke debugging authorizations you no longer need. The launcher itself continues to work normally without ADB.
+Every release tag automatically builds, signs, and publishes two official APKs on [GitHub Releases](https://github.com/Sayan201/SickTv/releases/latest):
 
-## Project origin
+| File | App | Package ID | Target |
+| :--- | :--- | :--- | :--- |
+| **`launcher.apk`** | SickTv Launcher | `com.sayan.tvhome` | Android TV & Google TV (Android 8.0+) |
+| **`sicktv-companion.apk`** | SickTv Companion | `app.sicktv` | Android phones (Android 8.0+) |
 
-This project is based on [CleanYourTV by Gathin23](https://github.com/Gathin23/cleanyourtv), which is licensed under MIT. The launcher foundation and its license remain here; this repository expands it into a universal Android TV & Google TV home screen with the SickTv companion installer. See [LICENSE](LICENSE).
+## Frequently Asked Questions (FAQ)
+
+### How do I remove ads and bloatware from Android TV or Google TV without a PC?
+Install `sicktv-companion.apk` on your Android phone, connect it to your TV over local Wi-Fi using wireless ADB, pick your TV's curated debloat profile (562 models supported), and optionally install SickTv Launcher to replace the ad-supported home screen.
+
+### Is debloating with SickTv safe and reversible?
+Yes. SickTv uses Android's `pm disable-user --user 0` command instead of uninstalling system apps. Every disabled app stays intact and can be re-enabled at any time from SickTv Companion or via `tools/recovery.py`.
+
+### Can I restore my stock Android TV launcher later?
+Yes. Open SickTv Companion, go to the **Launcher** tab, and tap **Restore Stock Home** to re-enable your TV's factory launcher and switch back.
+
+### Does SickTv work on Amazon Fire TV Sticks?
+Debloating works across Fire OS 6, 7, and 8 devices (telemetry, ads, shopping, ACR, and preloaded bloatware). Fire OS prevents replacing the default Home launcher, so Fire TV profiles are debloat-only.
+
+### How does the CPU/MEM tile Clear All Cache feature work?
+Clicking the CPU/MEM tile attempts to run `pm trim-caches 999G` across all apps via local loopback ADB (`127.0.0.1:5555`) when TCP ADB is enabled and authorized once. If port `5555` is closed or declined, it gracefully falls back to clearing the launcher's own cache and reclaiming idle background RAM. Holding (long-pressing) the tile opens TV Storage settings.
+
+### Does SickTv require root access?
+No. Neither SickTv Launcher nor SickTv Companion requires root access.
+
+## Repository Structure & Docs
+
+| Path | Description |
+| :--- | :--- |
+| [launcher/](launcher/) | SickTv Launcher Android TV app source (`com.sayan.tvhome`) |
+| [launcher/companion/](launcher/companion/) | SickTv Companion mobile app source (`app.sicktv`) and JSON device catalog |
+| [examples/](examples/README.md) | 562 curated TV and streaming box debloat profiles |
+| [tools/](tools/) | ADB utilities, recovery helper, and upstream device sync script |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common Android TV, Google TV, and Fire TV fixes |
+| [docs/REMOTE.md](docs/REMOTE.md) | Remote button mapping and navigation notes |
+| [docs/app-library.md](docs/app-library.md) | App library guide |
+| [docs/wallpaper-sources.md](docs/wallpaper-sources.md) | Bing Daily Wallpaper and offline photo credits |
+| [RELEASE_NOTES.md](RELEASE_NOTES.md) | Latest release changelog |
+
+## Privacy & Security
+
+SickTv contains no ads, no analytics, no private Wi-Fi credentials, and no bundled signing keys. Debloat lists are transparent plain text files under [examples/](examples/). Once setup is complete, disable Network/Wireless Debugging in your TV's Developer options and revoke any authorizations you no longer need. See [SECURITY.md](SECURITY.md) to report vulnerabilities.
+
+## Credits & License
+
+SickTv builds upon [CleanYourTV by Gathin23](https://github.com/Gathin23/cleanyourtv) (MIT License) and expands it with a customizable universal Android TV / Google TV launcher and the SickTv Companion mobile app. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md).
