@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/banner.png" alt="SickTv - Clean, ad-free Android TV and Google TV launcher and wireless ADB debloater" width="100%" />
+
 # SickTv for Android TV & Google TV
 
 **Ad-free, lightweight custom launcher and wireless ADB debloater for Android TV, Google TV, and Fire TV — remove bloatware and install a clean home screen straight from your Android phone, no PC or root required.**
