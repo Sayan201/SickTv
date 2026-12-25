@@ -88,6 +88,31 @@
       ]
     },
     {
+      "title": "HD / PS7717.5746N unit has these off; uncomment to opt in",
+      "packages": [
+        {
+          "pkg": "com.amazon.neodelegate",
+          "optional": true,
+          "note": "Neo telemetry delegate (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.neopactservice",
+          "optional": true,
+          "note": "Neo telemetry pact service (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.device_remote_config_sync_service",
+          "optional": true,
+          "note": "remote config sync (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dpcclient",
+          "optional": true,
+          "note": "device policy/provisioning client (HD / PS7717.5746N, Spain)"
+        }
+      ]
+    },
+    {
       "title": "Ads, sponsored rows, recommendations, promos, shopping",
       "packages": [
         {
@@ -149,6 +174,16 @@
       ]
     },
     {
+      "title": "HD / PS7717.5746N unit has these off; uncomment to opt in",
+      "packages": [
+        {
+          "pkg": "com.amazon.tv.notificationcenter",
+          "optional": true,
+          "note": "notification center UI (HD / PS7717.5746N, Spain)"
+        }
+      ]
+    },
+    {
       "title": "Preloaded Amazon apps and setup helpers (personal choice)",
       "packages": [
         {
@@ -200,6 +235,86 @@
       ]
     },
     {
+      "title": "HD / PS7717.5746N unit has these off; uncomment to opt in",
+      "packages": [
+        {
+          "pkg": "com.amazon.fireos.cirruscloud",
+          "optional": true,
+          "note": "Cirrus cloud sync (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.sync.provider.ipc",
+          "optional": true,
+          "note": "account sync IPC provider (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.alta.h2clientservice",
+          "optional": true,
+          "note": "Alta HTTP/2 client service (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.communication.discovery",
+          "optional": true,
+          "note": "device communication discovery (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.csm.htmlruntime",
+          "optional": true,
+          "note": "CSM HTML runtime (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.recess",
+          "optional": true,
+          "note": "idle/recess helper (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.rtcsessioncontroller",
+          "optional": true,
+          "note": "RTC session controller (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.spiderpork",
+          "optional": true,
+          "note": "Amazon device helper (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dummy.alarmclock",
+          "optional": true,
+          "note": "unused dummy placeholder (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dummy.calendar",
+          "optional": true,
+          "note": "unused dummy placeholder (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dummy.contacts",
+          "optional": true,
+          "note": "unused dummy placeholder (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dummy.gallery",
+          "optional": true,
+          "note": "unused dummy placeholder (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dummy.music",
+          "optional": true,
+          "note": "unused dummy placeholder (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.amazon.dummy.settings",
+          "optional": true,
+          "note": "unused dummy placeholder (HD / PS7717.5746N, Spain)"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "optional": true,
+          "note": "Android print spooler, unused on a stick (HD / PS7717.5746N, Spain)"
+        }
+      ]
+    },
+    {
       "title": "Alexa extras (voice search on the remote mic keeps working with all of these off)",
       "packages": [
         {
@@ -239,11 +354,56 @@
           "note": "Alexa hints/cues providers (HintsProvider, InstaHintsProvider), ~44 MB resident"
         }
       ]
+    },
+    {
+      "title": "Voice search / remote mic & Spotify-for-Alexa (also disabled on HD / PS7717.5746N, Spain; breaks voice search if disabled)",
+      "packages": [
+        {
+          "pkg": "com.amazon.alexa.datastore.app",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.alexadirectivebrokerservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.aria",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.cardinal",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.firetv.androidskillconnectioncapability",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.spotify.mediabrowserservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.tcomm.jackson",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.vizzini.ftvcds",
+          "optional": true
+        },
+        {
+          "pkg": "com.ivona.orchestrator",
+          "optional": true
+        },
+        {
+          "pkg": "com.ivona.tts.oem",
+          "optional": true
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/amazon-fire-tv-stick-lite-2020/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

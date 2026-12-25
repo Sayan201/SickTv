@@ -309,11 +309,66 @@
           "note": "Rakuten TV"
         }
       ]
+    },
+    {
+      "title": "Also disabled on that set, beyond this list. Uncomment what you want too:",
+      "packages": [
+        {
+          "pkg": "org.droidtv.oemtabprovider",
+          "optional": true,
+          "note": "\"Philips\" promo tab of the Google TV home; nothing to show once launcherx is off"
+        },
+        {
+          "pkg": "org.droidtv.ipcontrol",
+          "optional": true,
+          "note": "LAN control of volume and Ambilight; JointSpace (1925/1926) is org.droidtv.xtv. Keep it for Home Assistant"
+        },
+        {
+          "pkg": "fr.m6.m6replay",
+          "optional": true,
+          "note": "M6+"
+        },
+        {
+          "pkg": "fr.tf1.mytf1",
+          "optional": true,
+          "note": "TF1+"
+        },
+        {
+          "pkg": "tv.arte.plus7",
+          "optional": true,
+          "note": "ARTE"
+        },
+        {
+          "pkg": "com.plexapp.android",
+          "optional": true,
+          "note": "Plex"
+        },
+        {
+          "pkg": "com.spotify.tv.android",
+          "optional": true,
+          "note": "Spotify"
+        },
+        {
+          "pkg": "com.nousguide.android.rbtv",
+          "optional": true,
+          "note": "Red Bull TV"
+        }
+      ]
+    },
+    {
+      "title": "Also disabled on that set, beyond this list. Uncomment it if you don't use it:",
+      "packages": [
+        {
+          "pkg": "com.tpv.moments",
+          "optional": true,
+          "note": "Philips Moments: phone photos to the TV by QR code or PIN"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/philips-google-tv-ta1/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

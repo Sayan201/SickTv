@@ -3,8 +3,8 @@
   "id": "tcl-g10-google-tv",
   "name": "TCL 55\" 4K Google TV",
   "tested": {
-    "os": "Android 12",
-    "sdk": null,
+    "os": "Google TV 12 and 14",
+    "sdk": 31,
     "build": "STT2.230203.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
@@ -19,7 +19,7 @@
         },
         {
           "pkg": "com.tcl.channelplus",
-          "note": "TCL Live FAST channels, also removes them from Live TV"
+          "note": "TCL Live FAST channels, also removes them from Live TV; see quirks"
         },
         {
           "pkg": "com.tcl.tv.tclhome_passive",
@@ -87,7 +87,8 @@
         },
         {
           "pkg": "com.google.android.tv.remote.service",
-          "note": "Google TV phone-app remote"
+          "optional": true,
+          "note": "phone-app remote, and the remote mic's bridge: see quirks above"
         }
       ]
     },
@@ -95,9 +96,67 @@
       "title": "Optional: uncomment what you don't use",
       "packages": [
         {
-          "pkg": "com.tcl.airplay2",
-          "note": "AirPlay, together with the next line",
+          "pkg": "tv.samba.ssm.ui",
+          "optional": true,
+          "note": "Samba TV ACR viewing tracking"
+        },
+        {
+          "pkg": "com.tcl.ttvs",
+          "optional": true,
+          "note": "TCL analytics; re-enable if firmware updates stop arriving"
+        },
+        {
+          "pkg": "com.tcl.logkit",
+          "optional": true,
+          "note": "log capture and upload"
+        },
+        {
+          "pkg": "com.tcl.waterfall.overseas",
+          "optional": true,
+          "note": "TCL Channel / content feed on the 43P69K"
+        },
+        {
+          "pkg": "com.tcl.guard",
+          "optional": true,
+          "note": "TGuard memory cleaner"
+        },
+        {
+          "pkg": "com.tcl.magiconnectfree",
+          "optional": true,
+          "note": "MagiConnect phone-to-TV app"
+        },
+        {
+          "pkg": "com.tcl.messagebox",
           "optional": true
+        },
+        {
+          "pkg": "com.tcl.usercenter",
+          "optional": true,
+          "note": "TCL account prompts"
+        },
+        {
+          "pkg": "com.tcl.useragreement",
+          "optional": true,
+          "note": "TCL EULA screen, only needed during setup"
+        },
+        {
+          "pkg": "com.tcl.smartalexa",
+          "optional": true,
+          "note": "Works with Alexa"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "optional": true,
+          "note": "Google TV movies and shows"
+        },
+        {
+          "pkg": "com.tcl.airplay2",
+          "optional": true,
+          "note": "AirPlay, together with the next line"
         },
         {
           "pkg": "com.realtek.airplay2",
@@ -105,8 +164,8 @@
         },
         {
           "pkg": "com.netflix.ninja",
-          "note": "Netflix, together with the next line",
-          "optional": true
+          "optional": true,
+          "note": "Netflix, together with the next line"
         },
         {
           "pkg": "com.netflix.tokenmanager",
@@ -114,12 +173,187 @@
         },
         {
           "pkg": "com.amazon.amazonvideo.livingroom",
-          "note": "Prime Video",
-          "optional": true
+          "optional": true,
+          "note": "Prime Video"
         },
         {
           "pkg": "com.google.android.youtube.tv",
           "optional": true
+        }
+      ]
+    },
+    {
+      "title": "Disabled on the India 55Q6CS (by the owner's choice for the apps):",
+      "packages": [
+        {
+          "pkg": "com.tcl.messagebox",
+          "optional": true,
+          "note": "TCL push messages"
+        },
+        {
+          "pkg": "com.tcl.t_solo",
+          "optional": true,
+          "note": "T-Solo \"listen alone\": TV sound to Bluetooth headphones"
+        },
+        {
+          "pkg": "com.tcl.smartalexa",
+          "optional": true,
+          "note": "Alexa integration"
+        },
+        {
+          "pkg": "com.tcl.hearaid",
+          "optional": true,
+          "note": "hearing-aid audio app"
+        },
+        {
+          "pkg": "com.tcl.browser",
+          "optional": true,
+          "note": "TCL web browser"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "optional": true,
+          "note": "Google TV / Play Movies storefront"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true,
+          "note": "Play Games"
+        }
+      ]
+    },
+    {
+      "title": "Off on the US S551G for one session so far (uncomment what you don't use):",
+      "packages": [
+        {
+          "pkg": "com.tcl.android.webview",
+          "optional": true,
+          "note": "TCL's own WebView; Google's stays on"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "partner setup at first boot"
+        },
+        {
+          "pkg": "com.google.android.onetimeinitializer",
+          "optional": true,
+          "note": "one-time setup at first boot"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
+          "optional": true,
+          "note": "Google Calendar sync"
+        }
+      ]
+    },
+    {
+      "title": "Off on the 55C69B unit (France); this set has them off, uncomment if you don't use them:",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant"
+        },
+        {
+          "pkg": "fr.francetv.pluzz",
+          "optional": true,
+          "note": "France TV"
+        },
+        {
+          "pkg": "fr.tf1.mytf1",
+          "optional": true,
+          "note": "TF1+"
+        },
+        {
+          "pkg": "fr.m6.m6replay",
+          "optional": true,
+          "note": "M6+"
+        },
+        {
+          "pkg": "tv.wuaki.apptv",
+          "optional": true,
+          "note": "Rakuten TV"
+        }
+      ]
+    },
+    {
+      "title": "disabled the optional streaming lines above, then re-enabled Peacock, Paramount+ and Prime Video):",
+      "packages": [
+        {
+          "pkg": "com.tcl.hotelmenu",
+          "optional": true,
+          "note": "hotel-mode portal"
+        },
+        {
+          "pkg": "com.roku.web.trc",
+          "optional": true,
+          "note": "Roku ad-engagement SDK left on this TCL"
+        },
+        {
+          "pkg": "com.hulu.livingroomplus",
+          "optional": true,
+          "note": "Hulu"
+        },
+        {
+          "pkg": "com.disney.disneyplus",
+          "optional": true,
+          "note": "Disney+"
+        },
+        {
+          "pkg": "com.peacocktv.peacockandroid",
+          "optional": true,
+          "note": "Peacock"
+        },
+        {
+          "pkg": "com.cbs.ott",
+          "optional": true,
+          "note": "Paramount+"
+        },
+        {
+          "pkg": "com.wbd.stream",
+          "optional": true,
+          "note": "Max"
+        },
+        {
+          "pkg": "com.tubitv",
+          "optional": true,
+          "note": "Tubi"
+        },
+        {
+          "pkg": "tv.pluto.android",
+          "optional": true,
+          "note": "Pluto TV"
+        },
+        {
+          "pkg": "com.spotify.tv.android",
+          "optional": true,
+          "note": "Spotify"
+        },
+        {
+          "pkg": "com.fox.foxone",
+          "optional": true,
+          "note": "FOX ONE"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvunplugged",
+          "optional": true,
+          "note": "YouTube TV, the live service"
+        }
+      ]
+    },
+    {
+      "title": "Off on the Italian 55C61KS (uncomment if you don't mirror a phone or PC with Miracast):",
+      "packages": [
+        {
+          "pkg": "com.tcl.miracast",
+          "optional": true,
+          "note": "Miracast screen mirroring"
         }
       ]
     }
@@ -127,6 +361,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-g10-google-tv/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

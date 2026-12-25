@@ -3,7 +3,7 @@
   "id": "tcl-g07-google-tv",
   "name": "TCL Smart TV",
   "tested": {
-    "os": "Android 11",
+    "os": "Google TV 11",
     "sdk": 30,
     "build": "RP1A.200622.001"
   },
@@ -11,7 +11,7 @@
   "keep": [],
   "groups": [
     {
-      "title": "1. Telemetry and analytics",
+      "title": "com.tcl.settings, com.tcl.system.server, com.tcl.providers.config, com.tcl.initsetup, com.tcl.factory.view,",
       "packages": [
         {
           "pkg": "com.tcl.ttvs",
@@ -33,19 +33,14 @@
         },
         {
           "pkg": "com.google.android.onetimeinitializer"
-        }
-      ]
-    },
-    {
-      "title": "2. Content and ad services",
-      "packages": [
+        },
         {
           "pkg": "com.tcl.waterfall.overseas",
           "note": "content \"waterfall\" recommendations"
         },
         {
           "pkg": "com.tcl.channelplus",
-          "note": "TCL Live FAST channels (a TV input)"
+          "note": "TCL Live FAST channels (a TV input); without it they stay listed, unplayable"
         },
         {
           "pkg": "com.tcl.dashboard",
@@ -60,12 +55,16 @@
           "note": "pushed messages and promos"
         },
         {
+          "pkg": "com.tcl.notereminder",
+          "note": "reminders fed by the message box (already off on AR20; re-enabled at boot on AR07, hide in config.xml)"
+        },
+        {
           "pkg": "com.tcl.tv.tclhome_passive",
           "note": "TCL home content, starts at boot"
         },
         {
           "pkg": "com.tcl.usercenter",
-          "note": "TCL account"
+          "note": "TCL account (re-enabled at boot on AR07, hide in config.xml)"
         },
         {
           "pkg": "com.tcl.esticker",
@@ -78,12 +77,7 @@
         {
           "pkg": "android.autoinstalls.config.google.gtvpai",
           "note": "partner app auto-installs"
-        }
-      ]
-    },
-    {
-      "title": "3. Background services (off by choice)",
-      "packages": [
+        },
         {
           "pkg": "com.tcl.MultiScreenInteraction_TV",
           "note": "MagiConnect"
@@ -131,6 +125,10 @@
           "pkg": "com.google.android.play.games"
         },
         {
+          "pkg": "com.google.android.videos",
+          "note": "Google TV / Play Movies storefront (already off on AR20, enabled on AR07)"
+        },
+        {
           "pkg": "com.tcl.ui_mediaCenter",
           "note": "USB media player"
         },
@@ -140,6 +138,41 @@
         {
           "pkg": "com.iqiyi.i18n.tv",
           "note": "partner auto-install"
+        }
+      ]
+    },
+    {
+      "title": "uncomment any you do not use:",
+      "packages": [
+        {
+          "pkg": "com.globo.globotv",
+          "optional": true,
+          "note": "Globoplay (check.py reported not installed after reboot on AR07)"
+        },
+        {
+          "pkg": "com.mercadolibre.android.mplay_tv",
+          "optional": true,
+          "note": "Mercado Play"
+        },
+        {
+          "pkg": "br.com.sbt.mais",
+          "optional": true,
+          "note": "+SBT"
+        },
+        {
+          "pkg": "br.com.claro.now.smarttvclient",
+          "optional": true,
+          "note": "Claro tv+"
+        },
+        {
+          "pkg": "com.cbs.ca",
+          "optional": true,
+          "note": "Paramount+"
+        },
+        {
+          "pkg": "tv.pluto.android",
+          "optional": true,
+          "note": "Pluto TV"
         }
       ]
     },
@@ -159,6 +192,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-g07-google-tv/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

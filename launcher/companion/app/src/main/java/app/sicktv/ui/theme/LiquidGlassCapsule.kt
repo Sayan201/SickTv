@@ -1,0 +1,901 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package app.sicktv.ui.theme
+
+import android.graphics.RenderEffect
+import android.graphics.RuntimeShader
+import android.graphics.Shader
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+/**
+ * Real AGSL Liquid Glass Refraction Shader (Android 13+ / API 33+)
+ * Ported from NexText's lower capsule (`LiquidGlassNavBottomBar`):
+ * - Rounded-capsule SDF edge bending (Snell's Law refraction)
+ * - Sub-pixel 4-tap anti-aliasing preventing moire/dashed artifacts
+ * - `uFrost` drives a 12-tap golden-angle disc blur + subtle milky film
+ * - Color saturation boost (1.15 / 1.08)
+ * - Bottom-weighted body shading for 3D depth
+ * - Double-band specular bevel + Fresnel glow scaled by `uRim`
+ */
+private const val LIQUID_GLASS_REFRACTION_AGSL = """
+uniform shader contents;
+uniform float2 uSize;
+uniform float uRadius;
+uniform float4 uAccent;
+uniform float uExpand;
+uniform float uFrost;
+uniform float uRim;
+// 0 = crystal bead (circle button), 1 = flat pane of glass (nav droplet).
+uniform float uFlat;
+// Rim ink: white on dark backgrounds, dark slate on light surfaces.
+uniform float4 uInk;
+
+float sdRoundedBox(float2 p, float2 b, float r) {
+    float2 q = abs(p) - b + float2(r);
+    return min(max(q.x, q.y), 0.0) + length(max(q, float2(0.0))) - r;
+}
+
+half4 main(float2 fragCoord) {
+    float2 halfSize = uSize * 0.5;
+    float2 p = fragCoord - halfSize;
+    float r = min(uRadius, min(halfSize.x, halfSize.y));
+    float d = sdRoundedBox(p, halfSize, r);
+
+    if (d > 0.0) {
+        return half4(0.0);
+    }
+
+    float2 eps = float2(1.5, 0.0);
+    float2 grad = float2(
+        sdRoundedBox(p + eps.xy, halfSize, r) - sdRoundedBox(p - eps.xy, halfSize, r),
+        sdRoundedBox(p + eps.yx, halfSize, r) - sdRoundedBox(p - eps.yx, halfSize, r)
+    );
+    float gradLen = length(grad);
+    float2 n = gradLen > 1e-4 ? (grad / gradLen) : float2(0.0, -1.0);
+
+    float distIn = -d;
+    float frost = clamp(uFrost, 0.0, 1.0);
+    float expandP = clamp(uExpand, 0.0, 1.0);
+    float flatness = clamp(uFlat, 0.0, 1.0);
+    float thickness = mix(28.0 + 8.0 * expandP, 22.0 + 8.0 * expandP, flatness);
+    float edgeRatio = clamp(distIn / thickness, 0.0, 1.0);
+
+    // Snell's Law bending concentrated in the curved rim so the capsule edges
+    // visibly bend & wrap around the top/bottom of the popped-out glass slab.
+    float bendFactor = pow(1.0 - edgeRatio, 2.2);
+    float bendAmount = bendFactor * mix(26.0 + 20.0 * expandP, 20.0 + 16.0 * expandP, flatness);
+    float2 lo = float2(1.0);
+    float2 hi = uSize - float2(1.0);
+    float2 refractCoord = clamp(fragCoord - n * bendAmount, lo, hi);
+
+    // Sub-pixel 4-tap anti-aliasing at refractCoord prevents thin dividers
+    // from aliasing into dashed lines during refraction or low-tap frost.
+    half4 cBase = (
+        contents.eval(refractCoord) +
+        contents.eval(clamp(refractCoord + float2(0.85, 0.85), lo, hi)) +
+        contents.eval(clamp(refractCoord + float2(-0.85, 0.85), lo, hi)) +
+        contents.eval(clamp(refractCoord + float2(0.0, -1.0), lo, hi))
+    ) * 0.25;
+
+    // Frost body: 12-tap golden-angle disc, radius grows with uFrost
+    half4 acc = cBase;
+    float taps = 1.0;
+    if (frost > 0.02) {
+        float radius = 1.5 + 10.0 * frost;
+        for (int i = 0; i < 12; i++) {
+            float fi = float(i);
+            float ang = fi * 2.39996323;
+            float rr = radius * sqrt((fi + 0.5) / 12.0);
+            float2 off = float2(cos(ang), sin(ang)) * rr;
+            acc += contents.eval(clamp(refractCoord + off, lo, hi));
+            taps += 1.0;
+        }
+    }
+    float3 rgb = (acc / taps).rgb;
+
+    // Rim-only optical softness
+    float rimBlur = 2.0 * (1.0 - edgeRatio) * (1.0 - 0.5 * frost);
+    if (rimBlur > 0.35) {
+        half4 c1 = contents.eval(clamp(refractCoord + float2(rimBlur, 0.0), lo, hi));
+        half4 c2 = contents.eval(clamp(refractCoord - float2(rimBlur, 0.0), lo, hi));
+        half4 c3 = contents.eval(clamp(refractCoord + float2(0.0, rimBlur), lo, hi));
+        half4 c4 = contents.eval(clamp(refractCoord - float2(0.0, rimBlur), lo, hi));
+        rgb = mix(rgb, (rgb + c1.rgb + c2.rgb + c3.rgb + c4.rgb) * 0.2, 0.55);
+    }
+
+    // Gentle saturation boost so the refracted capsule & backdrop stay vivid
+    float luma = dot(rgb, float3(0.299, 0.587, 0.114));
+    rgb = mix(float3(luma), rgb, mix(1.15, 1.08, flatness));
+
+    // Milky frost film (kept subtle on the popped slab so the capsule behind it stays clear)
+    float film = 0.36 * frost * (1.0 - 0.75 * flatness);
+    rgb = mix(rgb, mix(rgb, float3(1.0), 0.45) + float3(0.02), film);
+
+    // Subtle surface lift on the glass slab (no solid accent paint wash)
+    rgb = mix(rgb, float3(1.0), 0.03 * flatness);
+
+    // Subtle bottom-weighted body shading for 3D depth
+    float bodyShade = smoothstep(-0.1, 1.0, p.y / max(halfSize.y, 1.0)) * 0.10 * (1.0 - 0.5 * flatness);
+    rgb *= (1.0 - bodyShade);
+
+    // Full 3D double-band liquid glass bevel scaled by uRim on both capsule and droplet
+    float rimMult = uRim * (2.22 + 0.60 * expandP);
+    float outerHairline = smoothstep(2.6, 0.0, distIn);
+    float groove = smoothstep(1.5, 4.0, distIn) * (1.0 - smoothstep(4.0, 7.5, distIn));
+    rgb *= (1.0 - 0.50 * groove * clamp(rimMult, 0.0, 1.3));
+    float innerBevelBand = smoothstep(3.5, 8.5, distIn) * (1.0 - smoothstep(8.5, 20.0, distIn));
+
+    // Directional light from top-left and secondary bottom reflection
+    float topLeftLight = clamp(dot(-n, normalize(float2(0.35, 0.94))), 0.0, 1.0);
+    float bottomLight = clamp(n.y, 0.0, 1.0);
+    float dirLight = pow(topLeftLight, 1.3) * 0.95 + pow(bottomLight, 1.6) * 0.55;
+
+    float fresnelGlow = pow(1.0 - edgeRatio, 2.8) * (0.32 + 0.30 * expandP);
+    float hairline = outerHairline * (0.45 + 0.35 * expandP + 0.25 * dirLight);
+    float bead = innerBevelBand * dirLight * (0.28 + 0.62 * expandP) + fresnelGlow * 0.22;
+    float spec = (hairline + bead) * rimMult;
+
+    rgb += uInk.rgb * spec;
+
+    return half4(clamp(rgb, 0.0, 1.0), 1.0);
+}
+"""
+
+data class LiquidGlassTabItem(
+    val label: String,
+    val icon: ImageVector,
+    val badgeCount: Int = 0,
+)
+
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@Composable
+internal fun RealRefractionGlassLayer(
+    backdropLayer: GraphicsLayer,
+    backdropOriginInRoot: Offset,
+    shape: Shape,
+    cornerRadiusDp: Float,
+    accentColor: Color,
+    expandProgress: Float,
+    frost: Float = 0.50f,
+    rimBrightness: Float = 0f,
+    inkColor: Color = Color.White,
+    underlayLayer: GraphicsLayer? = null,
+    underlayPosInRoot: Offset = Offset.Zero,
+    underlayScaleY: Float = 1f,
+    flat: Float = 0f,
+    modifier: Modifier = Modifier,
+) {
+    // A bad AGSL build or headless test renderer must degrade to plain glass, never crash.
+    val shader = remember {
+        runCatching { RuntimeShader(LIQUID_GLASS_REFRACTION_AGSL) }.getOrNull()
+    }
+    val density = LocalDensity.current
+    var elementPosInRoot by remember { mutableStateOf(Offset.Zero) }
+    var elementSize by remember { mutableStateOf(Size.Zero) }
+
+    Canvas(
+        modifier = modifier
+            .onGloballyPositioned { coords ->
+                elementPosInRoot = coords.positionInRoot()
+                elementSize = Size(
+                    coords.size.width.toFloat(),
+                    coords.size.height.toFloat(),
+                )
+            }
+            .clip(shape)
+            .graphicsLayer {
+                val sh = shader
+                renderEffect = if (sh != null && elementSize.width > 1f && elementSize.height > 1f) {
+                    runCatching {
+                        val radiusPx = with(density) { cornerRadiusDp.dp.toPx() }
+                        sh.setFloatUniform("uSize", elementSize.width, elementSize.height)
+                        sh.setFloatUniform("uRadius", radiusPx)
+                        sh.setFloatUniform(
+                            "uAccent",
+                            accentColor.red,
+                            accentColor.green,
+                            accentColor.blue,
+                            accentColor.alpha,
+                        )
+                        sh.setFloatUniform("uExpand", expandProgress)
+                        sh.setFloatUniform("uFrost", frost.coerceIn(0f, 1f))
+                        sh.setFloatUniform("uRim", rimBrightness.coerceIn(0f, 1f))
+                        sh.setFloatUniform("uFlat", flat.coerceIn(0f, 1f))
+                        sh.setFloatUniform("uInk", inkColor.red, inkColor.green, inkColor.blue, inkColor.alpha)
+                        RenderEffect
+                            .createRuntimeShaderEffect(sh, "contents")
+                            .asComposeRenderEffect()
+                    }.getOrNull()
+                } else {
+                    null
+                }
+            },
+    ) {
+        val offsetX = elementPosInRoot.x - backdropOriginInRoot.x
+        val offsetY = elementPosInRoot.y - backdropOriginInRoot.y
+        translate(left = -offsetX, top = -offsetY) {
+            drawLayer(backdropLayer)
+        }
+        // Composite the lower capsule layer scaled vertically by `underlayScaleY` so the
+        // popped-out glass slab creates the optical demagnification illusion behind it.
+        if (underlayLayer != null) {
+            val left = underlayPosInRoot.x - elementPosInRoot.x
+            val top = underlayPosInRoot.y - elementPosInRoot.y
+            val pivotY = elementSize.height * 0.5f - top
+            translate(left = left, top = top) {
+                scale(
+                    scaleX = 1f,
+                    scaleY = underlayScaleY,
+                    pivot = Offset(elementSize.width * 0.5f - left, pivotY),
+                ) {
+                    drawLayer(underlayLayer)
+                }
+            }
+        }
+    }
+}
+
+@RequiresApi(Build.VERSION_CODES.S)
+@Composable
+private fun BlurBackdropGlassLayer(
+    backdropLayer: GraphicsLayer,
+    backdropOriginInRoot: Offset,
+    shape: Shape,
+    frost: Float,
+    rimBrightness: Float,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
+    var elementPosInRoot by remember { mutableStateOf(Offset.Zero) }
+    val blurRadiusPx = with(density) { (1f + 15f * frost).dp.toPx() }.coerceAtLeast(1f)
+
+    Box(modifier = modifier.clip(shape)) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { elementPosInRoot = it.positionInRoot() }
+                .graphicsLayer {
+                    renderEffect = runCatching {
+                        RenderEffect
+                            .createBlurEffect(blurRadiusPx, blurRadiusPx, Shader.TileMode.CLAMP)
+                            .asComposeRenderEffect()
+                    }.getOrNull()
+                },
+        ) {
+            val offsetX = elementPosInRoot.x - backdropOriginInRoot.x
+            val offsetY = elementPosInRoot.y - backdropOriginInRoot.y
+            translate(left = -offsetX, top = -offsetY) {
+                drawLayer(backdropLayer)
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.White.copy(alpha = 0.06f + 0.14f * frost))
+                .border(
+                    width = 1.dp,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = (rimBrightness + 0.14f).coerceIn(0f, 1f)),
+                            Color.White.copy(alpha = (rimBrightness * 0.28f + 0.04f).coerceIn(0f, 1f)),
+                            Color.White.copy(alpha = (rimBrightness * 0.62f + 0.08f).coerceIn(0f, 1f)),
+                        ),
+                    ),
+                    shape = shape,
+                ),
+        )
+    }
+}
+
+@Composable
+private fun FallbackFrostedGlassLayer(
+    shape: Shape,
+    frost: Float,
+    rimBrightness: Float,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .clip(shape)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF1A1A24).copy(alpha = 0.56f + 0.22f * frost),
+                        Color(0xFF0E0E14).copy(alpha = 0.66f + 0.20f * frost),
+                    ),
+                ),
+                shape,
+            )
+            .border(
+                width = 1.dp,
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = (rimBrightness + 0.18f).coerceIn(0f, 1f)),
+                        Color.White.copy(alpha = (rimBrightness * 0.28f + 0.05f).coerceIn(0f, 1f)),
+                        Color.White.copy(alpha = (rimBrightness * 0.62f + 0.10f).coerceIn(0f, 1f)),
+                    ),
+                ),
+                shape = shape,
+            ),
+    )
+}
+
+@Composable
+private fun AdaptiveGlassSurface(
+    backdropLayer: GraphicsLayer?,
+    backdropOriginInRoot: Offset,
+    shape: Shape,
+    cornerRadiusDp: Float,
+    accentColor: Color,
+    expandProgress: Float,
+    frost: Float,
+    rimBrightness: Float,
+    inkColor: Color,
+    underlayLayer: GraphicsLayer? = null,
+    underlayPosInRoot: Offset = Offset.Zero,
+    underlayScaleY: Float = 1f,
+    flat: Float = 0f,
+    modifier: Modifier = Modifier,
+) {
+    when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backdropLayer != null -> {
+            RealRefractionGlassLayer(
+                backdropLayer = backdropLayer,
+                backdropOriginInRoot = backdropOriginInRoot,
+                shape = shape,
+                cornerRadiusDp = cornerRadiusDp,
+                accentColor = accentColor,
+                expandProgress = expandProgress,
+                frost = frost,
+                rimBrightness = rimBrightness,
+                inkColor = inkColor,
+                underlayLayer = underlayLayer,
+                underlayPosInRoot = underlayPosInRoot,
+                underlayScaleY = underlayScaleY,
+                flat = flat,
+                modifier = modifier,
+            )
+        }
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && backdropLayer != null -> {
+            BlurBackdropGlassLayer(
+                backdropLayer = backdropLayer,
+                backdropOriginInRoot = backdropOriginInRoot,
+                shape = shape,
+                frost = frost,
+                rimBrightness = rimBrightness,
+                modifier = modifier,
+            )
+        }
+        else -> {
+            FallbackFrostedGlassLayer(
+                shape = shape,
+                frost = frost,
+                rimBrightness = rimBrightness,
+                modifier = modifier,
+            )
+        }
+    }
+}
+
+/**
+ * Floating lower capsule liquid glass dock ported directly from NexText's `LiquidGlassNavBottomBar`:
+ * - Real pixel-level Snell's Law edge bending via AGSL RuntimeShader (API 33+)
+ * - Frame-accurate velocity jelly physics for the sliding indicator
+ * - Popping 3D crystal glass slab droplet that refracts & demagnifies the capsule beneath it
+ * - Continuous bidirectional horizontal drag scrubber
+ * - Optional circular crystal glass trailing button (e.g., TV Remote)
+ */
+@Composable
+fun LiquidGlassCapsuleDock(
+    selectedTab: Int,
+    tabs: List<LiquidGlassTabItem>,
+    accentColor: Color,
+    backdropLayer: GraphicsLayer?,
+    backdropOriginInRoot: Offset,
+    onSelectTab: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    heightPercent: Int = 100,
+    maxWidthPercent: Int = 100,
+    buttonSpacingDp: Int = 5,
+    frostPercent: Int = 50,
+    rimBrightnessPercent: Int = 0,
+    inkColor: Color = Color.White,
+    trailingButton: (@Composable () -> Unit)? = null,
+) {
+    if (tabs.isEmpty()) return
+
+    val heightScale = (heightPercent.coerceIn(80, 135) / 100f)
+    val maxWidthFraction = (maxWidthPercent.coerceIn(65, 100) / 100f)
+    val spacingDp = buttonSpacingDp.coerceIn(0, 24).dp
+    val frost = (frostPercent.coerceIn(0, 100) / 100f)
+    val rimBrightness = (rimBrightnessPercent.coerceIn(0, 100) / 100f)
+
+    val haptic = LocalHapticFeedback.current
+    val capsuleHeight = (60f * heightScale).dp
+    val pillHeight = (52f * heightScale).dp
+    val capsuleCorner = (30f * heightScale).dp
+    val pillCorner = (28f * heightScale).dp
+    val capsuleShape = RoundedCornerShape(capsuleCorner)
+    val pillShape = RoundedCornerShape(pillCorner)
+    val density = LocalDensity.current
+
+    // The capsule's own glass + icons/labels recorded into its own layer so the
+    // popped-out selection droplet refracts and demagnifies the slab underneath.
+    val capsuleGlassLayer = rememberGraphicsLayer()
+    var capsuleOriginInRoot by remember { mutableStateOf(Offset.Zero) }
+
+    val currentOnSelectTab by rememberUpdatedState(onSelectTab)
+    val currentSelectedTab by rememberUpdatedState(selectedTab)
+
+    var isDragging by remember { mutableStateOf(false) }
+    var dragIndex by remember { mutableFloatStateOf(selectedTab.toFloat()) }
+    val interactionSources = remember(tabs.size) { List(tabs.size) { MutableInteractionSource() } }
+    val pressedStates = interactionSources.map { it.collectIsPressedAsState().value }
+    val isPressed = pressedStates.any { it }
+
+    // Latch press state briefly so there is zero 1-frame dip between finger-up and selectedTab update.
+    var recentPressLatch by remember { mutableStateOf(false) }
+    LaunchedEffect(isPressed) {
+        if (isPressed) {
+            recentPressLatch = true
+        } else if (recentPressLatch) {
+            delay(120)
+            recentPressLatch = false
+        }
+    }
+
+    val animatedIndex by animateFloatAsState(
+        targetValue = if (isDragging) dragIndex else selectedTab.toFloat(),
+        animationSpec = spring(
+            dampingRatio = 0.78f,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "liquidGlassSlide",
+    )
+
+    // Frame-accurate velocity of the sliding pill driving jelly deformation.
+    val currentIndex by rememberUpdatedState(animatedIndex)
+    val pillVelocity = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(Unit) {
+        var prev = currentIndex
+        var prevNanos = withFrameNanos { it }
+        while (true) {
+            val nanos = withFrameNanos { it }
+            val dt = (nanos - prevNanos) / 1_000_000_000f
+            if (dt > 0.0001f) {
+                val instantaneous = (currentIndex - prev) / dt
+                val next = pillVelocity.floatValue * 0.55f + instantaneous * 0.45f
+                pillVelocity.floatValue = if (abs(next) < 0.06f) 0f else next
+            }
+            prev = currentIndex
+            prevNanos = nanos
+        }
+    }
+
+    val slideTarget = selectedTab.toFloat()
+    val slideVelocity = pillVelocity.floatValue
+    val slidingSpeed = abs(slideVelocity)
+    val approaching = (slideTarget - animatedIndex) * slideVelocity > 0f
+    val jelly = (slidingSpeed / 7.5f).coerceIn(0f, 1f)
+    val lensWidthDelta = if (approaching) jelly * 0.19f else -jelly * 0.13f
+    val lensHeightDelta = if (approaching) -jelly * 0.10f else jelly * 0.11f
+
+    val isSwitching = isDragging || isPressed || recentPressLatch || abs(animatedIndex - selectedTab.toFloat()) > 0.03f
+
+    val expandProgress by animateFloatAsState(
+        targetValue = if (isSwitching) 1f else 0f,
+        animationSpec = spring(
+            dampingRatio = 0.78f,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "liquidGlassExpand",
+    )
+
+    val popProgress by animateFloatAsState(
+        targetValue = if (isSwitching) 1f else 0f,
+        animationSpec = spring(
+            dampingRatio = 0.78f,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "dropletPop",
+    )
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .navigationBarsPadding(),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(maxWidthFraction)
+                .padding(
+                    start = 12.dp,
+                    end = 12.dp,
+                    // Room for the popped glass droplet to clear the capsule above and below.
+                    top = 16.dp,
+                    bottom = 14.dp,
+                ),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val capsulePopScale = 1f + 0.03f * expandProgress
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(capsuleHeight)
+                    .graphicsLayer {
+                        scaleX = capsulePopScale
+                        scaleY = capsulePopScale
+                    },
+            ) {
+                // 1. Clipped capsule backdrop + resting indicator + tab icons/labels,
+                //    recorded into capsuleGlassLayer so the droplet above refracts them.
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .onGloballyPositioned { capsuleOriginInRoot = it.positionInRoot() }
+                        .drawWithContent {
+                            capsuleGlassLayer.record {
+                                this@drawWithContent.drawContent()
+                            }
+                            drawLayer(capsuleGlassLayer)
+                        },
+                ) {
+                    AdaptiveGlassSurface(
+                        backdropLayer = backdropLayer,
+                        backdropOriginInRoot = backdropOriginInRoot,
+                        shape = capsuleShape,
+                        cornerRadiusDp = capsuleCorner.value,
+                        accentColor = accentColor,
+                        expandProgress = 0f,
+                        frost = frost,
+                        rimBrightness = rimBrightness,
+                        inkColor = inkColor,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 4.dp),
+                    ) {
+                        val totalSpacing = spacingDp * (tabs.size - 1).coerceAtLeast(0)
+                        val slotWidth = ((maxWidth - totalSpacing) / tabs.size).coerceAtLeast(36.dp)
+                        val slotStepPx = with(density) { (slotWidth + spacingDp).toPx() }
+
+                        // Resting indicator chip under the selected tab.
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.CenterStart)
+                                .offset {
+                                    IntOffset(
+                                        x = (animatedIndex * slotStepPx).roundToInt(),
+                                        y = 0,
+                                    )
+                                }
+                                .width(slotWidth)
+                                .height(pillHeight)
+                                .clip(pillShape)
+                                .background(accentColor.copy(alpha = 0.14f)),
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalArrangement = Arrangement.spacedBy(spacingDp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            tabs.forEachIndexed { index, item ->
+                                val distance = abs(animatedIndex - index.toFloat())
+                                val inLens = (1f - (distance / 0.65f)).coerceIn(0f, 1f)
+                                val isActive = distance < 0.5f
+                                val itemScale = 1f + 0.10f * expandProgress * inLens
+                                val inactiveIconTint = inkColor.copy(alpha = 0.96f)
+                                val iconTint = lerp(inactiveIconTint, accentColor, inLens)
+                                val labelColor = lerp(
+                                    inkColor.copy(alpha = 0.90f),
+                                    inkColor,
+                                    inLens,
+                                )
+
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(pillHeight)
+                                        .padding(horizontal = 2.dp)
+                                        .graphicsLayer {
+                                            scaleX = itemScale
+                                            scaleY = itemScale
+                                        },
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center,
+                                ) {
+                                    Box {
+                                        Icon(
+                                            imageVector = item.icon,
+                                            contentDescription = item.label,
+                                            tint = iconTint,
+                                            modifier = Modifier.size(21.dp),
+                                        )
+                                        if (item.badgeCount > 0) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(6.5.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color(0xFFEF4444))
+                                                    .align(Alignment.TopEnd),
+                                            )
+                                        }
+                                    }
+                                    Spacer(Modifier.height(3.dp))
+                                    Text(
+                                        text = item.label,
+                                        fontSize = 10.sp,
+                                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.SemiBold,
+                                        color = labelColor,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 2. Unclipped foreground layer for expanding liquid glass droplet + touch targets.
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 4.dp),
+                ) {
+                    val totalSpacing = spacingDp * (tabs.size - 1).coerceAtLeast(0)
+                    val slotWidth = ((maxWidth - totalSpacing) / tabs.size).coerceAtLeast(36.dp)
+                    val slotStepPx = with(density) { (slotWidth + spacingDp).toPx() }
+                    val pop = popProgress.coerceIn(0f, 1.5f)
+                    val dropletWidth = slotWidth * (0.96f + lensWidthDelta.coerceAtMost(0.12f) + 0.04f * pop)
+                    val dropletHeight = capsuleHeight * (0.94f + 0.30f * pop) *
+                        (1f + lensHeightDelta * 0.25f).coerceAtLeast(0.95f)
+                    val dropletCornerRadiusDp = (dropletHeight.value * 0.38f).coerceIn(22f, 28f)
+                    val dropletCorner = RoundedCornerShape(dropletCornerRadiusDp.dp)
+
+                    // Selection glass slab: hidden at rest, pops out above & below the capsule
+                    // on press/drag/travel, refracting and demagnifying the capsule behind it.
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .offset {
+                                val wPx = dropletWidth.toPx()
+                                IntOffset(
+                                    x = (animatedIndex * slotStepPx - (wPx - slotWidth.toPx()) / 2f)
+                                        .roundToInt(),
+                                    y = 0,
+                                )
+                            }
+                            .requiredSize(dropletWidth, dropletHeight)
+                            .graphicsLayer {
+                                alpha = (pop * 1.15f).coerceIn(0f, 1f)
+                            },
+                    ) {
+                        val expandP = (0.35f + 0.65f * pop).coerceIn(0f, 1f)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backdropLayer != null) {
+                            RealRefractionGlassLayer(
+                                backdropLayer = backdropLayer,
+                                backdropOriginInRoot = backdropOriginInRoot,
+                                shape = dropletCorner,
+                                cornerRadiusDp = dropletCornerRadiusDp,
+                                accentColor = accentColor,
+                                expandProgress = expandP,
+                                rimBrightness = 0.01f,
+                                inkColor = inkColor,
+                                underlayLayer = capsuleGlassLayer,
+                                underlayPosInRoot = capsuleOriginInRoot,
+                                underlayScaleY = 1f - 0.22f * expandP,
+                                flat = 0.25f,
+                                frost = frost * 0.14f,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(dropletCorner)
+                                    .background(Color.White.copy(alpha = 0.08f + 0.08f * frost), dropletCorner)
+                                    .border(
+                                        width = (1f + 0.5f * pop).dp,
+                                        brush = Brush.verticalGradient(
+                                            colors = listOf(
+                                                Color.White.copy(alpha = (rimBrightness + 0.30f * pop).coerceIn(0f, 1f)),
+                                                Color.White.copy(alpha = rimBrightness * 0.30f),
+                                                Color.White.copy(alpha = (rimBrightness * 0.70f + 0.25f * pop).coerceIn(0f, 1f)),
+                                            ),
+                                        ),
+                                        shape = dropletCorner,
+                                    ),
+                            )
+                        }
+                    }
+
+                    // Bidirectional continuous drag scrubber + tab click targets.
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .pointerInput(tabs.size, slotStepPx) {
+                                detectHorizontalDragGestures(
+                                    onDragStart = { offset ->
+                                        isDragging = true
+                                        dragIndex = ((offset.x / slotStepPx) - 0.5f)
+                                            .coerceIn(0f, (tabs.size - 1).toFloat())
+                                    },
+                                    onHorizontalDrag = { change, dragAmount ->
+                                        change.consume()
+                                        dragIndex = (dragIndex + dragAmount / slotStepPx)
+                                            .coerceIn(0f, (tabs.size - 1).toFloat())
+                                    },
+                                    onDragEnd = {
+                                        val target = dragIndex.roundToInt().coerceIn(0, tabs.size - 1)
+                                        isDragging = false
+                                        if (target != currentSelectedTab) {
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            currentOnSelectTab(target)
+                                        }
+                                    },
+                                    onDragCancel = {
+                                        isDragging = false
+                                    },
+                                )
+                            },
+                        horizontalArrangement = Arrangement.spacedBy(spacingDp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        tabs.forEachIndexed { index, _ ->
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(pillHeight)
+                                    .padding(horizontal = 2.dp)
+                                    .clip(pillShape)
+                                    .clickable(
+                                        interactionSource = interactionSources[index],
+                                        indication = null,
+                                    ) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onSelectTab(index)
+                                    },
+                            )
+                        }
+                    }
+                }
+            }
+
+            trailingButton?.invoke()
+        }
+    }
+}
+
+/**
+ * Circular crystal liquid glass button paired with [LiquidGlassCapsuleDock],
+ * matching NexText's `CircularCrystalComposeButton`.
+ */
+@Composable
+fun LiquidGlassCircleButton(
+    icon: ImageVector,
+    contentDescription: String,
+    accentColor: Color,
+    backdropLayer: GraphicsLayer?,
+    backdropOriginInRoot: Offset,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    sizeDp: Dp = 56.dp,
+    frost: Float = 0.50f,
+    rimBrightness: Float = 0f,
+    inkColor: Color = Color.White,
+    iconTint: Color = if (enabled) accentColor else inkColor.copy(alpha = 0.35f),
+) {
+    val haptic = LocalHapticFeedback.current
+    Box(
+        modifier = modifier
+            .size(sizeDp)
+            .clip(CircleShape)
+            .clickable(
+                enabled = enabled,
+                onClickLabel = contentDescription,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onClick()
+                },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        AdaptiveGlassSurface(
+            backdropLayer = backdropLayer,
+            backdropOriginInRoot = backdropOriginInRoot,
+            shape = CircleShape,
+            cornerRadiusDp = sizeDp.value * 0.5f,
+            accentColor = accentColor,
+            expandProgress = 0f,
+            frost = frost,
+            rimBrightness = rimBrightness,
+            inkColor = inkColor,
+            modifier = Modifier.fillMaxSize(),
+        )
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = iconTint,
+            modifier = Modifier.size(23.dp),
+        )
+    }
+}

@@ -165,7 +165,7 @@
       ]
     },
     {
-      "title": "On the second unit the connected network was owned by android.uid.system and only an older saved network",
+      "title": "That network was out of range, so Settings did not list it to forget; `cmd wifi list-networks` gave its id",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith"
@@ -176,6 +176,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/hisense-smarttv-4k-ffm-lushan/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

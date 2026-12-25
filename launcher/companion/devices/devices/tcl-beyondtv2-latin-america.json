@@ -25,6 +25,131 @@
         {
           "pkg": "com.tcl.tv.tclhome_passive",
           "note": "pushes TCL content to the home screen at boot"
+        },
+        {
+          "pkg": "com.tcl.tv.tclhome_master",
+          "note": "companion to tclhome_passive; second unit, see the note above"
+        },
+        {
+          "pkg": "com.tcl.notereminder",
+          "note": "second unit; see the note above"
+        },
+        {
+          "pkg": "com.tcl.messagebox",
+          "note": "local notification box (org.tcl.ttvs), second unit"
+        }
+      ]
+    },
+    {
+      "title": "caution; the second unit disabled all three cleanly, remote/HDMI/Settings/launcher unaffected",
+      "packages": [
+        {
+          "pkg": "com.tcl.usercenter"
+        },
+        {
+          "pkg": "com.tcl.useragreement"
+        },
+        {
+          "pkg": "com.tcl.copydatatotv"
+        }
+      ]
+    },
+    {
+      "title": "Added on the second unit: content/promo apps the first unit's notes left untested or untouched",
+      "packages": [
+        {
+          "pkg": "com.tcl.waterfall.overseas"
+        },
+        {
+          "pkg": "com.tcl.tvweishi"
+        },
+        {
+          "pkg": "com.tcl.appmarket2"
+        },
+        {
+          "pkg": "com.tcl.esticker",
+          "note": "stuck disabled through a reboot on the second unit; on"
+        }
+      ]
+    },
+    {
+      "title": "comment this line out if it bounces back on yours too",
+      "packages": [
+        {
+          "pkg": "com.google.android.tvrecommendations"
+        }
+      ]
+    },
+    {
+      "title": "Preloaded apps (second unit)",
+      "packages": [
+        {
+          "pkg": "com.google.android.videos",
+          "note": "Play Movies & TV"
+        },
+        {
+          "pkg": "com.google.android.play.games"
+        },
+        {
+          "pkg": "com.android.printspooler"
+        }
+      ]
+    },
+    {
+      "title": "Background service (second unit)",
+      "packages": [
+        {
+          "pkg": "com.tcl.samba",
+          "note": "SMB file-sharing server"
+        }
+      ]
+    },
+    {
+      "title": "Miracast-like apps to keep; re-enable whichever of these you use)",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "note": "Google Assistant / voice search"
+        },
+        {
+          "pkg": "com.google.android.tv.assistant",
+          "note": "Assistant's mic-indicator LED service"
+        },
+        {
+          "pkg": "com.tcl.smartalexa",
+          "note": "TCL's Alexa integration; also reverts on its own, see above"
+        },
+        {
+          "pkg": "com.google.android.apps.mediashell",
+          "note": "Chromecast receiver"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "note": "YouTube Music"
+        }
+      ]
+    },
+    {
+      "title": "tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.ClockDream'",
+      "packages": [
+        {
+          "pkg": "com.google.android.backdrop",
+          "note": "Ambient Mode screensaver (Google content)"
+        },
+        {
+          "pkg": "com.google.android.tts",
+          "note": "Google text-to-speech; only accessibility uses it"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "note": "screen reader; re-enable if someone needs it"
+        },
+        {
+          "pkg": "com.google.android.speech.pumpkin",
+          "note": "offline hotword, unused once katniss is off"
+        },
+        {
+          "pkg": "com.android.dreams.basic"
         }
       ]
     }
@@ -32,6 +157,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-beyondtv2-latin-america/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

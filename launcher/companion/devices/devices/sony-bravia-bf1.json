@@ -3,9 +3,9 @@
   "id": "sony-bravia-bf1",
   "name": "Sony BRAVIA BF1",
   "tested": {
-    "os": "Android 12",
+    "os": "Google TV 12",
     "sdk": 31,
-    "build": null
+    "build": "STT2.230811.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -28,6 +28,10 @@
         {
           "pkg": "com.google.android.feedback",
           "note": "Google feedback reporter"
+        },
+        {
+          "pkg": "com.sony.dtv.sonytab",
+          "note": "Sony content tab / partner rows; added from the K-55S20M2 unit"
         }
       ]
     },
@@ -42,7 +46,12 @@
         },
         {
           "pkg": "com.sony.dtv.multiscreendemo"
-        },
+        }
+      ]
+    },
+    {
+      "title": "Not disableable (applicationdisabler turns them back on at boot):",
+      "packages": [
         {
           "pkg": "com.sony.dtv.m2.seeds.iot",
           "optional": true
@@ -50,6 +59,21 @@
         {
           "pkg": "com.sony.dtv.m2.seeds.iot.remotestart",
           "optional": true
+        }
+      ]
+    },
+    {
+      "title": "Sony help (off on the K-55S20M2 unit by the owner's choice; uncomment to disable)",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.helpguidecontents",
+          "optional": true,
+          "note": "built-in help guide"
+        },
+        {
+          "pkg": "com.sony.dtv.smarthelp",
+          "optional": true,
+          "note": "Smart Help tile"
         }
       ]
     },
@@ -75,22 +99,22 @@
       ]
     },
     {
-      "title": "Home: do these by hand, in steps, AFTER our launcher is installed (not with this file in one go).",
+      "title": "cmd package set-home-activity --user 0 com.gathin.tvhome/.MainActivity",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith",
-          "note": "setup wizard; its RecoveryActivity also claims Home",
-          "optional": true
+          "optional": true,
+          "note": "setup wizard; its RecoveryActivity also claims Home"
         }
       ]
     },
     {
-      "title": "ambient screensaver: shows \"Unable to load content\" once launcherx is off. First point the",
+      "title": "settings put secure screensaver_components com.gathin.tvhome/.ClockDream",
       "packages": [
         {
           "pkg": "com.google.android.apps.tv.dreamx",
-          "note": "ambient mode + smart-home panel (59 MB, always running)",
-          "optional": true
+          "optional": true,
+          "note": "ambient mode + smart-home panel (59 MB, always running)"
         }
       ]
     },
@@ -99,13 +123,13 @@
       "packages": [
         {
           "pkg": "com.google.android.katniss",
-          "note": "Google Assistant / voice search, always running",
-          "optional": true
+          "optional": true,
+          "note": "Google Assistant / voice search, always running"
         },
         {
           "pkg": "com.sony.dtv.voicesearch",
-          "note": "Sony's voice search bridge",
-          "optional": true
+          "optional": true,
+          "note": "Sony's voice search bridge"
         }
       ]
     }
@@ -113,6 +137,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-bf1/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -44,7 +44,57 @@
   ],
   "groups": [
     {
-      "title": "1. Telemetry and analytics",
+      "title": "com.tcl.tv. If com.tcl.tv is disabled, short-pressing Power on the remote is silently dropped",
+      "packages": [
+        {
+          "pkg": "com.tcl.sourcemananger",
+          "optional": true,
+          "note": "source/input menu (TIF_SourceMenu)"
+        },
+        {
+          "pkg": "com.tcl.keycustomfunctionservice",
+          "optional": true,
+          "note": "remote key handling, fallback home"
+        },
+        {
+          "pkg": "com.tcl.framework.custom",
+          "optional": true,
+          "note": "TCL key receiver"
+        }
+      ]
+    },
+    {
+      "title": "com.tcl.tcl_bt_rcu_service com.tcl.autopair       # Bluetooth remote",
+      "packages": [
+        {
+          "pkg": "com.google.android.tv.remote.service",
+          "optional": true,
+          "note": "remote control service"
+        },
+        {
+          "pkg": "com.tcl.inputmethod.international",
+          "optional": true,
+          "note": "default keyboard (T_IME)"
+        }
+      ]
+    },
+    {
+      "title": "com.tcl.settings com.tcl.initsetup com.tcl.factory.view",
+      "packages": [
+        {
+          "pkg": "com.tcl.showmode",
+          "optional": true,
+          "note": "sound modes (Dolby/DTS/night), not just demo"
+        },
+        {
+          "pkg": "com.tcl.xian.StartandroidService",
+          "optional": true,
+          "note": "device authentication"
+        }
+      ]
+    },
+    {
+      "title": "com.realtek.netflix.setting com.android.WifiCountryService",
       "packages": [
         {
           "pkg": "com.tcl.bi",
@@ -69,12 +119,7 @@
         {
           "pkg": "android.autoinstalls.config.tcl.device",
           "note": "partner-app auto installer"
-        }
-      ]
-    },
-    {
-      "title": "2. Content, recommendation rows and promos",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.tvrecommendations",
           "note": "home-screen recommendation rows"
@@ -97,20 +142,15 @@
         {
           "pkg": "com.tcl.cyberui",
           "note": "TCL's own launcher/content service, unused"
-        }
-      ]
-    },
-    {
-      "title": "3. Preloads and background extras",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.videos",
           "note": "Play Movies & TV"
         },
         {
           "pkg": "com.eros.now",
-          "note": "Eros Now: refused (\"Shell cannot change component state\"), no tile anyway",
-          "optional": true
+          "optional": true,
+          "note": "Eros Now: refused (\"Shell cannot change component state\"), no tile anyway"
         },
         {
           "pkg": "com.tcl.ui_mediaCenter",
@@ -147,13 +187,13 @@
         },
         {
           "pkg": "com.tcl.rc.ota",
-          "note": "remote-control firmware OTA, kept",
-          "optional": true
+          "optional": true,
+          "note": "remote-control firmware OTA, kept"
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Chromecast, kept",
-          "optional": true
+          "optional": true,
+          "note": "Chromecast, kept"
         }
       ]
     },
@@ -167,12 +207,7 @@
         {
           "pkg": "com.tcl.appmarket2",
           "note": "TCL app store (Play Store stays)"
-        }
-      ]
-    },
-    {
-      "title": "6. Voice, off by choice. voice_ap and katniss:interactor used ~45% of one core all day.",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.katniss",
           "note": "Google voice search and the mic button"
@@ -187,11 +222,32 @@
         },
         {
           "pkg": "com.tcl.micmanager",
-          "note": "remote microphone manager"
+          "note": "remote microphone manager (~83 MB footprint)"
         },
         {
           "pkg": "com.google.android.tv.assistant",
           "note": "Assistant LED service"
+        },
+        {
+          "pkg": "com.tcl.appstatecontroller",
+          "optional": true,
+          "note": "off on the 50EP640X1 only (12 days fine); uncomment if TCL apps come back on"
+        },
+        {
+          "pkg": "com.tcl.smartalexa",
+          "note": "Alexa bridge; ships disabled, came back on by itself"
+        },
+        {
+          "pkg": "com.tcl.usercenter",
+          "note": "TCL account centre; ships disabled, came back on by itself"
+        },
+        {
+          "pkg": "com.tcl.notereminder",
+          "note": "TCL reminders; ships disabled, came back on by itself"
+        },
+        {
+          "pkg": "tv.wuaki.apptv",
+          "note": "Rakuten TV; ships disabled, came back on by itself"
         }
       ]
     }
@@ -199,6 +255,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-beyondtv-rt2851/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

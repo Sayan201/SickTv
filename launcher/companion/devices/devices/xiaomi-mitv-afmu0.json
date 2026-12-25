@@ -3,9 +3,9 @@
   "id": "xiaomi-mitv-afmu0",
   "name": "Xiaomi TV Box S 3rd gen",
   "tested": {
-    "os": "Android 14",
+    "os": "Google TV 14",
     "sdk": 34,
-    "build": null
+    "build": "UKG3.250826.001"
   },
   "launcher": null,
   "keep": [],
@@ -55,13 +55,15 @@
       ]
     },
     {
-      "title": "Personal choice: voice assistant, phone remote, Mi cast/share (the mic button stops working)",
+      "title": "(`pm enable com.google.android.katniss`, then `pm enable com.google.android.tv.remote.service`;",
       "packages": [
         {
-          "pkg": "com.google.android.katniss"
+          "pkg": "com.google.android.katniss",
+          "optional": true
         },
         {
-          "pkg": "com.google.android.tv.remote.service"
+          "pkg": "com.google.android.tv.remote.service",
+          "optional": true
         },
         {
           "pkg": "com.xiaomi.mitv.smartshare"
@@ -84,7 +86,8 @@
           "pkg": "com.wbd.hbomax"
         },
         {
-          "pkg": "com.google.android.youtube.tvmusic"
+          "pkg": "com.google.android.youtube.tvmusic",
+          "note": "YouTube Music; the second unit kept it (in use)"
         },
         {
           "pkg": "com.google.android.play.games"
@@ -106,6 +109,18 @@
         },
         {
           "pkg": "com.mitv.gallery"
+        },
+        {
+          "pkg": "com.android.adservices.api",
+          "optional": true
+        },
+        {
+          "pkg": "com.android.ondevicepersonalization.services",
+          "optional": true
+        },
+        {
+          "pkg": "com.android.federatedcompute.services",
+          "optional": true
         }
       ]
     },
@@ -114,18 +129,18 @@
       "packages": [
         {
           "pkg": "com.netflix.ninja",
-          "note": "Netflix",
-          "optional": true
+          "optional": true,
+          "note": "Netflix"
         },
         {
           "pkg": "com.google.android.youtube.tv",
-          "note": "YouTube",
-          "optional": true
+          "optional": true,
+          "note": "YouTube"
         },
         {
           "pkg": "com.amazon.amazonvideo.livingroom",
-          "note": "Prime Video",
-          "optional": true
+          "optional": true,
+          "note": "Prime Video"
         }
       ]
     },
@@ -134,8 +149,8 @@
       "packages": [
         {
           "pkg": "com.google.android.apps.tv.dreamx",
-          "note": "Google ambient screensaver (switch to the Clock dream first)",
-          "optional": true
+          "optional": true,
+          "note": "Google ambient screensaver (switch to the Clock dream first)"
         }
       ]
     },
@@ -152,8 +167,8 @@
       "packages": [
         {
           "pkg": "com.google.android.apps.tv.launcherx",
-          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved",
-          "optional": true
+          "optional": true,
+          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved"
         }
       ]
     }
@@ -161,6 +176,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-afmu0/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

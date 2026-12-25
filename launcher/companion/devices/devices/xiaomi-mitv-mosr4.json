@@ -3,9 +3,9 @@
   "id": "xiaomi-mitv-mosr4",
   "name": "Xiaomi MiTV-MOSR4",
   "tested": {
-    "os": "Android 11",
+    "os": "Google TV 11",
     "sdk": 30,
-    "build": null
+    "build": "RTM5.220609.003.1585"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -26,6 +26,10 @@
         {
           "pkg": "com.google.android.partnersetup",
           "note": "Google RLZ attribution pings"
+        },
+        {
+          "pkg": "com.google.android.feedback",
+          "note": "feedback reporter (second unit)"
         }
       ]
     },
@@ -78,8 +82,11 @@
         },
         {
           "pkg": "com.xiaomi.mitv.manualhelp",
-          "note": "not on this model (there is no on-screen manual package)",
-          "optional": true
+          "note": "on-screen manual (second unit only)"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "note": "print spooler (second unit)"
         }
       ]
     },
@@ -88,8 +95,8 @@
       "packages": [
         {
           "pkg": "com.mitv.milinkservice",
-          "note": "not on this model",
-          "optional": true
+          "optional": true,
+          "note": "not on this model"
         },
         {
           "pkg": "com.xiaomi.mitv.smartshare"
@@ -117,6 +124,11 @@
         {
           "pkg": "com.mitv.gallery",
           "note": "Galeri"
+        },
+        {
+          "pkg": "com.google.android.apps.tv.dreamx",
+          "optional": true,
+          "note": "ambient screensaver; set screensaver_components first"
         }
       ]
     },
@@ -147,6 +159,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-mosr4/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

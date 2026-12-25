@@ -127,11 +127,106 @@
           "pkg": "com.google.android.apps.tv.launcherx"
         }
       ]
+    },
+    {
+      "title": "TCL and Google extras",
+      "packages": [
+        {
+          "pkg": "com.tcl.tv.plus",
+          "optional": true,
+          "note": "TCLtv+ free streaming app; untick its shortcut in the Input panel's \"+\" editor too"
+        },
+        {
+          "pkg": "com.tcl.gamebar",
+          "optional": true,
+          "note": "game bar overlay on HDMI inputs"
+        },
+        {
+          "pkg": "com.tcl.ui_mediaCenter",
+          "optional": true,
+          "note": "USB media player"
+        },
+        {
+          "pkg": "com.tcl.browser",
+          "optional": true,
+          "note": "TCL web browser"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true,
+          "note": "Play Games"
+        },
+        {
+          "pkg": "com.tcl.t_solo",
+          "optional": true,
+          "note": "T-Solo \"listen alone\" screen; headphones still pair in Settings without it"
+        }
+      ]
+    },
+    {
+      "title": "Streaming apps (the last five are placeholders that download the app when opened)",
+      "packages": [
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.disney.disneyplus",
+          "optional": true,
+          "note": "Disney+"
+        },
+        {
+          "pkg": "com.hulu.livingroomplus",
+          "optional": true,
+          "note": "Hulu"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvunplugged",
+          "optional": true,
+          "note": "YouTube TV"
+        },
+        {
+          "pkg": "com.tubitv",
+          "optional": true,
+          "note": "Tubi"
+        },
+        {
+          "pkg": "com.haystack.android",
+          "optional": true,
+          "note": "Haystack News"
+        },
+        {
+          "pkg": "com.instagram.airwave",
+          "optional": true,
+          "note": "Instagram for TV"
+        }
+      ]
+    },
+    {
+      "title": "Voice assistant: the remote's mic button stops working without it",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant, voice search and Gemini"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-65qm8l-google-tv/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

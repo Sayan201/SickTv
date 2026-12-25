@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "t-mobile-hy44g",
+  "name": "T-Mobile TV Box HY44G",
+  "tested": {
+    "os": "Android TV 12",
+    "sdk": 31,
+    "build": "STTC.230104.002.C3.4.4_20250729"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "--- Google extras not used on this box ---",
+      "packages": [
+        {
+          "pkg": "com.google.android.partnersetup"
+        },
+        {
+          "pkg": "com.google.android.onetimeinitializer"
+        },
+        {
+          "pkg": "com.android.statementservice"
+        },
+        {
+          "pkg": "com.android.dreams.basic"
+        },
+        {
+          "pkg": "com.android.wallpaperbackup"
+        },
+        {
+          "pkg": "com.android.managedprovisioning"
+        },
+        {
+          "pkg": "com.android.hotspot2.osulogin"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar"
+        },
+        {
+          "pkg": "com.google.android.tvrecommendations"
+        }
+      ]
+    },
+    {
+      "title": "--- Skyworth / T-Mobile operator layer ---",
+      "packages": [
+        {
+          "pkg": "android.autoinstalls.config.dt.cz.sk.hy44g"
+        },
+        {
+          "pkg": "com.sdt.customization"
+        },
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant voice search"
+        },
+        {
+          "pkg": "com.canalplus.canalplus",
+          "optional": true,
+          "note": "Canal+"
+        },
+        {
+          "pkg": "com.disney.disneyplus",
+          "optional": true,
+          "note": "Disney+"
+        },
+        {
+          "pkg": "com.wbd.stream",
+          "optional": true,
+          "note": "Max / HBO Max"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/t-mobile-hy44g/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

@@ -3,13 +3,34 @@
   "id": "sony-bravia-4k-vh2",
   "name": "Sony BRAVIA 4K VH2",
   "tested": {
-    "os": "Android 12",
+    "os": "Google TV 12",
     "sdk": 31,
     "build": "BRAVIA_VH2_EU-user"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
   "groups": [
+    {
+      "title": "Fourth unit: owner-selected streaming/social apps (off by choice there; uncomment the ones you don't use)",
+      "packages": [
+        {
+          "pkg": "com.spotify.tv.android",
+          "optional": true
+        },
+        {
+          "pkg": "com.aspiro.tidal",
+          "optional": true
+        },
+        {
+          "pkg": "com.curiosity.curiositystream.androidtv",
+          "optional": true
+        },
+        {
+          "pkg": "com.facebook.katana",
+          "optional": true
+        }
+      ]
+    },
     {
       "title": "ACR viewing tracker",
       "packages": [
@@ -30,12 +51,19 @@
         },
         {
           "pkg": "com.sony.dtv.da.service"
+        }
+      ]
+    },
+    {
+      "title": "Kept enabled, both: on BRAVIA_VH2, disabling either one stopped Ethernet through a USB-to-Ethernet",
+      "packages": [
+        {
+          "pkg": "com.sonyericsson.idd.agent",
+          "optional": true
         },
         {
-          "pkg": "com.sonyericsson.idd.agent"
-        },
-        {
-          "pkg": "com.sony.dtv.sonybugreportsys"
+          "pkg": "com.sony.dtv.sonybugreportsys",
+          "optional": true
         },
         {
           "pkg": "com.google.android.feedback"
@@ -75,10 +103,250 @@
       ]
     },
     {
-      "title": "Google TV setup wizard: claims HOME and takes over once the stock launcher is disabled",
+      "title": "Sony promo and IoT apps: already off at the factory on the EU unit, shipped enabled on the UC one",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.promos",
+          "note": "\"Freeplay\" tile"
+        },
+        {
+          "pkg": "com.sony.dtv.sonyselect",
+          "note": "Sony Select app promos"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.iot"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.iot.remotestart"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.vendorprotocol",
+          "note": "hotel/B2B control protocol"
+        }
+      ]
+    },
+    {
+      "title": "Asia-Pacific unit: Sony agents and promo surfaces not covered above",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.sonytab",
+          "note": "Sony tab row on the Google TV home"
+        },
+        {
+          "pkg": "android.autoinstalls.config.sony.bravia",
+          "note": "partner apps pushed in after setup"
+        },
+        {
+          "pkg": "com.sony.dtv.lastaccess",
+          "note": "usage agent"
+        },
+        {
+          "pkg": "com.sony.dtv.usercontext",
+          "note": "usage agent"
+        },
+        {
+          "pkg": "com.vewd.core.integration.dia",
+          "note": "Vewd (Opera TV) app-store integration"
+        },
+        {
+          "pkg": "com.sony.dtv.helpguidecontents",
+          "note": "help guide content"
+        },
+        {
+          "pkg": "com.sony.dtv.livingfit",
+          "note": "Living Decor / ambient service"
+        }
+      ]
+    },
+    {
+      "title": "Asia-Pacific unit: preloaded apps, off by the owner's choice",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.osat.music",
+          "note": "music player; re-enable to play music from USB"
+        },
+        {
+          "pkg": "com.amazon.music.tv"
+        },
+        {
+          "pkg": "com.gaana.fire_tv",
+          "note": "Gaana"
+        },
+        {
+          "pkg": "com.appgeneration.itunerfree",
+          "note": "iTuner radio"
+        },
+        {
+          "pkg": "com.sonypicturescore",
+          "note": "Sony Pictures Core (factory-disabled on the EU unit)"
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "note": "Google TV Movies & TV"
+        }
+      ]
+    },
+    {
+      "title": "accessibility.tutorial and gestureapp were disabled on 25-26 October and lived with for at least five days; the DLNA",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.b2b.hotelmode",
+          "optional": true,
+          "note": "hotel/pro mode"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.rs232csupport",
+          "optional": true,
+          "note": "RS-232C control for hotel installs"
+        },
+        {
+          "pkg": "com.sony.dtv.accessibility.tutorial",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.gestureapp",
+          "optional": true,
+          "note": "BRAVIA CAM gestures (no camera on the X80J)"
+        },
+        {
+          "pkg": "com.sonyericsson.dlna",
+          "optional": true,
+          "note": "DLNA media server/renderer; Chromecast is separate"
+        },
+        {
+          "pkg": "com.sony.huey.dlna.module",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.huey.dlna.renderersettings",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.ecodashboard",
+          "optional": true,
+          "note": "Eco dashboard; seventh unit only, lived with six days"
+        }
+      ]
+    },
+    {
+      "title": "don't use. The first unit's Apple TV app is factory-disabled. That owner also disabled the Assistant packages",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.airplayapp",
+          "optional": true,
+          "note": "AirPlay"
+        },
+        {
+          "pkg": "com.sony.dtv.hbbtvplayer",
+          "optional": true,
+          "note": "HbbTV red-button player for broadcast channels"
+        },
+        {
+          "pkg": "com.apple.atve.sony.appletv",
+          "optional": true,
+          "note": "Apple TV app"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "install-attribution provider"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "TalkBack screen reader; keep it if anyone in the house needs it"
+        },
+        {
+          "pkg": "com.sony.dtv.QuickSetupCustomizer",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntime.normal",
+          "optional": true,
+          "note": "hotel/pro mode runtime, with the three below"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntime.privilege",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntimeextension.bpk",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntimeextension.node_20_11_1",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.distancealert",
+          "optional": true,
+          "note": "BRAVIA CAM, with the two below; no camera on this set"
+        },
+        {
+          "pkg": "com.sony.dtv.sensingcamera.fwupdate",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.sensingcamera.settings",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.notificationcenter",
+          "optional": true,
+          "note": "\"BRAVIA notifications\" inbox"
+        }
+      ]
+    },
+    {
+      "title": "On the A80L (VH22) with it off, com.sony.dtv.sonysystemservice asks for its provider every 500 ms and logcat",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith"
+        }
+      ]
+    },
+    {
+      "title": "claiming HOME first:",
+      "packages": [
+        {
+          "pkg": "com.google.android.apps.tv.launcherx",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.launcherxcustomizer",
+          "optional": true,
+          "note": "Sony's add-on for launcherx; disabled with it on the PA unit"
+        }
+      ]
+    },
+    {
+      "title": "Eighth unit: Assistant and Sony's Media Player, off by that owner's choice, one evening only. With the",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant"
+        },
+        {
+          "pkg": "com.sony.dtv.voicesearch",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.assistantadapter",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.smartmediaapp",
+          "optional": true,
+          "note": "Sony Media Player (USB and network files)"
         }
       ]
     }
@@ -86,6 +354,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-4k-vh2/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

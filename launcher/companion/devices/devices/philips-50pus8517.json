@@ -4,14 +4,14 @@
   "name": "Philips 50PUS8517/12",
   "tested": {
     "os": "Android TV 11",
-    "sdk": null,
-    "build": null
+    "sdk": 30,
+    "build": "RTT2.211108.001"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
   "groups": [
     {
-      "title": "TP Vision telemetry. org.droidtv.gel runs inside the candeebug process",
+      "title": "(android:process=\"org.droidtv.candeebug\"), so disabling candeebug alone leaves a process with",
       "packages": [
         {
           "pkg": "org.droidtv.candeebug",
@@ -77,12 +77,7 @@
         {
           "pkg": "org.droidtv.android.fitness",
           "note": "Fitness Buddy"
-        }
-      ]
-    },
-    {
-      "title": "Philips features this owner does not use. Check each against your own setup.",
-      "packages": [
+        },
         {
           "pkg": "org.droidtv.amazonalexa",
           "note": "Alexa bridge; live TV holds a binding into it, so test channel zapping and the EPG after disabling -- NOT exercised on this unit"
@@ -193,12 +188,12 @@
       ]
     },
     {
-      "title": "Stock launcher and its content engine, replaced by launcher/ (or Projectivy).",
+      "title": "(OPEN_NOTIFICATIONS_PANEL and friends), so that panel is gone device-wide, not just from the",
       "packages": [
         {
           "pkg": "com.google.android.tvlauncher",
-          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved # 190 MB resident, the single heaviest process on this TV",
-          "optional": true
+          "optional": true,
+          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved # 190 MB resident, the single heaviest process on this TV"
         },
         {
           "pkg": "com.google.android.tvrecommendations",
@@ -207,7 +202,7 @@
       ]
     },
     {
-      "title": "Stock YouTube, replaced by SmartTube (ads and sponsor segments). 119 MB resident vs ~35 MB.",
+      "title": "package and will stop doing anything. The remote on this particular unit has no such key, so",
       "packages": [
         {
           "pkg": "com.google.android.youtube.tv"
@@ -218,6 +213,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/philips-50pus8517/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

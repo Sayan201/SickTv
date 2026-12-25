@@ -3,9 +3,9 @@
   "id": "insignia-ns55f301na25",
   "name": "Insignia 55\" Class F30 4K Fire TV",
   "tested": {
-    "os": "Fire OS 7",
+    "os": "Fire OS 7 / Android 9",
     "sdk": 28,
-    "build": null
+    "build": "PS7715.5585N."
   },
   "launcher": null,
   "keep": [],
@@ -212,9 +212,6 @@
           "pkg": "com.amazon.csm.htmlruntime"
         },
         {
-          "pkg": "com.amazon.spiderpork"
-        },
-        {
           "pkg": "com.amazon.recess"
         },
         {
@@ -260,6 +257,10 @@
         {
           "pkg": "com.amazon.gamehub",
           "note": "Amazon Luna / GameHub"
+        },
+        {
+          "pkg": "com.amazon.spiderpork",
+          "note": "Amazon Luna game player: Luna's \"Open app\" needs it (keep it with gamehub)"
         },
         {
           "pkg": "com.amazon.tv.localgallery"
@@ -359,6 +360,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/insignia-ns55f301na25/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

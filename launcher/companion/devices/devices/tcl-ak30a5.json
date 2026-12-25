@@ -4,8 +4,8 @@
   "name": "TCL ak30a5 — Chinese-market TCL Android TV 9",
   "tested": {
     "os": "Android TV 9",
-    "sdk": null,
-    "build": null
+    "sdk": 28,
+    "build": "GENERATIONS"
   },
   "launcher": "com.tcl.cyberui",
   "keep": [],
@@ -20,6 +20,26 @@
         {
           "pkg": "com.tcl.bi",
           "note": "analytics/behaviour reporting"
+        }
+      ]
+    },
+    {
+      "title": "20250610 unit, tested on one set (the 20230208 list keeps these on); uncomment to disable:",
+      "packages": [
+        {
+          "pkg": "com.tcl.recognize.service",
+          "optional": true,
+          "note": "screen recognition; also a silent-install channel."
+        }
+      ]
+    },
+    {
+      "title": "re-enable this first if 小T misbehaves",
+      "packages": [
+        {
+          "pkg": "com.tcl.c2dm.client",
+          "optional": true,
+          "note": "push channel used by some TCL apps. Disabled on the"
         }
       ]
     },
@@ -68,8 +88,14 @@
         },
         {
           "pkg": "com.tcl.versionUpdateApp",
-          "note": "TCL updater (the OTA package com.snm.upgrade is already"
-        },
+          "optional": true,
+          "note": "TCL updater, kept on so updates arrive (the OTA package com.snm.upgrade is already"
+        }
+      ]
+    },
+    {
+      "title": "disabled at the factory on this model)",
+      "packages": [
         {
           "pkg": "com.tcl.tvhealthcheck",
           "note": "diagnostics uploader"
@@ -89,98 +115,68 @@
       "packages": [
         {
           "pkg": "com.tcl.ttvs",
-          "note": "3rd-party data/ACR. Also serves com.tcl.ttvs.proxy.business.data,",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.c2dm.client",
-          "note": "push channel used by some TCL apps",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.usercenter",
-          "note": "TCL account (needed to sign in to TCL services)",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.m",
-          "note": "unidentified TCL helper; left enabled on purpose",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.convergehome",
-          "note": "TCL content aggregator; not the HOME app on this build",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.walleve",
-          "note": "TCL 小T voice assistant, plus com.tcl.walleve.aidaemon",
-          "optional": true
-        },
-        {
-          "pkg": "com.audiocn.karaoke.micmanager",
-          "note": "mic handling for the karaoke app, plus com.tcl.micmanager",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.MultiScreenInteraction_TV",
-          "note": "phone screen mirroring / \"多屏互动\" in the source panel",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.miracast",
-          "note": "Miracast / \"无线投屏\" in the source panel",
-          "optional": true
-        },
-        {
-          "pkg": "com.tcl.weixin",
-          "note": "WeChat on TV",
-          "optional": true
+          "optional": true,
+          "note": "3rd-party data/ACR. Also serves com.tcl.ttvs.proxy.business.data,"
         }
       ]
     },
     {
-      "title": "Preloaded third-party apps — comment out the ones you watch",
+      "title": "unit for the ACR reporting; that menu was not re-tested there",
       "packages": [
         {
-          "pkg": "com.xftv.tv",
-          "note": "云视听极光 (Tencent Video)",
-          "optional": true
+          "pkg": "com.tcl.usercenter",
+          "optional": true,
+          "note": "TCL account (needed to sign in to TCL services)"
         },
         {
-          "pkg": "com.newtv.cboxtv",
-          "note": "奇异果 (iQIYI)",
-          "optional": true
+          "pkg": "com.tcl.m",
+          "optional": true,
+          "note": "unidentified TCL helper; left enabled on purpose"
         },
         {
-          "pkg": "com.xiaodianshi.tv.yst",
-          "note": "小电视 (Bilibili)",
-          "optional": true
+          "pkg": "com.tcl.convergehome",
+          "optional": true,
+          "note": "TCL content aggregator; not the HOME app on this build"
         },
         {
-          "pkg": "com.cibn.tv",
-          "note": "CIBN 高清影视",
-          "optional": true
+          "pkg": "com.tcl.walleve",
+          "optional": true,
+          "note": "TCL 小T voice assistant, plus com.tcl.walleve.aidaemon"
         },
         {
-          "pkg": "com.baidu.netdisk.tv",
-          "note": "Baidu Netdisk",
-          "optional": true
+          "pkg": "com.audiocn.karaoke.micmanager",
+          "optional": true,
+          "note": "mic handling for the karaoke app, plus com.tcl.micmanager"
         },
         {
-          "pkg": "com.netease.cloudmusic.tv",
-          "note": "NetEase Cloud Music",
-          "optional": true
+          "pkg": "com.tcl.MultiScreenInteraction_TV",
+          "optional": true,
+          "note": "phone screen mirroring / \"多屏互动\" in the source panel"
         },
         {
-          "pkg": "com.quark.yun.tv",
-          "note": "Quark cloud drive",
-          "optional": true
+          "pkg": "com.tcl.miracast",
+          "optional": true,
+          "note": "Miracast / \"无线投屏\" in the source panel"
         },
         {
-          "pkg": "com.huawei.himovceie",
-          "note": "Huawei AI Life",
-          "optional": true
+          "pkg": "com.tcl.weixin",
+          "optional": true,
+          "note": "WeChat on TV"
+        }
+      ]
+    },
+    {
+      "title": "entries and are left as they are - but by the same mechanism they would make the 儿童 and 音乐",
+      "packages": [
+        {
+          "pkg": "com.tcl.tshop",
+          "optional": true,
+          "note": "电视购物商城 (shopping mall)"
+        },
+        {
+          "pkg": "com.tcl.vod",
+          "optional": true,
+          "note": "腾讯视频 (Tencent Video)"
         }
       ]
     }
@@ -188,6 +184,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-ak30a5/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

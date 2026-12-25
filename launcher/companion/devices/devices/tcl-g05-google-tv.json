@@ -3,9 +3,9 @@
   "id": "tcl-g05-google-tv",
   "name": "TCL Smart TV Pro",
   "tested": {
-    "os": "Android 11",
-    "sdk": null,
-    "build": null
+    "os": "Google TV 11",
+    "sdk": 30,
+    "build": "AR2101"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -56,8 +56,13 @@
       "packages": [
         {
           "pkg": "com.tcl.ttvs",
-          "note": "TCL BI/awareness/identifier services"
-        },
+          "note": "TCL BI/awareness/identifier services and Samba TV ACR; on AR71"
+        }
+      ]
+    },
+    {
+      "title": "also the firmware updater (kept on the 55Q750G for updates)",
+      "packages": [
         {
           "pkg": "com.tcl.guard",
           "note": "TGuard: \"health info\", device-use tracking, memory cleaner"
@@ -121,6 +126,32 @@
       ]
     },
     {
+      "title": "Streaming apps one owner did not use (55Q750G); uncomment the ones you don't use either",
+      "packages": [
+        {
+          "pkg": "com.google.android.youtube.tvunplugged",
+          "optional": true,
+          "note": "YouTube TV"
+        },
+        {
+          "pkg": "com.tubitv",
+          "optional": true
+        },
+        {
+          "pkg": "com.plexapp.android",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "For the Clean Your TV launcher (see \"Replacing the launcher\" above). disable.sh skips it while it owns",
+      "packages": [
+        {
+          "pkg": "com.google.android.tungsten.setupwraith"
+        }
+      ]
+    },
+    {
       "title": "Voice, casting and assistants (owner's choice; comment out what you use)",
       "packages": [
         {
@@ -145,8 +176,8 @@
         },
         {
           "pkg": "com.tcl.airplay2",
-          "note": "AirPlay, together with the next line",
-          "optional": true
+          "optional": true,
+          "note": "AirPlay, together with the next line"
         },
         {
           "pkg": "com.mediatek.AirplayAPK",
@@ -158,6 +189,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-g05-google-tv/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

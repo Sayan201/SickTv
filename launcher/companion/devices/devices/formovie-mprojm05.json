@@ -97,6 +97,26 @@
       ]
     },
     {
+      "title": "services; never launched. Autofocus itself is com.fengmi.projector.imaging",
+      "packages": [
+        {
+          "pkg": "com.formovie.launchboard",
+          "optional": true,
+          "note": "untested for days: Formovie app drawer (MainActivity with ALL_APPS and a"
+        }
+      ]
+    },
+    {
+      "title": "unit the day of the run with Home and HDMI unaffected; not lived with yet",
+      "packages": [
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "off by choice on the third unit (no account); preloaded, so disabled"
+        }
+      ]
+    },
+    {
       "title": "Stock launcher (only after the new launcher is Home)",
       "packages": [
         {
@@ -108,6 +128,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/formovie-mprojm05/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

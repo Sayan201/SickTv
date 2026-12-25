@@ -64,6 +64,76 @@
   ],
   "groups": [
     {
+      "title": "DO NOT DISABLE on XGIMI (projector hardware and inputs):",
+      "packages": [
+        {
+          "pkg": "com.xgimi.autokst",
+          "optional": true,
+          "note": "auto keystone correction (system uid)"
+        },
+        {
+          "pkg": "com.xgimi.windowsystem",
+          "optional": true,
+          "note": "keystone/window service (kstActivity, WondowService)"
+        },
+        {
+          "pkg": "com.xgimi.tof",
+          "optional": true,
+          "note": "ToF autofocus calibration"
+        },
+        {
+          "pkg": "com.xgimi.tvinput",
+          "optional": true,
+          "note": "HDMI 1-3 TV input services"
+        },
+        {
+          "pkg": "com.xgimi.xhplayer",
+          "optional": true,
+          "note": "HDMI input player + game mode"
+        },
+        {
+          "pkg": "com.xgimi.bluetoothservice",
+          "optional": true,
+          "note": "Bluetooth remote service"
+        },
+        {
+          "pkg": "com.xgimi.misckey",
+          "optional": true,
+          "note": "remote keys, focus/keystone shortcuts, wall-colour adaptation"
+        },
+        {
+          "pkg": "com.xgimi.uiconfiguration",
+          "optional": true,
+          "note": "global key receiver, power listener"
+        },
+        {
+          "pkg": "com.xgimi.xrmservice",
+          "optional": true,
+          "note": "picture/sound adaptation, brightness boost"
+        },
+        {
+          "pkg": "com.xgimi.soundermodeservice",
+          "optional": true,
+          "note": "Bluetooth speaker mode"
+        },
+        {
+          "pkg": "com.xgimi.xgimiservice",
+          "optional": true,
+          "note": "core XGIMI system service"
+        },
+        {
+          "pkg": "com.xgimi.simpservice",
+          "optional": true,
+          "note": "install service, purpose unclear: kept"
+        },
+        {
+          "pkg": "com.xgimi.overseas.xgimiatvbootwizard",
+          "optional": true,
+          "note": "first-boot wizard: kept, setup wizards can hold Home or provisioning"
+        }
+      ]
+    },
+    {
       "title": "Store demo, factory and test tools",
       "packages": [
         {
@@ -185,6 +255,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xgimi-horizon-s-pro/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

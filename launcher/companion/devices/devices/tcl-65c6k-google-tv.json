@@ -124,6 +124,44 @@
       ]
     },
     {
+      "title": "Spare webviews, print spooler and MediaTek background detection (fourth unit; also in the AU Android 14 list)",
+      "packages": [
+        {
+          "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.tcl.android.webview",
+          "note": "spare webview; com.google.android.webview is the active one"
+        },
+        {
+          "pkg": "com.mediatek.support.webview",
+          "note": "spare webview"
+        },
+        {
+          "pkg": "com.mediatek.backgrounddetection"
+        }
+      ]
+    },
+    {
+      "title": "Also off on the fourth unit, one day so far (lived with on the Android 12 EU list); uncomment to try them",
+      "packages": [
+        {
+          "pkg": "com.mediatek.network",
+          "optional": true,
+          "note": "MediaTek network monitor; Wi-Fi and ADB kept working"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.onetimeinitializer",
+          "optional": true,
+          "note": "runs once at first setup"
+        }
+      ]
+    },
+    {
       "title": "Off by the owner's choice",
       "packages": [
         {
@@ -196,6 +234,36 @@
         {
           "pkg": "com.google.android.youtube.tv",
           "optional": true
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "optional": true,
+          "note": "Play Movies & TV (off on the fourth unit)"
+        },
+        {
+          "pkg": "com.disney.disneyplus",
+          "optional": true,
+          "note": "Disney+ (off on the fourth unit)"
+        },
+        {
+          "pkg": "com.wbd.stream",
+          "optional": true,
+          "note": "HBO Max (off on the fourth unit)"
+        },
+        {
+          "pkg": "com.iqiyi.i18n.tv",
+          "optional": true,
+          "note": "iQIYI (off on the fourth unit)"
+        },
+        {
+          "pkg": "com.tcl.t_solo",
+          "optional": true,
+          "note": "\"listen alone\" headphone audio (off on the fourth unit)"
+        },
+        {
+          "pkg": "com.tcl.hearaid",
+          "optional": true,
+          "note": "hearing test; off on the fourth unit, sound not checked; the India unit"
         }
       ]
     }
@@ -203,6 +271,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-65c6k-google-tv/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

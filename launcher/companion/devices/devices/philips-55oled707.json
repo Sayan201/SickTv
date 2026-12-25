@@ -4,14 +4,14 @@
   "name": "Philips 55OLED707/12",
   "tested": {
     "os": "Android TV 11",
-    "sdk": null,
-    "build": "21029"
+    "sdk": 30,
+    "build": "RTT2.211108.001"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
   "groups": [
     {
-      "title": "TP Vision telemetry, as in 50PUS8517. Disable candeebug and gel together.",
+      "title": "Philips browser, DLNA, IP control, firmware updates, and every streaming app this household",
       "packages": [
         {
           "pkg": "org.droidtv.candeebug",
@@ -77,12 +77,7 @@
         {
           "pkg": "org.droidtv.android.fitness",
           "note": "Fitness Buddy"
-        }
-      ]
-    },
-    {
-      "title": "Philips features this owner does not use. Check each against your own setup.",
-      "packages": [
+        },
         {
           "pkg": "org.droidtv.amazonalexa",
           "note": "Alexa bridge; 50PUS8517 warns that live TV binds into it. Channel changes and the TV guide still work with it disabled here"
@@ -93,8 +88,8 @@
         },
         {
           "pkg": "com.phorus.playfi.tv",
-          "note": "Play-Fi multi-room audio; re-enables itself at every boot, see note 2",
-          "optional": true
+          "optional": true,
+          "note": "Play-Fi multi-room audio; re-enables itself at every boot, see note 2"
         },
         {
           "pkg": "com.phorus.playfi.softap",
@@ -169,12 +164,12 @@
       ]
     },
     {
-      "title": "Stock launcher and its content engine. Disable the launcher FIRST; see 50PUS8517 for why.",
+      "title": "Doing it the other way round on this unit force-restarted the launcher and removed the",
       "packages": [
         {
           "pkg": "com.google.android.tvlauncher",
-          "note": "launcher/build-and-install.sh disables it after Home has moved; 182 MB resident at idle on this unit",
-          "optional": true
+          "optional": true,
+          "note": "launcher/build-and-install.sh disables it after Home has moved; 182 MB resident at idle on this unit"
         },
         {
           "pkg": "com.google.android.tvrecommendations",
@@ -186,6 +181,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/philips-55oled707/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

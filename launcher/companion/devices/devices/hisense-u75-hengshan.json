@@ -3,9 +3,9 @@
   "id": "hisense-u75-hengshan",
   "name": "Hisense U75",
   "tested": {
-    "os": "Android 12",
-    "sdk": null,
-    "build": "STT2.230310.002"
+    "os": "Google TV 12",
+    "sdk": 31,
+    "build": "STT2.230310.002."
   },
   "launcher": null,
   "keep": [
@@ -14,6 +14,15 @@
     }
   ],
   "groups": [
+    {
+      "title": "com.vt.udpserver          LAN discovery used by casting / the phone remote",
+      "packages": [
+        {
+          "pkg": "com.mediatek.dtv.tvinput.dvbtuner",
+          "optional": true
+        }
+      ]
+    },
     {
       "title": "Hisense ACR: automatic content recognition, the codePath is literally Vtp_ACR",
       "packages": [
@@ -130,7 +139,40 @@
       ]
     },
     {
-      "title": "Launcher phase only. Google TV's setup wizard also claims android.intent.category.HOME (priority 1,",
+      "title": "75U75N owner's choices, all reversible: apps that unit's owner does not use",
+      "packages": [
+        {
+          "pkg": "com.vt.tv.mobiledeviceconnectiontips",
+          "note": "Miracast screen mirroring (codePath Miracast); Chromecast and AirPlay kept"
+        },
+        {
+          "pkg": "com.vt.tv.mediacenter",
+          "note": "Media Center: USB and DLNA file player"
+        },
+        {
+          "pkg": "com.vt.tv.dlna",
+          "note": "DLNA renderer"
+        },
+        {
+          "pkg": "com.vt.tv.singlelisten",
+          "note": "MyMusic"
+        },
+        {
+          "pkg": "com.vt.roomcalibration",
+          "note": "room audio calibration prompt (RoomCalibration)"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "note": "Google Play Games"
+        }
+      ]
+    },
+    {
+      "title": "network, re-enter it with the remote. restore.sh re-enables it. On the 75U75N the saved network",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith"
@@ -141,6 +183,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/hisense-u75-hengshan/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

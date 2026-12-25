@@ -62,11 +62,20 @@
           "note": "Epson Online Meetings (video conferencing), owner does not use it"
         }
       ]
+    },
+    {
+      "title": "Batch 4: screensaver (set the launcher's ClockDream first, see the 24 November note)",
+      "packages": [
+        {
+          "pkg": "com.google.android.backdrop",
+          "note": "Ambient screensaver, showed Glance content after a Play update"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/epson-ls800/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

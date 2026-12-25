@@ -4,8 +4,8 @@
   "name": "Skyworth SWTV-21AE",
   "tested": {
     "os": "Android TV 14",
-    "sdk": null,
-    "build": null
+    "sdk": 34,
+    "build": "UKNV.260824.001"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -56,16 +56,26 @@
       ]
     },
     {
-      "title": "Stock home. Disable only after the new launcher is installed and set as home.",
+      "title": "This set has these off on the Croma unit; uncomment the ones you don't use:",
       "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant / voice search"
+        },
+        {
+          "pkg": "com.google.android.apps.mediashell",
+          "optional": true,
+          "note": "Chromecast built-in"
+        },
         {
           "pkg": "com.google.android.tvrecommendations",
           "note": "recommendation rows for the stock launcher"
         },
         {
           "pkg": "com.google.android.tvlauncher",
-          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved",
-          "optional": true
+          "optional": true,
+          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved"
         }
       ]
     }
@@ -73,6 +83,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/skyworth-swtv-21ae/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

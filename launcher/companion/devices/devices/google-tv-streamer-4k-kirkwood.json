@@ -60,6 +60,14 @@
       ]
     },
     {
+      "title": "longer act as TV speakers; HDMI and built-in audio are unaffected. Restore order: re-enable",
+      "packages": [
+        {
+          "pkg": "com.google.android.audioproxy"
+        }
+      ]
+    },
+    {
       "title": "Stock home. launcher/build-and-install.sh disables launcherx itself once the new launcher is",
       "packages": [
         {
@@ -80,6 +88,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/google-tv-streamer-4k-kirkwood/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

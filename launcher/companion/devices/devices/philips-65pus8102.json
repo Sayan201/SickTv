@@ -3,9 +3,9 @@
   "id": "philips-65pus8102",
   "name": "Philips 65PUS8102/12",
   "tested": {
-    "os": "Android TV 8.0.0",
+    "os": "Android TV 8.0",
     "sdk": 26,
-    "build": null
+    "build": "TPM171E_R.107.001.143.000"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -52,6 +52,10 @@
         {
           "pkg": "org.droidtv.gel",
           "note": "\"GEL\" metrics collector, runs inside the candeebug process; disable both"
+        },
+        {
+          "pkg": "org.droidtv.tv.frameworklogger",
+          "note": "Reads the reboot reasons and firmware-install records at boot and hands them to the Philips logger (uploadRebootDetails)"
         },
         {
           "pkg": "tv.inscape.tvclient.inscapeacr",
@@ -179,6 +183,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/philips-65pus8102/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

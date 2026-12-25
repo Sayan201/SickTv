@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "id": "sharp-4t-m60q6ca",
+  "name": "SHARP 4T-M60Q6CA",
+  "tested": {
+    "os": "Android 6.0",
+    "sdk": null,
+    "build": "SHARP"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "whose owner never uses the voice key has good reason to try them: disable them one at a time",
+      "packages": [
+        {
+          "pkg": "com.iflytek.xiri",
+          "optional": true,
+          "note": "voice front end"
+        },
+        {
+          "pkg": "com.iflytek.xiri2.system",
+          "optional": true,
+          "note": "voice engine"
+        },
+        {
+          "pkg": "com.iflytek.xiri2.hal",
+          "optional": true,
+          "note": "mic hardware layer"
+        },
+        {
+          "pkg": "com.iflytek.xiri2.fxc.sharp.iqy.search",
+          "optional": true,
+          "note": "voice search"
+        },
+        {
+          "pkg": "com.sharp.fxc.voicecontrol.system.fxcxirivoice",
+          "optional": true,
+          "note": "vendor voice service"
+        },
+        {
+          "pkg": "com.sharp.fxc.voicecontrol.action.voiceaction",
+          "optional": true,
+          "note": "voice key action"
+        },
+        {
+          "pkg": "com.sharp.fxc.ai.voice",
+          "optional": true,
+          "note": "vendor voice feature"
+        },
+        {
+          "pkg": "com.sharp.fxc.assistant",
+          "optional": true,
+          "note": "voice assistant"
+        }
+      ]
+    },
+    {
+      "title": "FxcSharpLauncher_Youku), so its own home row is streaming content: sign-in and the tiles it",
+      "packages": [
+        {
+          "pkg": "com.sharp.fxc.account",
+          "optional": true,
+          "note": "SHARP sign-in used by that row"
+        },
+        {
+          "pkg": "com.sharp.home.resource",
+          "optional": true,
+          "note": "the content the stock launcher displays"
+        },
+        {
+          "pkg": "com.foxconn.fxcsprcservice",
+          "optional": true,
+          "note": "platform service behind them"
+        }
+      ]
+    },
+    {
+      "title": "components the firmware registers for it - none reboot-tested on this unit:",
+      "packages": [
+        {
+          "pkg": "com.sharp.fxc.newsetupwiz",
+          "optional": true,
+          "note": "vendor first-run wizard: its steps, remote"
+        }
+      ]
+    },
+    {
+      "title": "# pairing, QR sign-in, entitlement screens",
+      "packages": [
+        {
+          "pkg": "com.mstar.android.setupwizard",
+          "optional": true,
+          "note": "platform-side wizard; the component that"
+        }
+      ]
+    },
+    {
+      "title": "# answers the \"setup is finished\" action",
+      "packages": [
+        {
+          "pkg": "com.mstar.android.pppoe",
+          "optional": true,
+          "note": "PPPoE dial-up; a boot receiver and a"
+        }
+      ]
+    },
+    {
+      "title": "# it if the set dials the line itself",
+      "packages": [
+        {
+          "pkg": "com.mstar.bluetooth3dservice",
+          "optional": true,
+          "note": "Bluetooth service behind 3D mode"
+        },
+        {
+          "pkg": "com.android.captiveportallogin",
+          "optional": true,
+          "note": "the page shown for a Wi-Fi that asks for"
+        }
+      ]
+    },
+    {
+      "title": "--- SHARP/FXC ad, telemetry and popup services ---",
+      "packages": [
+        {
+          "pkg": "com.sharp.fxc.adservice",
+          "note": "ad delivery"
+        },
+        {
+          "pkg": "com.sharp.fxc.recordcollect",
+          "note": "usage reporting"
+        },
+        {
+          "pkg": "com.sharp.fxc.fxctopactivity",
+          "note": "top-of-screen popup push"
+        },
+        {
+          "pkg": "com.sharp.fxc.upgrade",
+          "optional": true,
+          "note": "firmware updater: off on this set by the"
+        }
+      ]
+    },
+    {
+      "title": "--- Vendor first-run and screensaver ---",
+      "packages": [
+        {
+          "pkg": "com.sharp.app.userguide",
+          "note": "on-screen user guide"
+        },
+        {
+          "pkg": "com.sharp.fxc.fxcscreensaver",
+          "note": "vendor screensaver"
+        }
+      ]
+    },
+    {
+      "title": "--- AOSP screensavers and live wallpapers ---",
+      "packages": [
+        {
+          "pkg": "com.android.dreams.basic"
+        },
+        {
+          "pkg": "com.android.noisefield"
+        },
+        {
+          "pkg": "com.android.phasebeam"
+        },
+        {
+          "pkg": "com.android.wallpaper.holospiral"
+        },
+        {
+          "pkg": "com.android.wallpaper"
+        }
+      ]
+    },
+    {
+      "title": "--- AOSP bits a TV never uses ---",
+      "packages": [
+        {
+          "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.android.bluetoothmidiservice"
+        },
+        {
+          "pkg": "com.android.exchange"
+        },
+        {
+          "pkg": "com.android.onetimeinitializer"
+        },
+        {
+          "pkg": "com.android.htmlviewer"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/sharp-4t-m60q6ca/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

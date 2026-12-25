@@ -3,9 +3,9 @@
   "id": "xiaomi-mitv-axso2",
   "name": "Xiaomi MiTV-AXSO2",
   "tested": {
-    "os": "Android TV 9",
+    "os": "Android TV 9 / 11",
     "sdk": 28,
-    "build": null
+    "build": "PI.6432."
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -153,6 +153,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-axso2/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

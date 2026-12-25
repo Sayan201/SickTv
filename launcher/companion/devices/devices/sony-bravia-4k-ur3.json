@@ -94,22 +94,22 @@
         {
           "pkg": "com.sony.dtv.usercontext",
           "optional": true,
-          "note": "user context providers; also KD-43XH8196"
+          "note": "user context providers; also KD-43XH8196, KD-65XH8096"
         },
         {
           "pkg": "com.sony.dtv.sonybugreportsys",
           "optional": true,
-          "note": "Sony bug-report/log uploader; also KD-43XH8196"
+          "note": "Sony bug-report/log uploader; also KD-43XH8196, KD-65XH8096"
         },
         {
           "pkg": "com.sony.dtv.b2b.hotelmode",
           "optional": true,
-          "note": "hotel mode"
+          "note": "hotel mode; also KD-65XH8096"
         },
         {
           "pkg": "com.sony.dtv.b2b.rs232csupport",
           "optional": true,
-          "note": "RS-232 control for hotel installs"
+          "note": "RS-232 control for hotel installs; also KD-65XH8096"
         },
         {
           "pkg": "com.sony.dtv.recservice",
@@ -124,12 +124,12 @@
       ]
     },
     {
-      "title": "# com.android.dreams.basic/.Colors rather than the static ClockDream)",
+      "title": "KD-43XH8196, disabled by choice and reboot-checked there (its owner does not cast to the TV); all but",
       "packages": [
         {
           "pkg": "com.sony.dtv.videoframeserver",
           "optional": true,
-          "note": "reads Samba TV data and the EPG; INTERNET"
+          "note": "reads Samba TV data and the EPG; INTERNET; also KD-65XH8096"
         },
         {
           "pkg": "com.google.android.apps.mediashell",
@@ -139,12 +139,193 @@
         {
           "pkg": "com.sony.dtv.airplayapp",
           "optional": true,
-          "note": "AirPlay receiver (persistent)"
+          "note": "AirPlay receiver (persistent); also KD-65XH8096"
         },
         {
           "pkg": "com.sony.dtv.homekit",
           "optional": true,
-          "note": "HomeKit (persistent)"
+          "note": "HomeKit (persistent); also KD-65XH8096"
+        }
+      ]
+    },
+    {
+      "title": "KD-65XH8096 only, disabled by choice and reboot-checked there (one day so far). All but the Apple TV app are",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.bivlinfo",
+          "optional": true,
+          "note": "Discover feeds"
+        },
+        {
+          "pkg": "android.autoinstalls.config.sony.bravia",
+          "optional": true,
+          "note": "Play auto-install of partner apps"
+        },
+        {
+          "pkg": "com.sony.dtv.tvlaunchercustomizer",
+          "optional": true,
+          "note": "stock launcher rows and app order; the remote's app buttons do not use it"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.iot",
+          "optional": true,
+          "note": "\"TV Control with Smart Speakers\" (Alexa / Google Home), INTERNET"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.iot.remotestart",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.auth",
+          "optional": true,
+          "note": "Sony \"seeds\" account link for the two above"
+        },
+        {
+          "pkg": "com.apple.atve.sony.appletv",
+          "optional": true,
+          "note": "Apple TV app, unused there"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.prosettings",
+          "optional": true,
+          "note": "professional mode settings"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.importexport",
+          "optional": true,
+          "note": "professional mode import/export"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntime.normal",
+          "optional": true,
+          "note": "hotel-mode Node.js runtime"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntime.privilege",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntimeextension.node_20_11_1",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.sonyloglevelsettingsys",
+          "optional": true,
+          "note": "system log level tool"
+        },
+        {
+          "pkg": "com.sony.dtv.smartmediaapp",
+          "optional": true,
+          "note": "Sony media promo app"
+        },
+        {
+          "pkg": "com.sony.dtv.frame",
+          "optional": true,
+          "note": "photo frame"
+        },
+        {
+          "pkg": "com.sony.dtv.helpguidecontents",
+          "optional": true,
+          "note": "on-screen help guide"
+        },
+        {
+          "pkg": "com.sony.dtv.osat.music",
+          "optional": true,
+          "note": "Sony music player (plays music from USB)"
+        },
+        {
+          "pkg": "com.sony.dtv.actvilaplayer",
+          "optional": true,
+          "note": "acTVila player (Japanese video service, closed)"
+        },
+        {
+          "pkg": "jp.sony.regbravia",
+          "optional": true,
+          "note": "Japanese product registration"
+        },
+        {
+          "pkg": "com.sony.huey.dlna.renderersettings",
+          "optional": true,
+          "note": "DLNA renderer settings (the drive is still found without it)"
+        },
+        {
+          "pkg": "com.sonyericsson.dlna",
+          "optional": true,
+          "note": "DLNA media sharing (the drive is still found without it)"
+        },
+        {
+          "pkg": "com.mediatek.wfd",
+          "optional": true,
+          "note": "Miracast"
+        },
+        {
+          "pkg": "com.sony.dtv.networkapp.wifidirect",
+          "optional": true,
+          "note": "Wi-Fi Direct"
+        }
+      ]
+    },
+    {
+      "title": "6 MB; \"before\" read after many hours up, \"after\" minutes after a restart). The KD-65XH8096 note above says",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.videoframeserver",
+          "optional": true,
+          "note": "also KD-43XH8196, KD-65XH8096"
+        },
+        {
+          "pkg": "com.sony.dtv.interactivetvutil.output",
+          "optional": true
+        },
+        {
+          "pkg": "com.sony.dtv.notificationcenter",
+          "optional": true,
+          "note": "Sony's Notifications screen"
+        },
+        {
+          "pkg": "com.sony.dtv.interactivetvutil",
+          "optional": true,
+          "note": "action and log collectors; persistent"
+        },
+        {
+          "pkg": "com.sony.dtv.homekit",
+          "optional": true,
+          "note": "HomeKit; persistent. AirPlay's app stayed up without a crash loop"
+        },
+        {
+          "pkg": "com.sony.dtv.systemupdate",
+          "optional": true,
+          "note": "firmware update checks; better left on (the set stays on its S63 build"
+        },
+        {
+          "pkg": "com.sony.dtv.oadservice",
+          "optional": true,
+          "note": "with these off). com.sony.dtv.update was kept"
+        },
+        {
+          "pkg": "com.sony.dtv.smarthelp",
+          "optional": true,
+          "note": "on-screen Help"
+        },
+        {
+          "pkg": "com.sony.dtv.recapp",
+          "optional": true,
+          "note": "recorded-title list: REC LIST then has no app to open and the TV app"
+        }
+      ]
+    },
+    {
+      "title": "# shows \"Feature not available\" (README.md says how to silence it)",
+      "packages": [
+        {
+          "pkg": "com.vewd.core.integration.dia",
+          "optional": true,
+          "note": "\"Internet Browser\" tile; com.vewd.core.service stays on"
+        },
+        {
+          "pkg": "com.youview.poa",
+          "optional": true,
+          "note": "Freeview Play; also takes the remote's Guide and TV keys (README.md)."
         }
       ]
     }
@@ -152,6 +333,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-4k-ur3/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

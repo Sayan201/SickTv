@@ -32,15 +32,36 @@
           "pkg": "com.google.android.tvrecommendations"
         },
         {
-          "pkg": "com.google.android.leanbacklauncher.recommendations"
+          "pkg": "com.google.android.leanbacklauncher.recommendations",
+          "note": "TVINPUT_ALLOW=1 may be needed, see header"
         },
         {
           "pkg": "com.tcl.partnercustomizer",
           "note": "TCL promo rows / T-key content"
         },
         {
+          "pkg": "com.tcl.partnercustomizer.resource",
+          "note": "32S6500S unit only"
+        },
+        {
+          "pkg": "com.google.android.leanbacklauncher.partnerwidget",
+          "note": "32S6500S unit only"
+        },
+        {
+          "pkg": "com.google.android.leanbacklauncher.partnercustomizer",
+          "note": "32S6500S unit only"
+        },
+        {
+          "pkg": "com.tcl.dashboard",
+          "note": "\"TCL HOME\" tile: message box, gift box and promos; RT41KA unit only"
+        },
+        {
+          "pkg": "com.tcl.tv.tclhome_passive",
+          "note": "pushes TCL content to the home screen at boot; RT41KA unit only"
+        },
+        {
           "pkg": "android.autoinstalls.config.tcl.device",
-          "note": "Play auto-installs of partner apps"
+          "note": "Play auto-installs of partner apps; TVINPUT_ALLOW=1 may be needed"
         },
         {
           "pkg": "com.tcl.esticker",
@@ -61,6 +82,10 @@
         {
           "pkg": "com.tcl.copydatatotv",
           "note": "phone-to-TV copy helper, starts at boot"
+        },
+        {
+          "pkg": "com.tcl.waterfall.overseas",
+          "note": "TCL content/ad app (WebActivity, VideoPlayActivity, Firebase);"
         }
       ]
     },
@@ -79,6 +104,10 @@
         },
         {
           "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.tcl.useragreement",
+          "note": "one-time ToS screen, 32S6500S unit only"
         }
       ]
     },
@@ -99,7 +128,45 @@
       ]
     },
     {
-      "title": "Second pass, applied the same day. The launcher's Clock screensaver replaces Ambient Mode",
+      "title": "since most owners use them; uncomment any you don't:",
+      "packages": [
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.spotify.tv.android",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.apps.mediashell",
+          "optional": true,
+          "note": "Chromecast receiver"
+        },
+        {
+          "pkg": "com.tcl.MultiScreenInteraction_TV",
+          "optional": true,
+          "note": "TCL's Miracast-like screen mirroring/DLNA app"
+        },
+        {
+          "pkg": "com.ionitech.airscreen",
+          "optional": true,
+          "note": "AirScreen (AirPlay/Miracast receiver), RT41KA unit"
+        },
+        {
+          "pkg": "com.azteca.live",
+          "optional": true,
+          "note": "Azteca Live, RT41KA unit"
+        }
+      ]
+    },
+    {
+      "title": "tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.ClockDream'",
       "packages": [
         {
           "pkg": "com.google.android.backdrop",
@@ -137,6 +204,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-uniontv-latin-america/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

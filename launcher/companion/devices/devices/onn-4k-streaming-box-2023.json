@@ -22,6 +22,20 @@
       ]
     },
     {
+      "title": "Privacy Sandbox / federated learning (second unit; also on the onn 4K Plus list, same build). APEX modules",
+      "packages": [
+        {
+          "pkg": "com.android.adservices.api"
+        },
+        {
+          "pkg": "com.android.ondevicepersonalization.services"
+        },
+        {
+          "pkg": "com.android.federatedcompute.services"
+        }
+      ]
+    },
+    {
       "title": "Preloaded apps",
       "packages": [
         {
@@ -41,15 +55,16 @@
       ]
     },
     {
-      "title": "Google ambient mode screensaver (replaced by the launcher's Clock screensaver)",
+      "title": "Photos slideshow still works with launcherx disabled, as long as screensaver_components points at",
       "packages": [
         {
-          "pkg": "com.google.android.apps.tv.dreamx"
+          "pkg": "com.google.android.apps.tv.dreamx",
+          "optional": true
         }
       ]
     },
     {
-      "title": "Stock home. launcher/build-and-install.sh disables launcherx itself once the new launcher is installed",
+      "title": "and verified, and restore.sh re-enables it; setupwraith has to go too (it re-enables launcherx),",
       "packages": [
         {
           "pkg": "com.google.android.apps.tv.launcherx",
@@ -65,6 +80,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/onn-4k-streaming-box-2023/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

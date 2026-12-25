@@ -87,7 +87,9 @@
           "note": "AirPlay daemon; keep it for AirPlay if com.mediatek.AirplayAPK is there"
         },
         {
-          "pkg": "com.mediatek.backgrounddetection"
+          "pkg": "com.mediatek.backgrounddetection",
+          "optional": true,
+          "note": "KEEP: on the standby path; disabled, deep standby (STR) aborts (#4499)"
         },
         {
           "pkg": "com.mediatek.network"
@@ -160,7 +162,7 @@
       ]
     },
     {
-      "title": "Google TV's setup wizard claims Home (RecoveryActivity loop) once the stock launcher is disabled -",
+      "title": "see docs/TROUBLESHOOTING.md, \"The new launcher still doesn't own Home\". Uncomment it just before",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith",
@@ -172,6 +174,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-g08-eu-android12/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -3,8 +3,8 @@
   "id": "amazon-fire-tv-stick-4k-2018",
   "name": "Amazon Fire TV Stick 4K",
   "tested": {
-    "os": "Fire OS 6.7.1.1",
-    "sdk": 25,
+    "os": "Fire OS 6.7.1.1 / Android 7.1",
+    "sdk": 24,
     "build": null
   },
   "launcher": null,
@@ -15,24 +15,24 @@
       "packages": [
         {
           "pkg": "com.amazon.client.metrics",
-          "note": "protected by Fire OS, cannot be disabled without root",
-          "optional": true
+          "optional": true,
+          "note": "protected by Fire OS, cannot be disabled without root"
         },
         {
           "pkg": "com.amazon.client.metrics.api"
         },
         {
           "pkg": "com.amazon.device.metrics",
-          "note": "protected by Fire OS",
-          "optional": true
+          "optional": true,
+          "note": "protected by Fire OS"
         },
         {
           "pkg": "com.amazon.metrics.api"
         },
         {
           "pkg": "com.amazon.minerva.client.api",
-          "note": "protected by Fire OS",
-          "optional": true
+          "optional": true,
+          "note": "protected by Fire OS"
         },
         {
           "pkg": "com.amazon.tv.fw.metrics"
@@ -45,21 +45,21 @@
         },
         {
           "pkg": "com.amazon.device.logmanager",
-          "note": "protected by Fire OS",
-          "optional": true
+          "optional": true,
+          "note": "protected by Fire OS"
         },
         {
           "pkg": "com.amazon.device.crashmanager",
-          "note": "protected by Fire OS",
-          "optional": true
+          "optional": true,
+          "note": "protected by Fire OS"
         },
         {
           "pkg": "com.amazon.dp.logger"
         },
         {
           "pkg": "com.amazon.diode",
-          "note": "on-device analysis / diagnostics uploader (protected by Fire OS)",
-          "optional": true
+          "optional": true,
+          "note": "on-device analysis / diagnostics uploader (protected by Fire OS)"
         },
         {
           "pkg": "com.amazon.ceviche",
@@ -71,8 +71,8 @@
         },
         {
           "pkg": "com.fireos.usagestats.proxy",
-          "note": "reports app usage to Amazon (protected by Fire OS)",
-          "optional": true
+          "optional": true,
+          "note": "reports app usage to Amazon (protected by Fire OS)"
         },
         {
           "pkg": "com.amazon.wifilocker",
@@ -93,8 +93,8 @@
         },
         {
           "pkg": "com.amazon.ftvads.deeplinking",
-          "note": "ad deep links (protected by Fire OS)",
-          "optional": true
+          "optional": true,
+          "note": "ad deep links (protected by Fire OS)"
         },
         {
           "pkg": "com.amazon.hybridadidservice",
@@ -287,8 +287,8 @@
       "packages": [
         {
           "pkg": "com.amazon.tv.csapp",
-          "note": "customer service / help app (protected by Fire OS, cannot be disabled)",
-          "optional": true
+          "optional": true,
+          "note": "customer service / help app (protected by Fire OS, cannot be disabled)"
         },
         {
           "pkg": "com.amazon.privacypassservice",
@@ -312,8 +312,123 @@
         },
         {
           "pkg": "com.amazon.tv.oobe",
-          "note": "out-of-box setup wizard (protected by Fire OS, cannot be disabled). If it ever is disabled it must be re-enabled before a factory reset",
+          "optional": true,
+          "note": "out-of-box setup wizard (protected by Fire OS, cannot be disabled). If it ever is disabled it must be re-enabled before a factory reset"
+        }
+      ]
+    },
+    {
+      "title": "Alexa and Prime Video leftovers, for an owner who also drops voice search and Prime Video (see the header)",
+      "packages": [
+        {
+          "pkg": "com.amazon.vizzini",
+          "optional": true,
+          "note": "Alexa voice search; Fire OS re-enables it at every boot"
+        },
+        {
+          "pkg": "com.amazon.vizzini.ftvcds",
           "optional": true
+        },
+        {
+          "pkg": "com.amazon.aria",
+          "optional": true,
+          "note": "voice search screens"
+        },
+        {
+          "pkg": "com.amazon.cardinal",
+          "optional": true,
+          "note": "voice search screens"
+        },
+        {
+          "pkg": "com.amazon.alexa.datastore.app",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.aca",
+          "optional": true,
+          "note": "Alexa hints/cues"
+        },
+        {
+          "pkg": "com.amazon.audiohome",
+          "optional": true,
+          "note": "Alexa Home Theater"
+        },
+        {
+          "pkg": "com.amazon.spotify.mediabrowserservice",
+          "optional": true,
+          "note": "Spotify for Alexa (the Spotify app is separate)"
+        },
+        {
+          "pkg": "com.amazon.firebat",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.amazon.tv.support",
+          "optional": true,
+          "note": "Prime Video helper"
+        },
+        {
+          "pkg": "com.amazon.whisperplay.service.install",
+          "optional": true,
+          "note": "remote app install from the phone app (part of the whisperplay casting stack)"
+        }
+      ]
+    },
+    {
+      "title": "Firmware update push: Amazon no longer ships updates for this stick, the OTA packages themselves stay protected",
+      "packages": [
+        {
+          "pkg": "com.amazon.tv.forcedotaupdater.v2",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "Casting and mirroring (no Miracast, no DIAL/Fling from phones afterwards)",
+      "packages": [
+        {
+          "pkg": "com.amazon.cast.sink",
+          "optional": true,
+          "note": "Miracast receiver"
+        },
+        {
+          "pkg": "com.amazon.awvflingreceiver",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dialservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.ssdpservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.whisperplay.contracts",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "Added 2026-11-01 from the second unit, also disabled in other Fire OS lists here. Their role is not documented;",
+      "packages": [
+        {
+          "pkg": "com.amazon.recess"
+        },
+        {
+          "pkg": "com.amazon.naatyam"
+        },
+        {
+          "pkg": "com.amazon.neodelegate"
+        },
+        {
+          "pkg": "com.amazon.csm.htmlruntime",
+          "note": "HTML runtime for Amazon promos"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "note": "no printing on a TV"
         }
       ]
     }
@@ -321,6 +436,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/amazon-fire-tv-stick-4k-2018/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

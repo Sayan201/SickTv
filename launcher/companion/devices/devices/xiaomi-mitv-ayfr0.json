@@ -3,8 +3,8 @@
   "id": "xiaomi-mitv-ayfr0",
   "name": "Xiaomi TV Stick 4K",
   "tested": {
-    "os": "Android TV 14",
-    "sdk": 34,
+    "os": "Android TV 11 / 14",
+    "sdk": 30,
     "build": "UKG3.250107.001"
   },
   "launcher": "com.google.android.tvlauncher",
@@ -156,6 +156,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-ayfr0/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

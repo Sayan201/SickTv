@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "rocktek-g2-next",
+  "name": "RockTek G2 Next",
+  "tested": {
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "URO4.260304.046.15466781"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "Feedback",
+      "packages": [
+        {
+          "pkg": "com.google.android.feedback",
+          "note": "Google Feedback"
+        },
+        {
+          "pkg": "com.android.tv.feedbackconsent",
+          "note": "TV Feedback Consent"
+        }
+      ]
+    },
+    {
+      "title": "Android advertising and personalisation",
+      "packages": [
+        {
+          "pkg": "com.android.adservices.api",
+          "note": "Privacy Sandbox ad services"
+        },
+        {
+          "pkg": "com.android.ondevicepersonalization.services",
+          "note": "On-device personalisation"
+        },
+        {
+          "pkg": "com.android.federatedcompute.services",
+          "note": "Federated compute"
+        }
+      ]
+    },
+    {
+      "title": "Partner preloads",
+      "packages": [
+        {
+          "pkg": "android.autoinstalls.config.google.gtvpai",
+          "note": "Google TV partner app auto-install stub"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true,
+          "note": "Play Games"
+        },
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.disney.disneyplus",
+          "optional": true,
+          "note": "Disney+"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/rocktek-g2-next/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

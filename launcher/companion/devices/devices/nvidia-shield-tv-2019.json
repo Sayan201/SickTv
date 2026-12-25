@@ -7,7 +7,7 @@
     "sdk": 30,
     "build": "RQ1A.210105.003.7825199_4387.0822"
   },
-  "launcher": null,
+  "launcher": "com.google.android.tvlauncher",
   "keep": [],
   "groups": [
     {
@@ -52,12 +52,8 @@
       ]
     },
     {
-      "title": "Sponsored rows, promos and auto-installs",
+      "title": "2015/2017 one (foster_e), SHIELD Experience on Android 11 (docs/TROUBLESHOOTING.md). The sponsored rows it",
       "packages": [
-        {
-          "pkg": "com.google.android.tvrecommendations",
-          "note": "sponsored / \"Top picks\" rows on the stock home"
-        },
         {
           "pkg": "android.autoinstalls.config.nvidia",
           "note": "Play auto-installs of partner apps"
@@ -111,6 +107,10 @@
         {
           "pkg": "com.google.android.apps.nbu.smartconnect.tv",
           "note": "Google data-saver VPN"
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "note": "Google TV / Play Movies store app (second unit, three days, nothing broke)"
         }
       ]
     },
@@ -119,15 +119,18 @@
       "packages": [
         {
           "pkg": "com.nvidia.ota",
-          "note": "firmware updates OFF by choice; NVIDIA still ships security patches"
+          "optional": true,
+          "note": "firmware updates; off on the first unit by choice"
         },
         {
           "pkg": "com.nvidia.NvCPLUpdater",
+          "optional": true,
           "note": "control-panel updater, with the above"
         },
         {
           "pkg": "com.nvidia.KeyComboOta",
-          "note": "OTA key combo, with the above (the Pro example leaves this on)"
+          "optional": true,
+          "note": "OTA key combo, with the above"
         },
         {
           "pkg": "com.google.android.tv",
@@ -139,43 +142,43 @@
         },
         {
           "pkg": "com.google.android.speech.pumpkin",
-          "note": "kept: on-device speech, needed by the mic button",
-          "optional": true
+          "optional": true,
+          "note": "kept: on-device speech, needed by the mic button"
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "kept: Chromecast built-in",
-          "optional": true
+          "optional": true,
+          "note": "kept: Chromecast built-in"
         },
         {
           "pkg": "com.nvidia.shield.ask",
-          "note": "kept: Alexa / Google Home control",
-          "optional": true
+          "optional": true,
+          "note": "kept: Alexa / Google Home control"
         },
         {
           "pkg": "com.nvidia.shield.remote.server",
-          "note": "kept: SHIELD TV phone remote app",
-          "optional": true
+          "optional": true,
+          "note": "kept: SHIELD TV phone remote app"
         },
         {
           "pkg": "com.amazon.amazonvideo.livingroom.nvidia",
-          "note": "kept: Prime Video (system copy)",
-          "optional": true
+          "optional": true,
+          "note": "kept: Prime Video (system copy)"
         },
         {
           "pkg": "com.netflix.ninja",
-          "note": "kept",
-          "optional": true
+          "optional": true,
+          "note": "kept"
         },
         {
           "pkg": "com.google.android.youtube.tv",
-          "note": "kept",
-          "optional": true
+          "optional": true,
+          "note": "kept"
         },
         {
           "pkg": "com.google.android.youtube.tvmusic",
-          "note": "kept",
-          "optional": true
+          "optional": true,
+          "note": "kept"
         }
       ]
     },
@@ -209,12 +212,7 @@
         {
           "pkg": "com.android.wallpaperbackup",
           "note": "wallpaper backup agent"
-        }
-      ]
-    },
-    {
-      "title": "Already disabled before 2026-10-20 (not by this project). Left commented so restore.sh / restore.ps1",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.feedback",
           "optional": true
@@ -241,6 +239,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/nvidia-shield-tv-2019/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

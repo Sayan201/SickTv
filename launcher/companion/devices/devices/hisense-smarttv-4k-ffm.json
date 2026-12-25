@@ -4,8 +4,8 @@
   "name": "Hisense SmartTV 4K FFM",
   "tested": {
     "os": "Android TV 10",
-    "sdk": null,
-    "build": null
+    "sdk": 29,
+    "build": "QTG3.200902.001"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -15,6 +15,30 @@
       "packages": [
         {
           "pkg": "com.hisense.evservice"
+        }
+      ]
+    },
+    {
+      "title": "Google tracking and silent auto-installs (checked on the US U9DG, same build)",
+      "packages": [
+        {
+          "pkg": "com.google.android.partnersetup",
+          "note": "partner referral tracking"
+        },
+        {
+          "pkg": "android.autoinstalls.config.hisense.huangshan",
+          "note": "PAI: queues partner apps (Sling, FanDuel, Freevee tiles on the US set)"
+        },
+        {
+          "pkg": "com.google.android.feedback",
+          "note": "crash/feedback uploader"
+        },
+        {
+          "pkg": "com.google.android.tv.bugreportsender"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
+          "note": "unused on a TV"
         }
       ]
     },
@@ -52,12 +76,7 @@
         },
         {
           "pkg": "com.demo"
-        }
-      ]
-    },
-    {
-      "title": "Firmware updates. Re-enable all three to receive an OTA update.",
-      "packages": [
+        },
         {
           "pkg": "com.hisense.tv.ota"
         },
@@ -81,12 +100,7 @@
         },
         {
           "pkg": "com.google.android.youtube.tvmusic"
-        }
-      ]
-    },
-    {
-      "title": "Voice assistants. The remote's microphone button stops working.",
-      "packages": [
+        },
         {
           "pkg": "com.hisense.alexa"
         },
@@ -98,11 +112,117 @@
           "note": "Google Assistant and voice search"
         }
       ]
+    },
+    {
+      "title": "US (U9DG) preloaded streaming apps, off by choice. Comment out the ones you use. Kept on that set:",
+      "packages": [
+        {
+          "pkg": "com.google.android.youtube.tvkids"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvunplugged",
+          "note": "YouTube TV"
+        },
+        {
+          "pkg": "com.cbs.ott",
+          "note": "Paramount+"
+        },
+        {
+          "pkg": "tv.twitch.android.app"
+        },
+        {
+          "pkg": "com.vimeo.android.videoapp"
+        },
+        {
+          "pkg": "com.ted.android.tv"
+        },
+        {
+          "pkg": "com.clearchannel.iheartradio.tv"
+        },
+        {
+          "pkg": "com.espn.score_center"
+        },
+        {
+          "pkg": "com.foxsports.videogo"
+        },
+        {
+          "pkg": "com.nousguide.android.rbtv",
+          "note": "Red Bull TV"
+        },
+        {
+          "pkg": "com.abclocal.kabc.news",
+          "note": "ABC7 Los Angeles"
+        },
+        {
+          "pkg": "com.imdbtv.livingroom",
+          "note": "IMDb TV / Freevee"
+        },
+        {
+          "pkg": "com.yeelink.yeelightflow.hisense.overseas",
+          "note": "Yeelight smart-light app"
+        },
+        {
+          "pkg": "com.mediatek.androidbox",
+          "note": "Miracast screen sharing (WFDSinkTest)"
+        },
+        {
+          "pkg": "com.hisense.tv.hisremotenow",
+          "note": "RemoteNOW phone app"
+        },
+        {
+          "pkg": "com.hisense.tv.hisremotenowserver"
+        }
+      ]
+    },
+    {
+      "title": "com.jamdeo.tv.mediacenter (USB media), com.hisense.audio_update_service, com.vt.eula,",
+      "packages": [
+        {
+          "pkg": "com.hulu.livingroomplus",
+          "optional": true,
+          "note": "Hulu"
+        },
+        {
+          "pkg": "com.hbo.hbonow",
+          "optional": true,
+          "note": "the old HBO Max app; Max (com.wbd.stream) is a separate app"
+        },
+        {
+          "pkg": "com.foxsports.android",
+          "optional": true,
+          "note": "Fox Sports"
+        },
+        {
+          "pkg": "com.ncaa.mmlive.app",
+          "optional": true,
+          "note": "NCAA March Madness Live"
+        },
+        {
+          "pkg": "com.tubitv",
+          "optional": true,
+          "note": "Tubi"
+        },
+        {
+          "pkg": "com.tvapp.frndlytv",
+          "optional": true,
+          "note": "Frndly TV (its own TV input; see the header)"
+        },
+        {
+          "pkg": "com.beachbody.bod",
+          "optional": true,
+          "note": "Beachbody On Demand"
+        },
+        {
+          "pkg": "com.hisense.tv.dlna",
+          "optional": true,
+          "note": "DLNA renderer, off on this set (header); ports close at the next reboot"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/hisense-smarttv-4k-ffm/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

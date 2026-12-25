@@ -60,6 +60,76 @@
   ],
   "groups": [
     {
+      "title": "DO NOT DISABLE on this TV (kept and working):",
+      "packages": [
+        {
+          "pkg": "com.tcl.tv",
+          "optional": true,
+          "note": "Live TV app, plays HDMI, source picker on the Input key"
+        },
+        {
+          "pkg": "com.tcl.tvinput",
+          "optional": true,
+          "note": "TV input services for HDMI, AV and the tuner"
+        },
+        {
+          "pkg": "com.tcl.ttvs",
+          "optional": true,
+          "note": "firmware updater (see quirks)"
+        },
+        {
+          "pkg": "com.tcl.messagebox",
+          "optional": true,
+          "note": "carries a ttvs receiver (org.tcl.ttvs); kept to be safe"
+        },
+        {
+          "pkg": "com.tcl.system.server",
+          "optional": true,
+          "note": "remote-key plumbing"
+        },
+        {
+          "pkg": "com.tcl.tcl_bt_rcu_service",
+          "optional": true,
+          "note": "Bluetooth remote"
+        },
+        {
+          "pkg": "com.tcl.autopair",
+          "optional": true,
+          "note": "Bluetooth remote auto-pairing"
+        },
+        {
+          "pkg": "com.tcl.settings",
+          "optional": true,
+          "note": "picture/sound settings"
+        },
+        {
+          "pkg": "com.tcl.dashboard",
+          "optional": true,
+          "note": "\"TCL HOME\" tile; kept, only hidden in the launcher config"
+        },
+        {
+          "pkg": "com.tcl.suspension",
+          "optional": true,
+          "note": "Quick Panel; kept, not tested without it"
+        },
+        {
+          "pkg": "com.android.location.fused",
+          "optional": true,
+          "note": "boot-looped a 43S5400A into recovery on V325 (#2803)"
+        },
+        {
+          "pkg": "com.tcl.providers.config",
+          "optional": true,
+          "note": "reported to drop Wi-Fi on the 65C725; not tried here"
+        },
+        {
+          "pkg": "com.tcl.keyhelp",
+          "optional": true,
+          "note": "remote-key help/virtual keys; kept"
+        }
+      ]
+    },
+    {
       "title": "TCL account, promos and content",
       "packages": [
         {
@@ -109,7 +179,7 @@
         },
         {
           "pkg": "com.google.android.tungsten.setupwraith",
-          "note": "first-run wizard, setup already done"
+          "note": "first-run wizard, setup already done; check it does not own the Wi-Fi first (header)"
         }
       ]
     },
@@ -118,8 +188,8 @@
       "packages": [
         {
           "pkg": "com.google.android.tvlauncher",
-          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved",
-          "optional": true
+          "optional": true,
+          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved"
         },
         {
           "pkg": "com.google.android.tvrecommendations"
@@ -135,7 +205,7 @@
         },
         {
           "pkg": "com.google.android.tv.remote.service",
-          "note": "phone-app remote (casting does not need it)"
+          "note": "phone-app remote AND the BT remote's mic bridge: re-enable with katniss for voice (tested, AP unit)"
         },
         {
           "pkg": "com.google.android.tts",
@@ -164,33 +234,58 @@
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Cast receiver: kept here for casting from a phone",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "title": "Already disabled when this unit arrived; left as-is.",
-      "packages": [
+          "optional": true,
+          "note": "Cast receiver: kept here for casting from a phone"
+        },
         {
           "pkg": "au.com.stan.and",
-          "note": "Stan",
-          "optional": true
+          "optional": true,
+          "note": "Stan"
         },
         {
           "pkg": "com.amazon.amazonvideo.livingroom",
-          "note": "Prime Video",
-          "optional": true
+          "optional": true,
+          "note": "Prime Video"
         },
         {
           "pkg": "tv.wuaki.apptv",
-          "note": "Rakuten TV",
-          "optional": true
+          "optional": true,
+          "note": "Rakuten TV"
         },
         {
           "pkg": "com.tcl.smartalexa",
-          "note": "TCL Alexa bridge",
-          "optional": true
+          "optional": true,
+          "note": "TCL Alexa bridge"
+        },
+        {
+          "pkg": "com.tcl.copydatatotv",
+          "optional": true,
+          "note": "phone data-migration helper"
+        },
+        {
+          "pkg": "com.tcl.t_solo",
+          "optional": true,
+          "note": "Bluetooth \"listen alone\" helper"
+        },
+        {
+          "pkg": "com.tcl.dashboard",
+          "optional": true,
+          "note": "TCL HOME; kept on the EU/AP units above"
+        },
+        {
+          "pkg": "com.tcl.suspension",
+          "optional": true,
+          "note": "Quick Panel; kept on the EU/AP units above"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "includes an RLZ ping receiver"
+        },
+        {
+          "pkg": "com.google.android.tv.assistant",
+          "optional": true,
+          "note": "Assistant stub; disabled with katniss and tv.remote.service (voice off)"
         }
       ]
     }
@@ -198,6 +293,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-40s5400a/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

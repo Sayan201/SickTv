@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "caixun-apollo-premium-4k",
+  "name": "Caixun Apollo Premium 4K",
+  "tested": {
+    "os": "Google TV (Android 11)",
+    "sdk": 30,
+    "build": "RTMA.250416.060"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "Feedback reporter",
+      "packages": [
+        {
+          "pkg": "com.google.android.feedback"
+        }
+      ]
+    },
+    {
+      "title": "Store demo mode and factory test app",
+      "packages": [
+        {
+          "pkg": "fusion.android.tv.demo"
+        },
+        {
+          "pkg": "com.express.fac.test",
+          "note": "Expressluck factory test; the factory menu itself is kept"
+        }
+      ]
+    },
+    {
+      "title": "Preloaded Google app",
+      "packages": [
+        {
+          "pkg": "com.google.android.play.games"
+        }
+      ]
+    },
+    {
+      "title": "Preloaded streaming apps. This set has these off; uncomment the ones you don't use",
+      "packages": [
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.wbd.stream",
+          "optional": true,
+          "note": "Max"
+        },
+        {
+          "pkg": "com.apple.atve.androidtv.appletv",
+          "optional": true,
+          "note": "Apple TV"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.mercadolibre.android.mplay_tv",
+          "optional": true,
+          "note": "Mercado Play"
+        },
+        {
+          "pkg": "com.iqiyi.i18n.tv",
+          "optional": true,
+          "note": "iQIYI"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/caixun-apollo-premium-4k/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

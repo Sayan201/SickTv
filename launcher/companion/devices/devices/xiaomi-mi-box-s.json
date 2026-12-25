@@ -5,7 +5,7 @@
   "tested": {
     "os": "Android TV 9",
     "sdk": 28,
-    "build": null
+    "build": "PI.3933"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -30,6 +30,19 @@
       ]
     },
     {
+      "title": "Xiaomi background services. Before PatchWall: the updater enables PatchWall again (see header)",
+      "packages": [
+        {
+          "pkg": "com.xiaomi.mitv.updateservice",
+          "note": "firmware and PatchWall updates, installs apps; re-enable to check for an update"
+        },
+        {
+          "pkg": "com.mitv.download.service",
+          "note": "its download helper"
+        }
+      ]
+    },
+    {
       "title": "PatchWall, content rows, promos, auto-installs",
       "packages": [
         {
@@ -50,19 +63,6 @@
         {
           "pkg": "android.autoinstalls.config.xioami.mibox3",
           "note": "Play auto-install of partner apps (sic, \"xioami\")"
-        }
-      ]
-    },
-    {
-      "title": "Xiaomi background services",
-      "packages": [
-        {
-          "pkg": "com.xiaomi.mitv.updateservice",
-          "note": "firmware and PatchWall updates, installs apps; re-enable to check for an update"
-        },
-        {
-          "pkg": "com.mitv.download.service",
-          "note": "its download helper"
         }
       ]
     },
@@ -115,20 +115,15 @@
       ]
     },
     {
-      "title": "Google Ambient photo screensaver, replaced by the launcher's Clock. Switch the screensaver first",
+      "title": "tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.ClockDream'",
       "packages": [
         {
           "pkg": "com.google.android.backdrop"
-        }
-      ]
-    },
-    {
-      "title": "Already disabled on this unit before we started; uncomment the ones yours still has enabled",
-      "packages": [
+        },
         {
           "pkg": "com.amazon.amazonvideo.livingroom",
-          "note": "Prime Video",
-          "optional": true
+          "optional": true,
+          "note": "Prime Video"
         },
         {
           "pkg": "com.google.android.youtube.tvmusic",
@@ -136,8 +131,8 @@
         },
         {
           "pkg": "com.google.android.videos",
-          "note": "Play Movies & TV",
-          "optional": true
+          "optional": true,
+          "note": "Play Movies & TV"
         },
         {
           "pkg": "com.google.android.play.games",
@@ -146,6 +141,11 @@
         {
           "pkg": "com.android.camera2",
           "optional": true
+        },
+        {
+          "pkg": "com.google.android.music",
+          "optional": true,
+          "note": "Google Play Music, service closed in 2020 (second unit only)"
         }
       ]
     },
@@ -161,6 +161,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mi-box-s/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

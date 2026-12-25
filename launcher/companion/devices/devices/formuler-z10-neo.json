@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "id": "formuler-z10-neo",
+  "name": "Formuler Z10 Neo",
+  "tested": {
+    "os": "Android TV 10",
+    "sdk": 29,
+    "build": "QT"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "Formuler stock launcher (replaced by launcher/) - already disabled",
+      "packages": [
+        {
+          "pkg": "tv.formuler.siptv.leanbacklauncher.real"
+        }
+      ]
+    },
+    {
+      "title": "Formuler background services",
+      "packages": [
+        {
+          "pkg": "tv.formuler.helpcenter"
+        },
+        {
+          "pkg": "tv.formuler.real.upgrade",
+          "optional": true,
+          "note": "firmware updater, left enabled"
+        },
+        {
+          "pkg": "tv.formuler.remoteupgrade.z",
+          "optional": true,
+          "note": "firmware updater, left enabled"
+        },
+        {
+          "pkg": "tv.formuler.service.networkstorage.real"
+        },
+        {
+          "pkg": "tv.formuler.service.real",
+          "optional": true,
+          "note": "KEEP: MyTVOnline binds its TVService; disabled, the tuner reports tvservice_not_connected"
+        },
+        {
+          "pkg": "tv.formuler.productservice",
+          "optional": true,
+          "note": "KEEP: MyTVOnline binds its AFR service; disabled, it crashes on launch (\"failed to bind afr service\")"
+        }
+      ]
+    },
+    {
+      "title": "AOSP/demo apps",
+      "packages": [
+        {
+          "pkg": "com.android.dreams.basic"
+        },
+        {
+          "pkg": "com.android.wallpaperbackup"
+        },
+        {
+          "pkg": "com.android.providers.userdictionary"
+        }
+      ]
+    },
+    {
+      "title": "Google feedback (preloaded)",
+      "packages": [
+        {
+          "pkg": "com.google.android.feedback"
+        }
+      ]
+    },
+    {
+      "title": "MediaTek / board services (kept Live TV: com.mediatek.wwtv.tvcenter)",
+      "packages": [
+        {
+          "pkg": "com.mediatek.wwtv.tvcenter",
+          "optional": true,
+          "note": "Live TV / tuner - KEPT for HDMI/antenna"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/formuler-z10-neo/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

@@ -3,9 +3,9 @@
   "id": "tcl-c755-google-tv",
   "name": "TCL 75\" C755 QD-Mini LED Google TV",
   "tested": {
-    "os": "Android 14",
-    "sdk": null,
-    "build": null
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "UTT2.250416.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "title": "Needed for the custom launcher. Disable only AFTER launcher/ is installed and set as Home",
+      "title": "Needed for the custom launcher. Disable only AFTER launcher/ is installed and set as Home:",
       "packages": [
         {
           "pkg": "com.google.android.apps.tv.dreamx",
@@ -169,28 +169,23 @@
         },
         {
           "pkg": "com.spocky.projengmenu",
-          "note": "Projectivy Launcher: installed by the owner, not a preload; left out of the shared list",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "title": "Kept on this unit: uncomment if you don't use them",
-      "packages": [
+          "optional": true,
+          "note": "Projectivy Launcher: installed by the owner, not a preload; left out of the shared list"
+        },
         {
           "pkg": "com.google.android.tv.remote.service",
-          "note": "phone-app remote AND the BT remote's mic button (see above)",
-          "optional": true
+          "optional": true,
+          "note": "phone-app remote AND the BT remote's mic button (see above)"
         },
         {
           "pkg": "com.google.android.katniss",
-          "note": "Google Assistant voice (mic button)",
-          "optional": true
+          "optional": true,
+          "note": "Google Assistant voice (mic button)"
         },
         {
           "pkg": "com.netflix.ninja",
-          "note": "Netflix, together with the next line",
-          "optional": true
+          "optional": true,
+          "note": "Netflix, together with the next line"
         },
         {
           "pkg": "com.netflix.tokenmanager",
@@ -198,8 +193,8 @@
         },
         {
           "pkg": "com.amazon.amazonvideo.livingroom",
-          "note": "Prime Video",
-          "optional": true
+          "optional": true,
+          "note": "Prime Video"
         },
         {
           "pkg": "com.google.android.youtube.tv",
@@ -211,6 +206,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-c755-google-tv/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

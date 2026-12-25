@@ -3,9 +3,9 @@
   "id": "xiaomi-mitv-mooq0",
   "name": "Xiaomi Mi TV",
   "tested": {
-    "os": "Android TV 10",
-    "sdk": null,
-    "build": null
+    "os": "Android TV 10 and 11",
+    "sdk": 29,
+    "build": "QTG3.200305.006.3270"
   },
   "launcher": null,
   "keep": [],
@@ -18,6 +18,10 @@
         },
         {
           "pkg": "com.xiaomi.statistic"
+        },
+        {
+          "pkg": "com.xiaomi.tvqs.overseas",
+          "note": "TV quality service (telemetry); from the Q1 75 (#1520)"
         },
         {
           "pkg": "com.google.android.tv.bugreportsender",
@@ -160,28 +164,28 @@
       "packages": [
         {
           "pkg": "com.mitv.tvhome.mitvplus",
-          "note": "Mi TV+ FAST channels",
-          "optional": true
+          "optional": true,
+          "note": "Mi TV+ FAST channels"
         },
         {
           "pkg": "com.xiaomi.mitv.updateservice",
-          "note": "firmware updates",
-          "optional": true
+          "optional": true,
+          "note": "firmware updates"
         },
         {
           "pkg": "com.google.android.katniss",
-          "note": "voice assistant (the mic button stops working)",
-          "optional": true
+          "optional": true,
+          "note": "voice assistant (the mic button stops working)"
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Chromecast built-in",
-          "optional": true
+          "optional": true,
+          "note": "Chromecast built-in"
         },
         {
           "pkg": "com.mitv.milinkservice",
-          "note": "Mi Cast",
-          "optional": true
+          "optional": true,
+          "note": "Mi Cast"
         },
         {
           "pkg": "com.xiaomi.mitv.smartshare",
@@ -189,13 +193,13 @@
         },
         {
           "pkg": "com.xiaomi.wfdsinkhelperservice",
-          "note": "Miracast sink",
-          "optional": true
+          "optional": true,
+          "note": "Miracast sink"
         },
         {
           "pkg": "com.google.android.videos",
-          "note": "Play Movies & TV",
-          "optional": true
+          "optional": true,
+          "note": "Play Movies & TV"
         },
         {
           "pkg": "com.google.android.youtube.tvmusic",
@@ -203,13 +207,13 @@
         },
         {
           "pkg": "com.xiaomi.mitv.mediaexplorer",
-          "note": "USB media player",
-          "optional": true
+          "optional": true,
+          "note": "USB media player"
         },
         {
           "pkg": "com.mitv.videoplayer",
-          "note": "Mi video player",
-          "optional": true
+          "optional": true,
+          "note": "Mi video player"
         }
       ]
     }
@@ -217,6 +221,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-mooq0/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

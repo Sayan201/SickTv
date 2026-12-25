@@ -3,9 +3,9 @@
   "id": "tcl-55s470g",
   "name": "TCL 55S470G",
   "tested": {
-    "os": "Android 12",
-    "sdk": null,
-    "build": null
+    "os": "Google TV 12",
+    "sdk": 31,
+    "build": "STT2.230203.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -135,12 +135,37 @@
         },
         {
           "pkg": "com.google.android.tv.remote.service",
-          "note": "Google TV phone-app remote (the physical remote is unaffected)"
+          "note": "Google TV phone-app remote, and the remote mic's bridge on this build (#1441): comment out with katniss to keep voice"
         }
       ]
     },
     {
-      "title": "Needed for the custom launcher. Disable only AFTER launcher/ is installed (see README Troubleshooting).",
+      "title": "Off by choice on the 65S450G-CA only; uncomment to disable them too",
+      "packages": [
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix"
+        },
+        {
+          "pkg": "com.netflix.tokenmanager",
+          "optional": true,
+          "note": "Netflix sign-in, goes with it"
+        },
+        {
+          "pkg": "com.tcl.tv.plus",
+          "optional": true,
+          "note": "TCL TV+"
+        },
+        {
+          "pkg": "com.tcl.channelplus",
+          "optional": true,
+          "note": "TCL Live FAST channels; reboot after re-enabling it"
+        }
+      ]
+    },
+    {
+      "title": "Needed for the custom launcher. Disable only AFTER launcher/ is installed",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith"
@@ -151,6 +176,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-55s470g/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -3,9 +3,9 @@
   "id": "xiaomi-mitv-astp1",
   "name": "Xiaomi MiTV-ASTP1",
   "tested": {
-    "os": "Android 9",
+    "os": "Android TV 9 (CN build)",
     "sdk": 28,
-    "build": null
+    "build": "2.40.641.0514.cn"
   },
   "launcher": "com.mitv.tvhome",
   "keep": [],
@@ -97,6 +97,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-astp1/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

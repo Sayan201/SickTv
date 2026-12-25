@@ -5,9 +5,9 @@
   "tested": {
     "os": "Android TV 9",
     "sdk": 28,
-    "build": null
+    "build": "BRAVIA_ATV2_EU-user"
   },
-  "launcher": null,
+  "launcher": "com.google.android.tvlauncher",
   "keep": [],
   "groups": [
     {
@@ -117,32 +117,32 @@
         },
         {
           "pkg": "com.google.android.backdrop",
-          "note": "ambient screensaver, replaced by the launcher's Clock"
+          "note": "ambient screensaver; first point screensaver_components and"
         }
       ]
     },
     {
-      "title": "Left enabled on purpose: features, not bloat. Uncomment any line to disable it too.",
+      "title": "screensaver_default_component at com.gathin.tvhome/.ClockDream",
       "packages": [
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Chromecast built-in",
-          "optional": true
+          "optional": true,
+          "note": "Chromecast built-in"
         },
         {
           "pkg": "com.sony.dtv.smartmediaapp",
-          "note": "Media Player, plays files from USB",
-          "optional": true
+          "optional": true,
+          "note": "Media Player, plays files from USB"
         },
         {
           "pkg": "com.sony.dtv.osat.music",
-          "note": "plays music from USB",
-          "optional": true
+          "optional": true,
+          "note": "plays music from USB"
         },
         {
           "pkg": "screnmirroring.com",
-          "note": "Screen mirroring (Miracast)",
-          "optional": true
+          "optional": true,
+          "note": "Screen mirroring (Miracast)"
         },
         {
           "pkg": "com.sony.dtv.networkapp.wifidirect",
@@ -150,8 +150,8 @@
         },
         {
           "pkg": "com.sony.huey.dlna.module",
-          "note": "DLNA renderer",
-          "optional": true
+          "optional": true,
+          "note": "DLNA renderer"
         },
         {
           "pkg": "com.sony.huey.dlna.renderersettings",
@@ -163,8 +163,88 @@
         },
         {
           "pkg": "com.google.android.tv.remote.service",
-          "note": "Android TV phone-app remote",
-          "optional": true
+          "optional": true,
+          "note": "Android TV phone-app remote"
+        },
+        {
+          "pkg": "com.sony.dtv.youview",
+          "optional": true,
+          "note": "YouView, a UK service"
+        },
+        {
+          "pkg": "com.youview.tv.servicehost",
+          "optional": true,
+          "note": "YouView's reporting and update services"
+        },
+        {
+          "pkg": "com.sony.dtv.hbbtvlauncher",
+          "optional": true,
+          "note": "HbbTV"
+        },
+        {
+          "pkg": "com.sony.dtv.tuningconfirmation_dvbt",
+          "optional": true,
+          "note": "DVB-T tuning prompt"
+        },
+        {
+          "pkg": "com.sony.dtv.tuningconfirmation_dvbs",
+          "optional": true,
+          "note": "DVB-S tuning prompt"
+        },
+        {
+          "pkg": "com.sony.dtv.tvxlauncher.titlelist",
+          "optional": true,
+          "note": "Recorded Title List tile"
+        },
+        {
+          "pkg": "com.sony.dtv.sonyselect.overlay",
+          "optional": true,
+          "note": "Sony Select's overlay"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "RLZ partner pings"
+        },
+        {
+          "pkg": "com.google.android.onetimeinitializer",
+          "optional": true,
+          "note": "first-boot setup, runs once"
+        },
+        {
+          "pkg": "com.google.android.leanbacklauncher",
+          "optional": true,
+          "note": "old Android TV launcher, no HOME activity on this build"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "optional": true,
+          "note": "printing, nothing to print to"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
+          "optional": true,
+          "note": "calendar sync"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "TalkBack screen reader; keep it if anyone relies on it"
+        },
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant / voice search (mic button)"
+        },
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
         }
       ]
     }
@@ -172,6 +252,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-4k-gb/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

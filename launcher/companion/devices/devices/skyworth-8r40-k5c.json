@@ -11,7 +11,7 @@
   "keep": [],
   "groups": [
     {
-      "title": "That page crashes if any of these are disabled:",
+      "title": "That page crashes if these are disabled together:",
       "packages": [
         {
           "pkg": "com.tianci.de",
@@ -105,11 +105,21 @@
           "note": "Smart home dashboard"
         }
       ]
+    },
+    {
+      "title": "",
+      "packages": [
+        {
+          "pkg": "com.tianci.de",
+          "optional": true,
+          "note": "~70 MB in two processes. About / device info / factory menu still work on"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/skyworth-8r40-k5c/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

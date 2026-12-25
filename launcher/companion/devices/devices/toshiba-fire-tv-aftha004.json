@@ -3,7 +3,7 @@
   "id": "toshiba-fire-tv-aftha004",
   "name": "Toshiba Fire TV",
   "tested": {
-    "os": "Fire OS 7",
+    "os": "Fire OS 7 / Android 9",
     "sdk": 28,
     "build": "PS7717.5741N.0036408028416"
   },
@@ -149,6 +149,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/toshiba-fire-tv-aftha004/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

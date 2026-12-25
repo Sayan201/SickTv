@@ -5,7 +5,7 @@
   "tested": {
     "os": "Android TV 7.0",
     "sdk": 24,
-    "build": "SVP4KDTV15_CN-user"
+    "build": "from"
   },
   "launcher": "com.google.android.leanbacklauncher",
   "keep": [],
@@ -177,18 +177,28 @@
         {
           "pkg": "com.sony.dtv.tvcamera",
           "note": "电视摄像机 (no camera on this set)"
+        }
+      ]
+    },
+    {
+      "title": "discovery go dead. The 5.465 owner disabled them, lost both, and restored all four (#4752), so this",
+      "packages": [
+        {
+          "pkg": "com.sony.huey.dlna.module",
+          "optional": true,
+          "note": "DLNA renderer"
         },
         {
-          "pkg": "com.sony.huey.dlna.module"
+          "pkg": "com.sony.huey.dlna.renderersettings",
+          "optional": true
         },
         {
-          "pkg": "com.sony.huey.dlna.renderersettings"
+          "pkg": "com.sonyericsson.dlna",
+          "optional": true
         },
         {
-          "pkg": "com.sonyericsson.dlna"
-        },
-        {
-          "pkg": "com.sonyericsson.dlna.dtcpplayer"
+          "pkg": "com.sonyericsson.dlna.dtcpplayer",
+          "optional": true
         }
       ]
     },
@@ -217,6 +227,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-kd-55x8000c/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

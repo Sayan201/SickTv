@@ -94,11 +94,15 @@
         {
           "pkg": "com.android.gallery3d",
           "note": "legacy photo viewer (2nd)"
+        },
+        {
+          "pkg": "com.android.camera2",
+          "note": "crashes on open; no camera on this set"
         }
       ]
     },
     {
-      "title": "Screensaver: set `settings put secure screensaver_components com.android.dreams.basic/.Colors` first, or",
+      "title": "with the launcher installed its clock, com.gathin.tvhome/.ClockDream (2nd; runs in the launcher's process)",
       "packages": [
         {
           "pkg": "com.google.android.apps.tv.dreamx",
@@ -136,6 +140,39 @@
         {
           "pkg": "com.google.android.marvin.talkback",
           "note": "screen reader, off by choice (2nd)"
+        },
+        {
+          "pkg": "com.google.android.tts",
+          "note": "text-to-speech, off by choice"
+        },
+        {
+          "pkg": "com.viacom18.tv.voot",
+          "note": "Voot streaming preload"
+        },
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant / voice search; the mic button stops working (5th, 6th)"
+        },
+        {
+          "pkg": "com.sony.dtv.assistantadapter",
+          "optional": true,
+          "note": "Sony's Assistant setup glue, boot receiver only (5th, 6th)"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music (system app) (5th, 6th)"
+        },
+        {
+          "pkg": "com.google.android.apps.mediashell",
+          "optional": true,
+          "note": "Chromecast built-in; casting to the TV stops (6th)"
+        },
+        {
+          "pkg": "com.sony.dtv.airplayapp",
+          "optional": true,
+          "note": "AirPlay (6th)"
         }
       ]
     },
@@ -148,8 +185,8 @@
         },
         {
           "pkg": "com.google.android.apps.tv.launcherx",
-          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved",
-          "optional": true
+          "optional": true,
+          "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved"
         }
       ]
     }
@@ -157,6 +194,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-vu31/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

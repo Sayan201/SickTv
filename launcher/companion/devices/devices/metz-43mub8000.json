@@ -94,6 +94,21 @@
       "packages": [
         {
           "pkg": "com.google.android.tvrecommendations"
+        }
+      ]
+    },
+    {
+      "title": "The Tesla unit had Prime Video, Assistant, offline voice, phone remote, Play Movies, Play Games, Play Music,",
+      "packages": [
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix (Tesla unit); keep com.mediatek.partner.netflix, its input"
+        },
+        {
+          "pkg": "com.ug.eon.android.tv",
+          "optional": true,
+          "note": "EON, United Group's TV app (Tesla unit only)"
         },
         {
           "pkg": "com.amazon.amazonvideo.livingroom",
@@ -174,6 +189,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/metz-43mub8000/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

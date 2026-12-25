@@ -32,8 +32,38 @@
   ],
   "groups": [
     {
-      "title": "1. Telemetry and analytics",
+      "title": "com.tcl.tv com.tcl.tvinput com.tcl.tvpassthrough  # Live TV, tuner, HDMI",
       "packages": [
+        {
+          "pkg": "com.tcl.sourcemananger",
+          "optional": true,
+          "note": "source/input menu"
+        }
+      ]
+    },
+    {
+      "title": "com.tcl.tcl_bt_rcu_service com.tcl.autopair       # Bluetooth remote",
+      "packages": [
+        {
+          "pkg": "com.tcl.inputmethod.international",
+          "optional": true,
+          "note": "default keyboard (T_IME)"
+        },
+        {
+          "pkg": "com.tcl.showmode",
+          "optional": true,
+          "note": "sound modes"
+        },
+        {
+          "pkg": "com.tcl.xian.StartandroidService",
+          "optional": true,
+          "note": "device authentication (per tcl-beyondtv-rt2851)"
+        },
+        {
+          "pkg": "com.google.android.tungsten.setupwraith",
+          "optional": true,
+          "note": "owns the Wi-Fi saved during first setup"
+        },
         {
           "pkg": "com.tcl.bi",
           "note": "TCL BI analytics (Firebase, net monitor)"
@@ -49,12 +79,7 @@
         {
           "pkg": "com.google.android.tv.bugreportsender",
           "note": "bug report uploader"
-        }
-      ]
-    },
-    {
-      "title": "2. Content, recommendation rows and promos",
-      "packages": [
+        },
         {
           "pkg": "com.tcl.cyberui",
           "note": "TCL Channel / content service"
@@ -73,12 +98,7 @@
         },
         {
           "pkg": "com.google.android.leanbacklauncher.recommendations"
-        }
-      ]
-    },
-    {
-      "title": "3. Background extras",
-      "packages": [
+        },
         {
           "pkg": "com.tcl.tvweishi",
           "note": "\"TV Guard\" cleaner"
@@ -147,18 +167,18 @@
         },
         {
           "pkg": "com.tcl.versionUpdateApp",
-          "note": "firmware updater, kept",
-          "optional": true
+          "optional": true,
+          "note": "firmware updater, kept"
         },
         {
           "pkg": "com.tcl.rc.ota",
-          "note": "remote-control firmware OTA, kept",
-          "optional": true
+          "optional": true,
+          "note": "remote-control firmware OTA, kept"
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Chromecast, kept",
-          "optional": true
+          "optional": true,
+          "note": "Chromecast, kept"
         }
       ]
     },
@@ -179,6 +199,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-43ep660/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

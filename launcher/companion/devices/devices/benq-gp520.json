@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "benq-gp520",
+  "name": "BenQ GP520 projector",
+  "tested": {
+    "os": "Google TV launcher on Android TV 11",
+    "sdk": 30,
+    "build": "RTMA.250416.017"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "Batch 1: telemetry and partner plumbing",
+      "packages": [
+        {
+          "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "note": "Google partner attribution pings"
+        }
+      ]
+    },
+    {
+      "title": "Batch 2: unused system extras",
+      "packages": [
+        {
+          "pkg": "com.google.android.apps.tv.dreamx",
+          "note": "Google TV ambient mode"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "note": "printing; nothing on a projector prints"
+        },
+        {
+          "pkg": "com.google.android.play.games"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video; the remote's Prime Video button then does nothing"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "uk.co.freeview.tifbridge",
+          "optional": true,
+          "note": "Freeview (UK) TV input bridge; only off because the owner has no use for it"
+        }
+      ]
+    },
+    {
+      "title": "`dumpsys wifi | grep -o 'cname=[^ ]*'`, and if it names setupwraith, forget the network and join it again in",
+      "packages": [
+        {
+          "pkg": "com.google.android.tungsten.setupwraith"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/benq-gp520/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

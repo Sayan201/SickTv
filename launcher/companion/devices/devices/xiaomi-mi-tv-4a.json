@@ -3,11 +3,11 @@
   "id": "xiaomi-mi-tv-4a",
   "name": "Xiaomi Mi TV 4A",
   "tested": {
-    "os": "Android TV 10",
-    "sdk": null,
-    "build": null
+    "os": "Android TV 10 and 11",
+    "sdk": 29,
+    "build": "QTG3.200305.006.2591"
   },
-  "launcher": null,
+  "launcher": "com.google.android.tvlauncher",
   "keep": [],
   "groups": [
     {
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "title": "Stock Google TV launcher and its recommendation services, replaced by launcher/",
+      "title": "On firmware .6148 the tuner's Live TV app reads this package itself, so keep it (comment the line out) if you",
       "packages": [
         {
           "pkg": "com.google.android.tvlauncher"
@@ -102,11 +102,19 @@
           "pkg": "com.google.android.leanbacklauncher.recommendations"
         }
       ]
+    },
+    {
+      "title": "Factory test app that also answers HOME (firmware .6148); disabled so Home can never land on it",
+      "packages": [
+        {
+          "pkg": "com.duokan.factorytest"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mi-tv-4a/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -5,7 +5,7 @@
   "tested": {
     "os": "Android TV 11",
     "sdk": 30,
-    "build": null
+    "build": "RP1A.200622.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -16,7 +16,12 @@
         {
           "pkg": "com.tcl.overseasappshow",
           "note": "factory promo/app-show service, re-enables partner packages"
-        },
+        }
+      ]
+    },
+    {
+      "title": "--- TCL telemetry, analytics, and background services",
+      "packages": [
         {
           "pkg": "com.tcl.bi",
           "note": "TCL analytics & telemetry (BI service)"
@@ -24,7 +29,12 @@
         {
           "pkg": "com.tcl.logkit",
           "note": "TCL log collection"
-        },
+        }
+      ]
+    },
+    {
+      "title": "--- Promo feeds and partner attribution",
+      "packages": [
         {
           "pkg": "com.tcl.waterfall.overseas",
           "note": "TCL recommendation waterfall feed"
@@ -40,7 +50,12 @@
         {
           "pkg": "com.google.android.partnersetup",
           "note": "partner app attribution"
-        },
+        }
+      ]
+    },
+    {
+      "title": "--- Stock apps and retail demo overlays",
+      "packages": [
         {
           "pkg": "com.tcl.browser",
           "note": "stock TCL web browser"
@@ -66,11 +81,116 @@
           "note": "factory test/demo shortcut"
         }
       ]
+    },
+    {
+      "title": "--- Second unit candidates (tested on TCL 55C635i, uncomment to apply)",
+      "packages": [
+        {
+          "pkg": "com.tcl.ttvs",
+          "optional": true,
+          "note": "TCL TV service & remote key BI logging (firmware updater on some sets)"
+        },
+        {
+          "pkg": "com.tcl.dashboard",
+          "optional": true,
+          "note": "TCL dashboard overlay"
+        },
+        {
+          "pkg": "com.tcl.messagebox",
+          "optional": true,
+          "note": "TCL notification/message box popup service"
+        },
+        {
+          "pkg": "com.tcl.guard",
+          "optional": true,
+          "note": "TCL safety guard / system manager"
+        },
+        {
+          "pkg": "com.tcl.smartalexa",
+          "optional": true,
+          "note": "TCL Alexa integration service"
+        },
+        {
+          "pkg": "com.tcl.hearaid",
+          "optional": true,
+          "note": "TCL hearing aid service"
+        },
+        {
+          "pkg": "com.tcl.usercenter",
+          "optional": true,
+          "note": "TCL user center / account service"
+        },
+        {
+          "pkg": "com.google.android.apps.nbu.smartconnect.tv",
+          "optional": true,
+          "note": "Google Next Billion Users Smart Connect"
+        },
+        {
+          "pkg": "com.google.android.feedback",
+          "optional": true,
+          "note": "Google crash and feedback reporting"
+        },
+        {
+          "pkg": "com.google.android.onetimeinitializer",
+          "optional": true,
+          "note": "Google one-time initialization"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
+          "optional": true,
+          "note": "Google Calendar sync adapter"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "TalkBack screen reader"
+        }
+      ]
+    },
+    {
+      "title": "Commented out by default to leave stock launcher as fallback; uncomment once this repo's launcher is installed:",
+      "packages": [
+        {
+          "pkg": "com.google.android.apps.tv.launcherx",
+          "optional": true,
+          "note": "stock Google TV launcher"
+        },
+        {
+          "pkg": "com.google.android.tungsten.setupwraith",
+          "optional": true,
+          "note": "Google TV setup wizard; disabling it gives Home back but costs casting"
+        }
+      ]
+    },
+    {
+      "title": "Commented out by default; uncomment if you do not use voice search:",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant voice search"
+        },
+        {
+          "pkg": "com.tcl.assistant",
+          "optional": true,
+          "note": "TCL voice assistant service"
+        },
+        {
+          "pkg": "com.tcl.micmanager",
+          "optional": true,
+          "note": "TCL remote microphone manager"
+        },
+        {
+          "pkg": "com.google.android.tv.assistant",
+          "optional": true,
+          "note": "Google Assistant TV wrapper"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-c635/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

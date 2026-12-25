@@ -3,9 +3,9 @@
   "id": "xiaomi-mi-box-s-2nd-gen",
   "name": "Xiaomi Mi Box S 2nd gen",
   "tested": {
-    "os": "Android 11",
+    "os": "Google TV 11",
     "sdk": 30,
-    "build": null
+    "build": "683"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -27,6 +27,11 @@
         {
           "pkg": "com.google.android.partnersetup",
           "note": "Google RLZ attribution pings"
+        },
+        {
+          "pkg": "com.xiaomi.tvqs.overseas",
+          "optional": true,
+          "note": "log and crash uploader (772: untested disabled, see header)"
         }
       ]
     },
@@ -83,6 +88,25 @@
         },
         {
           "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.google.android.youtube.tv",
+          "optional": true,
+          "note": "optional: disable when using SmartTube (org.smarttube.stable)"
+        },
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "optional: disable if unused"
+        }
+      ]
+    },
+    {
+      "title": "Remote shortcut handler on Mi Box S 2nd gen; disable when using CleanYourTV app_keys + InputKeyService",
+      "packages": [
+        {
+          "pkg": "com.xiaomi.android.tvsetup.partnercustomizer",
+          "optional": true
         }
       ]
     },
@@ -98,6 +122,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mi-box-s-2nd-gen/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -3,9 +3,9 @@
   "id": "redmi-mitv-antl0",
   "name": "Redmi TV",
   "tested": {
-    "os": "Android 5.1.1",
+    "os": "Android 5.1.1 (not Android TV)",
     "sdk": 22,
-    "build": null
+    "build": "22.8.17.1977"
   },
   "launcher": null,
   "keep": [],
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "title": "Stock screensaver, replaced by the launcher's ClockDream",
+      "title": "settings put secure screensaver_components com.gathin.tvhome/.ClockDream",
       "packages": [
         {
           "pkg": "com.mitv.screensaver"
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "title": "Stock launcher (duokan content wall, incl. a PREDETAIL_AD_ACTIVITY); replaced by launcher/.",
+      "title": "桌面 > 始终), press Home once and wait ~20 s. Reported on firmware 22.7.26.1940; this list's set is",
       "packages": [
         {
           "pkg": "com.mitv.tvhome",
@@ -89,6 +89,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/redmi-mitv-antl0/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

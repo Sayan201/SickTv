@@ -92,6 +92,14 @@
           "note": "calendar sync"
         },
         {
+          "pkg": "com.android.providers.calendar",
+          "note": "calendar provider (second unit, four weeks: nothing missed)"
+        },
+        {
+          "pkg": "com.mstar.android.tv.disclaimercustomization",
+          "note": "vendor disclaimer pop-ups (second unit, four weeks)"
+        },
+        {
           "pkg": "com.android.settings.intelligence",
           "note": "the search box inside Settings; the menus keep working"
         },
@@ -121,6 +129,36 @@
           "pkg": "com.google.android.tvlauncher",
           "optional": true,
           "note": "launcher/build-and-install.sh disables the stock launcher itself, after Home has moved"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true,
+          "note": "Play Games"
+        },
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant and voice search"
+        },
+        {
+          "pkg": "com.google.android.tts",
+          "optional": true,
+          "note": "Google Speech Services; the Assistant speaks with it"
+        },
+        {
+          "pkg": "com.google.android.tv.remote.service",
+          "optional": true,
+          "note": "the phone-app remote"
         }
       ]
     }
@@ -128,6 +166,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/toshiba-65ua2363dg/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

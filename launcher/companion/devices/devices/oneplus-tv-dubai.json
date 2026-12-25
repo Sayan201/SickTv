@@ -3,9 +3,9 @@
   "id": "oneplus-tv-dubai",
   "name": "OnePlus TV",
   "tested": {
-    "os": "Android 14",
-    "sdk": null,
-    "build": null
+    "os": "Android TV 11 / Google TV 14",
+    "sdk": 30,
+    "build": "RTM1.210315.027"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -15,6 +15,10 @@
       "packages": [
         {
           "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.heytap.tv.remotediagnosing",
+          "note": "OnePlus remote diagnostics (second unit)"
         }
       ]
     },
@@ -53,6 +57,38 @@
         {
           "pkg": "com.tcl.browser",
           "note": "\"BrowseHere\" web browser (not a system app: can also be uninstalled)"
+        },
+        {
+          "pkg": "com.jio.web.androidtv",
+          "note": "JioPages browser (second unit)"
+        },
+        {
+          "pkg": "com.oneplus.tv.userguide",
+          "note": "E-manual (second unit)"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "note": "Play Games (second unit)"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "optional": true,
+          "note": "Play Movies & TV"
+        },
+        {
+          "pkg": "com.vectorunit.red",
+          "optional": true,
+          "note": "Riptide GP game"
+        },
+        {
+          "pkg": "pl.idreams.skyforcehdtv",
+          "optional": true,
+          "note": "Sky Force game"
         }
       ]
     },
@@ -71,6 +107,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/oneplus-tv-dubai/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

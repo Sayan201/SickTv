@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "kivi-43u740nb",
+  "name": "KIVI 43U740NB",
+  "tested": {
+    "os": "Android TV 11",
+    "sdk": 30,
+    "build": "RTO8.260427.001"
+  },
+  "launcher": "com.google.android.tvlauncher",
+  "keep": [],
+  "groups": [
+    {
+      "title": "Telemetry, ads and recommendation rows",
+      "packages": [
+        {
+          "pkg": "tv.anoki.acr.controller",
+          "note": "Anoki automatic content recognition, persistent, starts at boot"
+        },
+        {
+          "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "note": "partner attribution"
+        },
+        {
+          "pkg": "android.autoinstalls.config.JVC",
+          "note": "Play Auto Install config: partner apps pushed after setup"
+        },
+        {
+          "pkg": "com.google.android.tvrecommendations",
+          "note": "recommendation rows on the stock home"
+        },
+        {
+          "pkg": "com.mstar.android.tv.disclaimercustomization",
+          "note": "store disclaimer screens"
+        },
+        {
+          "pkg": "com.google.android.apps.nbu.smartconnect.tv",
+          "note": "data-saver VPN service and data meter"
+        }
+      ]
+    },
+    {
+      "title": "Background services and Google extras",
+      "packages": [
+        {
+          "pkg": "com.google.android.play.games"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar"
+        },
+        {
+          "pkg": "com.android.providers.calendar"
+        },
+        {
+          "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.google.android.backdrop",
+          "optional": true,
+          "note": "Ambient screensaver; with launcher/ installed, point the screensaver at"
+        }
+      ]
+    },
+    {
+      "title": "# its clock: settings put secure screensaver_components com.gathin.tvhome/.ClockDream",
+      "packages": [
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant: the remote's mic button stops working"
+        },
+        {
+          "pkg": "com.google.android.apps.mediashell",
+          "optional": true,
+          "note": "Chromecast built-in"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.megogo.application",
+          "optional": true,
+          "note": "MEGOGO (preloaded)"
+        },
+        {
+          "pkg": "tv.sweet.tvplayer",
+          "optional": true,
+          "note": "SWEET.TV (preloaded)"
+        },
+        {
+          "pkg": "kivi.media",
+          "optional": true,
+          "note": "KIVI Media: KIVI's content portal, phone login, usage-stats access, launcher rows"
+        },
+        {
+          "pkg": "com.tvwebbrowserpaid.v22",
+          "optional": true,
+          "note": "TV Web Browser (preloaded)"
+        },
+        {
+          "pkg": "com.hitv.explore",
+          "optional": true,
+          "note": "HiTV Explore (preloaded)"
+        },
+        {
+          "pkg": "org.liskovsoft.androidtv.rukeyboard",
+          "optional": true,
+          "note": "layouts for a physical keyboard; Gboard stays the on-screen keyboard"
+        }
+      ]
+    },
+    {
+      "title": "com.mediatek.tvinput for HDMI, AV and the tuners. Uncommented, they need TVINPUT_ALLOW=1; with both off,",
+      "packages": [
+        {
+          "pkg": "org.videolan.vlc",
+          "optional": true,
+          "note": "VLC (preloaded)"
+        },
+        {
+          "pkg": "com.mediatek.wwtv.mediaplayer",
+          "optional": true,
+          "note": "USB photo and video player"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/kivi-43u740nb/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

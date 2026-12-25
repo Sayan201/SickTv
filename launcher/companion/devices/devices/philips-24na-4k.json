@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "id": "philips-24na-4k",
+  "name": "Philips 24NA-4K",
+  "tested": {
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "UKN7.260716.081"
+  },
+  "launcher": "com.google.android.apps.tv.launcherx",
+  "keep": [],
+  "groups": [
+    {
+      "title": "Skyworth telemetry and trackers",
+      "packages": [
+        {
+          "pkg": "com.smartdevice.recordactivation",
+          "note": "records first activation"
+        },
+        {
+          "pkg": "com.smartdevice.aftersale",
+          "note": "\"after-sale\" service: boot + network receivers, can install APKs"
+        },
+        {
+          "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.android.tv.feedbackconsent"
+        }
+      ]
+    },
+    {
+      "title": "Android ad and personalisation services",
+      "packages": [
+        {
+          "pkg": "com.android.adservices.api"
+        },
+        {
+          "pkg": "com.android.ondevicepersonalization.services"
+        },
+        {
+          "pkg": "com.android.federatedcompute.services"
+        }
+      ]
+    },
+    {
+      "title": "Skyworth content and regional broadcast extras",
+      "packages": [
+        {
+          "pkg": "com.smartdevice.recommendation",
+          "note": "Coocaa recommendation rows"
+        },
+        {
+          "pkg": "com.smartdevice.leanbacklauncher.customizer",
+          "note": "partner config that injects rows into the home screen"
+        },
+        {
+          "pkg": "tv.mopa.ginga",
+          "note": "Brazilian Ginga interactive TV, unused with US ATSC"
+        },
+        {
+          "pkg": "org.obs.mhegservice",
+          "note": "UK MHEG interactive TV, unused with US ATSC"
+        }
+      ]
+    },
+    {
+      "title": "Not needed on a TV",
+      "packages": [
+        {
+          "pkg": "com.android.healthconnect.controller"
+        },
+        {
+          "pkg": "com.android.health.connect.backuprestore"
+        },
+        {
+          "pkg": "com.Smartdevice.emanual",
+          "note": "on-screen manual"
+        }
+      ]
+    },
+    {
+      "title": "Sharp apps this firmware carries (not on the Skyworth-branded build)",
+      "packages": [
+        {
+          "pkg": "azan.android.av.sharp.co.jp",
+          "note": "Sharp \"Azan\" prayer-time player (/product/app/SERD_Azan_player)"
+        },
+        {
+          "pkg": "jp.co.sharp.av.android.asia.epoplauncher",
+          "note": "Sharp retail e-POP store-display launcher (/system_ext/app/SERD_EpopLauncher)"
+        }
+      ]
+    },
+    {
+      "title": "This set has these off; uncomment the ones you don't use",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Assistant / Gemini"
+        },
+        {
+          "pkg": "com.mediatek.tv.systemupdater",
+          "optional": true,
+          "note": "firmware updates - no security patches while off"
+        },
+        {
+          "pkg": "com.mediatek.dialservice",
+          "optional": true,
+          "note": "DIAL (phone apps discovering the TV)"
+        },
+        {
+          "pkg": "com.audiocn.karaoke.global.micmanager",
+          "optional": true,
+          "note": "karaoke mic"
+        },
+        {
+          "pkg": "com.loostone.tuning",
+          "optional": true,
+          "note": "karaoke mic tuning"
+        },
+        {
+          "pkg": "com.tianci.localmedia",
+          "optional": true,
+          "note": "USB media player"
+        },
+        {
+          "pkg": "com.haystack.android",
+          "optional": true,
+          "note": "Haystack News (preinstalled, archived)"
+        },
+        {
+          "pkg": "com.instagram.airwave",
+          "optional": true,
+          "note": "Instagram (preinstalled, archived)"
+        }
+      ]
+    },
+    {
+      "title": "saved network owned by android.uid.system. Check first: `dumpsys wifi | grep -o 'cname=[^ ]*'`. If the network",
+      "packages": [
+        {
+          "pkg": "com.google.android.tungsten.setupwraith"
+        },
+        {
+          "pkg": "com.google.android.apps.tv.launcherx"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/philips-24na-4k/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

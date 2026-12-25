@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "haier-oled-tv-ae",
+  "name": "Haier OLED TV AE",
+  "tested": {
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "UKNV.260720.004"
+  },
+  "launcher": "com.google.android.apps.tv.launcherx",
+  "keep": [],
+  "groups": [
+    {
+      "title": "Telemetry, retail demo, partner content on the stock home",
+      "packages": [
+        {
+          "pkg": "com.google.android.feedback",
+          "note": "Google usage feedback"
+        },
+        {
+          "pkg": "tv.anoki.acr.anokiacroptin",
+          "note": "Anoki ACR opt-in: recognises what is on screen, boot receiver"
+        },
+        {
+          "pkg": "fusion.android.tv.demo",
+          "note": "retail demo, boot receiver"
+        },
+        {
+          "pkg": "com.mediatek.android.leanbacklauncher.partnercustomizer",
+          "note": "partner rows on the stock home"
+        },
+        {
+          "pkg": "com.haier.oemtabprovider",
+          "note": "the \"Haier\" tab on the Google TV home; re-enabled at every boot"
+        }
+      ]
+    },
+    {
+      "title": "Haier content, IoT, cleaner, manual",
+      "packages": [
+        {
+          "pkg": "com.haierubic.usmartdevice",
+          "note": "Haier smart-device / IoT service, boot receiver"
+        },
+        {
+          "pkg": "it.hon.service",
+          "note": "Haier hOn appliance service, boot receiver"
+        },
+        {
+          "pkg": "com.haier.tvhousekeeper",
+          "note": "\"TV housekeeper\" cleaner"
+        },
+        {
+          "pkg": "com.haier.emanual",
+          "note": "on-TV manual"
+        },
+        {
+          "pkg": "ru.haier.evo",
+          "note": "Haier Evo (Russia): Yandex Ads, AppMetrica, Firebase push, claims HOME; re-enabled at every boot"
+        },
+        {
+          "pkg": "com.haier.apps.evoSmart",
+          "note": "Evo remote-button receiver; comment out with ru.haier.evo if you use the Evo button; re-enabled at every boot"
+        },
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video (also feeds the promo row on the stock home)"
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true,
+          "note": "YouTube Music"
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true,
+          "note": "Google Play Games"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "TalkBack"
+        }
+      ]
+    },
+    {
+      "title": "this set the Cast receiver signs with MediaDRM credentials (jni_client_auth_creds_mediadrm) and casting from a phone",
+      "packages": [
+        {
+          "pkg": "com.google.android.tungsten.setupwraith"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/haier-oled-tv-ae/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

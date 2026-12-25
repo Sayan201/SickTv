@@ -267,6 +267,10 @@
           "optional": true
         },
         {
+          "pkg": "com.sony.dtv.b2b.ipcontrolsettings",
+          "optional": true
+        },
+        {
           "pkg": "com.sony.dtv.b2b.frameworkextension",
           "optional": true
         },
@@ -306,6 +310,36 @@
         {
           "pkg": "com.android.providers.userdictionary",
           "optional": true
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "Google RLZ install-attribution provider"
+        },
+        {
+          "pkg": "com.google.android.tts",
+          "optional": true,
+          "note": "Google text-to-speech (unused with TalkBack off)"
+        },
+        {
+          "pkg": "com.sony.dtv.notificationcenter",
+          "optional": true,
+          "note": "BRAVIA notifications inbox"
+        },
+        {
+          "pkg": "com.sony.dtv.QuickSetupCustomizer",
+          "optional": true,
+          "note": "first-time setup customizer"
+        },
+        {
+          "pkg": "com.sony.dtv.customersupport.provider.res",
+          "optional": true,
+          "note": "resource provider for disabled customersupport"
+        },
+        {
+          "pkg": "com.sony.dtv.serviceinformation",
+          "optional": true,
+          "note": "Sony service/warranty info stub"
         }
       ]
     }
@@ -313,6 +347,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-4k-vh1/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

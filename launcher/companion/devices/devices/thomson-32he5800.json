@@ -16,6 +16,16 @@
   ],
   "groups": [
     {
+      "title": "com.tcl.copydatatotv com.android.ListenNetStateService       # unclear roles; boot/package/network hooks",
+      "packages": [
+        {
+          "pkg": "com.realtek.netflix.setting",
+          "optional": true,
+          "note": "Netflix ESN/config"
+        }
+      ]
+    },
+    {
       "title": "Telemetry and analytics",
       "packages": [
         {
@@ -62,6 +72,10 @@
         {
           "pkg": "com.tcl.useragreement",
           "note": "TCL agreement screen, done after setup"
+        },
+        {
+          "pkg": "com.tcl.waterfall.overseas",
+          "note": "TCL content app, Mobile Ads + Firebase (second unit)"
         }
       ]
     },
@@ -116,23 +130,23 @@
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Chromecast - kept",
-          "optional": true
+          "optional": true,
+          "note": "Chromecast - kept"
         },
         {
           "pkg": "com.tcl.versionUpdateApp",
-          "note": "TCL firmware updates - kept",
-          "optional": true
+          "optional": true,
+          "note": "TCL firmware updates - kept"
         },
         {
           "pkg": "com.tcl.rc.ota",
-          "note": "remote-control firmware updates - kept",
-          "optional": true
+          "optional": true,
+          "note": "remote-control firmware updates - kept"
         },
         {
           "pkg": "com.google.android.backdrop",
-          "note": "Ambient screensaver - kept",
-          "optional": true
+          "optional": true,
+          "note": "Ambient screensaver - kept"
         }
       ]
     }
@@ -140,6 +154,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/thomson-32he5800/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

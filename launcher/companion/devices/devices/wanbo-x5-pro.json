@@ -5,13 +5,13 @@
   "tested": {
     "os": "Google TV 14",
     "sdk": 34,
-    "build": "UKG3.260128.001.C3.3.5_20260723"
+    "build": "UKG3.260128.001.C3.3.5_20260723."
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
   "groups": [
     {
-      "title": "Telemetry and remote management",
+      "title": "Telemetry, partner setup and remote management",
       "packages": [
         {
           "pkg": "com.google.android.feedback",
@@ -20,6 +20,18 @@
         {
           "pkg": "com.android.tv.feedbackconsent",
           "note": "feedback consent screen"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "note": "Google partner setup hook (second unit)"
+        },
+        {
+          "pkg": "com.sdt.customization",
+          "note": "Skyworth partner customization & home channels (second unit)"
+        },
+        {
+          "pkg": "android.autoinstalls.config.AMLSTBAndroid.device",
+          "note": "partner auto-install config (second unit)"
         },
         {
           "pkg": "com.oemservice",
@@ -88,7 +100,19 @@
           "pkg": "com.google.android.syncadapters.calendar"
         },
         {
+          "pkg": "com.android.providers.calendar",
+          "note": "calendar storage provider (second unit)"
+        },
+        {
+          "pkg": "com.android.providers.contacts",
+          "note": "contacts storage provider (second unit)"
+        },
+        {
           "pkg": "com.google.android.play.games"
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "note": "Google TV Movies & TV storefront (second unit)"
         }
       ]
     },
@@ -106,12 +130,7 @@
         {
           "pkg": "com.google.android.marvin.talkback",
           "note": "TalkBack screen reader"
-        }
-      ]
-    },
-    {
-      "title": "Stock home, only for a replacement launcher. Re-enable setupwraith before a factory reset.",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.apps.tv.launcherx"
         },
@@ -125,6 +144,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/wanbo-x5-pro/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "realme-rmv2001",
+  "name": "realme Smart TV SLED 4K 55\"",
+  "tested": {
+    "os": "Android TV 11",
+    "sdk": 30,
+    "build": "RTO7.250723.001"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "HKC partner app configuration and retail demo",
+      "packages": [
+        {
+          "pkg": "android.autoinstalls.config.hkc",
+          "note": "Partner app auto-installs"
+        },
+        {
+          "pkg": "fusion.android.tv.demo",
+          "note": "Shop mode"
+        }
+      ]
+    },
+    {
+      "title": "Google feedback and stock Home recommendations",
+      "packages": [
+        {
+          "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.google.android.tvrecommendations",
+          "note": "Keep for recommendation rows on stock Home"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true
+        },
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.youtube.tvmusic",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.play.games",
+          "optional": true
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "optional": true
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "Screen reader"
+        },
+        {
+          "pkg": "com.cvte.tv.CastHelp",
+          "optional": true,
+          "note": "Casting help"
+        },
+        {
+          "pkg": "com.cvte.tv.cvte_help",
+          "optional": true,
+          "note": "TV help"
+        },
+        {
+          "pkg": "com.mediatek.partner.netflix",
+          "optional": true,
+          "note": "Remote shortcuts were not tested"
+        },
+        {
+          "pkg": "mediatek.factorymenu.ui",
+          "optional": true,
+          "note": "Factory menu"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/realme-rmv2001/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

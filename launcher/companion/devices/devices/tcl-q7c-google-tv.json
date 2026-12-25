@@ -493,11 +493,48 @@
           "optional": true
         }
       ]
+    },
+    {
+      "title": "Eleventh unit: the eight apps installed on that set (TCL 85QM8B, Italy), off by the owner's choice on",
+      "packages": [
+        {
+          "pkg": "com.apple.atve.androidtv.appletv",
+          "optional": true
+        },
+        {
+          "pkg": "com.cbs.ca",
+          "optional": true
+        },
+        {
+          "pkg": "com.discovery.dplay",
+          "optional": true
+        },
+        {
+          "pkg": "com.disney.disneyplus",
+          "optional": true
+        },
+        {
+          "pkg": "it.mediaset.infinitytv",
+          "optional": true
+        },
+        {
+          "pkg": "it.rainet.androidtv",
+          "optional": true
+        },
+        {
+          "pkg": "it.telecomitalia.cubovision",
+          "optional": true
+        },
+        {
+          "pkg": "tv.wuaki.apptv",
+          "optional": true
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-q7c-google-tv/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

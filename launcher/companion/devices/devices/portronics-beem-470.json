@@ -5,7 +5,7 @@
   "tested": {
     "os": "Android 11",
     "sdk": 30,
-    "build": null
+    "build": "UI_Veng.projector.20250922.160824"
   },
   "launcher": null,
   "keep": [],
@@ -106,6 +106,15 @@
         {
           "pkg": "android.rockchip.update.service",
           "note": "Rockchip updater left in this Allwinner image"
+        }
+      ]
+    },
+    {
+      "title": "Vendor accessibility helper, separate from the NFC stack (com.android.nfc)",
+      "packages": [
+        {
+          "pkg": "com.android.nfx",
+          "note": "vendor NfxAccessibilityService, not a typo for com.android.nfc"
         }
       ]
     },
@@ -230,6 +239,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/portronics-beem-470/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

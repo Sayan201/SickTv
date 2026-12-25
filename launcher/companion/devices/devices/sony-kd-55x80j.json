@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "id": "sony-kd-55x80j",
+  "name": "Sony BRAVIA KD-55X80J",
+  "tested": {
+    "os": "Android 12 (no Play Store)",
+    "sdk": 31,
+    "build": "BRAVIA_VH2_M_CN-user"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "--- Telemetry, device tracking, crash and feedback reporting -------------------------",
+      "packages": [
+        {
+          "pkg": "com.qterics.da.product",
+          "note": "Qterics device agent"
+        },
+        {
+          "pkg": "com.sony.dtv.da.service",
+          "note": "Sony device agent / remote support"
+        },
+        {
+          "pkg": "com.sonyericsson.idd.agent",
+          "note": "Sony usage-data agent"
+        },
+        {
+          "pkg": "com.sony.dtv.sonybugreportsys"
+        }
+      ]
+    },
+    {
+      "title": "--- Promo tiles, recommendation rows, help and notifications -------------------------",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.braviashow",
+          "note": "BRAVIA Show DreamService"
+        },
+        {
+          "pkg": "com.sony.dtv.customersupport",
+          "note": "Help tile"
+        },
+        {
+          "pkg": "com.sony.dtv.smarthelp"
+        },
+        {
+          "pkg": "com.sony.dtv.notificationcenter",
+          "note": "\"BRAVIA notifications\" inbox"
+        },
+        {
+          "pkg": "com.sony.dtv.mysony",
+          "note": "My Sony membership/promo app"
+        }
+      ]
+    },
+    {
+      "title": "--- Preloaded third-party and partner apps -----------------------------------------",
+      "packages": [
+        {
+          "pkg": "com.sony.dangbeimarket",
+          "note": "应用中心: partner build of 当贝市场"
+        }
+      ]
+    },
+    {
+      "title": "--- Hotel / commercial mode and the Node.js runtime it drives -----------------------",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.b2b.hotelmode",
+          "note": "always-running service, boot + periodic restart receivers"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntime.normal"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntime.privilege"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.noderuntimeextension.bpk"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.prosettings"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.importexport"
+        }
+      ]
+    },
+    {
+      "title": "--- Retail demo, tutorials and motion sensing --------------------------------------",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.demosupport"
+        },
+        {
+          "pkg": "com.sony.dtv.demosystemsupport"
+        },
+        {
+          "pkg": "com.sony.dtv.multiscreendemo"
+        },
+        {
+          "pkg": "com.sony.dtv.gestureapp"
+        },
+        {
+          "pkg": "com.sony.dtv.distancealert"
+        },
+        {
+          "pkg": "com.sony.dtv.sensingcamera.fwupdate",
+          "optional": true,
+          "note": "camera firmware updater, kept on"
+        },
+        {
+          "pkg": "com.sony.dtv.sensingcamera.settings"
+        }
+      ]
+    },
+    {
+      "title": "--- Redundant casting stacks (乐播投屏 already provides AirPlay on this set) ---------",
+      "packages": [
+        {
+          "pkg": "com.sony.huey.dlna.module"
+        },
+        {
+          "pkg": "com.sony.huey.dlna.renderersettings"
+        },
+        {
+          "pkg": "com.sonyericsson.dlna"
+        }
+      ]
+    },
+    {
+      "title": "wizard ran. disable.sh checks that and skips this entry rather than taking the TV off the",
+      "packages": [
+        {
+          "pkg": "com.google.android.tungsten.setupwraith"
+        }
+      ]
+    },
+    {
+      "title": "--- Printing and one-time partner setup ---------------------------------------------",
+      "packages": [
+        {
+          "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.sony.dtv.QuickSetupCustomizer"
+        }
+      ]
+    },
+    {
+      "title": "--- Kept on purpose (commented out = kept) ------------------------------------------",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.systemupdate",
+          "optional": true,
+          "note": "OTA firmware update: the one updater worth leaving on"
+        },
+        {
+          "pkg": "com.sony.dtv.tvx",
+          "optional": true,
+          "note": "Live TV / every HDMI input"
+        },
+        {
+          "pkg": "com.sony.dtv.osat.album",
+          "optional": true,
+          "note": "Sony Media Player (USB photos)"
+        },
+        {
+          "pkg": "com.sony.dtv.osat.music",
+          "optional": true,
+          "note": "Sony Media Player (USB music)"
+        },
+        {
+          "pkg": "com.sony.dtv.osat.video",
+          "optional": true,
+          "note": "Sony Media Player (USB video)"
+        },
+        {
+          "pkg": "com.sony.dtv.imanual",
+          "optional": true,
+          "note": "i-Manual"
+        },
+        {
+          "pkg": "com.sony.dtv.irblaster",
+          "optional": true,
+          "note": "IR blaster settings (the daemon irbservice stays on)"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.rs232csupport",
+          "optional": true,
+          "note": "RS232 / uid-1000 plumbing, kept on the X80J list"
+        },
+        {
+          "pkg": "com.sony.dtv.appassistant",
+          "optional": true,
+          "note": "应用助手: off in that run, but this list leaves it enabled"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/sony-kd-55x80j/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

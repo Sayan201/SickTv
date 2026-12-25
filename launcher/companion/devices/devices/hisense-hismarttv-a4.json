@@ -4,8 +4,8 @@
   "name": "Hisense HiSmartTV A4",
   "tested": {
     "os": "Android TV 9",
-    "sdk": null,
-    "build": "01.00.00.04"
+    "sdk": 28,
+    "build": "PTMR.190127.037"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -22,6 +22,11 @@
         },
         {
           "pkg": "com.google.android.tv.bugreportsender"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "partner referral tracking; off on the second unit for one session so far, and in the Android 11 list"
         }
       ]
     },
@@ -62,6 +67,11 @@
           "note": "Hisense browser"
         },
         {
+          "pkg": "com.hisense.hibrowser",
+          "optional": true,
+          "note": "HiBrowser, the browser on the second unit's build; off there for one session so far"
+        },
+        {
           "pkg": "com.google.android.music",
           "note": "Play Music, discontinued"
         },
@@ -93,12 +103,7 @@
         {
           "pkg": "com.hisense.myapplication",
           "note": "Hisense screensaver (DayDreamService), off by choice"
-        }
-      ]
-    },
-    {
-      "title": "Group 4: firmware updates. Re-enable both to receive an OTA update.",
-      "packages": [
+        },
         {
           "pkg": "com.hisense.tv.ota"
         },
@@ -111,6 +116,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/hisense-hismarttv-a4/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

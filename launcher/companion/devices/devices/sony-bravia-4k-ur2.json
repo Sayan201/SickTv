@@ -3,9 +3,9 @@
   "id": "sony-bravia-4k-ur2",
   "name": "Sony BRAVIA 4K UR2",
   "tested": {
-    "os": "Android 10",
+    "os": "Android TV 10",
     "sdk": 29,
-    "build": null
+    "build": "QTG3.200305.006.S97"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -38,6 +38,40 @@
         },
         {
           "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.google.android.tv.bugreportsender"
+        },
+        {
+          "pkg": "com.sony.dtv.sonybugreportsys"
+        },
+        {
+          "pkg": "com.sony.dtv.sonyloglevelsettingsys"
+        },
+        {
+          "pkg": "com.mediatek.dmagent",
+          "optional": true,
+          "note": "MediaTek device-management agent, network access, no UI (third unit)"
+        }
+      ]
+    },
+    {
+      "title": "Sony help and media apps (third unit, optional: uncomment to disable)",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.helpguidecontents",
+          "optional": true,
+          "note": "on-screen help guide"
+        },
+        {
+          "pkg": "com.sony.dtv.smarthelp",
+          "optional": true,
+          "note": "Smart Help, also offers a search provider"
+        },
+        {
+          "pkg": "com.sony.dtv.osat.music",
+          "optional": true,
+          "note": "Sony music player (plays music from USB)"
         }
       ]
     },
@@ -52,6 +86,47 @@
         },
         {
           "pkg": "com.sony.dtv.multiscreendemo"
+        }
+      ]
+    },
+    {
+      "title": "Sony IoT and ambient services",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.seeds.iot"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.iot.remotestart"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.auth"
+        },
+        {
+          "pkg": "com.sony.dtv.livingfit",
+          "note": "Living Decor / ambient service"
+        }
+      ]
+    },
+    {
+      "title": "hotel / professional mode (unused in a home)",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.b2b.prosettings"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.hotelmode"
+        },
+        {
+          "pkg": "com.sony.dtv.adminpassword"
+        },
+        {
+          "pkg": "com.sony.dtv.deviceadminsettings"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.importexport"
+        },
+        {
+          "pkg": "com.sony.dtv.b2b.rs232csupport"
         }
       ]
     },
@@ -78,6 +153,17 @@
       ]
     },
     {
+      "title": "screen mirroring / Wi-Fi Direct (skip to keep Miracast)",
+      "packages": [
+        {
+          "pkg": "com.mediatek.wfd"
+        },
+        {
+          "pkg": "com.sony.dtv.networkapp.wifidirect"
+        }
+      ]
+    },
+    {
       "title": "preloaded apps, disabled by choice",
       "packages": [
         {
@@ -99,6 +185,9 @@
           "pkg": "com.google.android.youtube.tvunplugged"
         },
         {
+          "pkg": "com.google.android.music"
+        },
+        {
           "pkg": "com.google.android.youtube.tvmusic"
         },
         {
@@ -116,6 +205,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-4k-ur2/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

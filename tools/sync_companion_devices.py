@@ -4,7 +4,7 @@
 Generates launcher/companion/devices/devices/<id>.json for every folder in examples/,
 and rebuilds launcher/companion/devices/index.json with the full list and SHA-256 hashes.
 """
-import glob
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ DEVICES_DIR = ROOT / "launcher/companion/devices/devices"
 INDEX_PATH = ROOT / "launcher/companion/devices/index.json"
 MATCH_DIR = ROOT / "launcher/companion/devices/match"
 
-CLEAN_COMMIT = "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+CLEAN_COMMIT = "d91ee8b08864e39164218bc880ddebe323ac41c1"
 PACKAGE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
 
 
@@ -121,6 +121,20 @@ def parse_debloat(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--commit", default=CLEAN_COMMIT, help="Upstream Gathin23/cleanyourtv commit SHA")
+    parser.add_argument("--refresh-ids", help="Path to newline-separated device IDs whose debloat.txt changed")
+    args = parser.parse_args()
+
+    commit_sha = args.commit.strip()
+    refresh_ids = set()
+    if args.refresh_ids:
+        refresh_ids = {
+            line.strip()
+            for line in Path(args.refresh_ids).read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        }
+
     DEVICES_DIR.mkdir(parents=True, exist_ok=True)
 
     # Read existing index to preserve lists, logos, and any custom metadata
@@ -140,6 +154,8 @@ def main():
     print(f"Found {len(folders)} device folders in examples/")
 
     new_device_entries = []
+    generated_count = 0
+    refreshed_count = 0
 
     for folder in folders:
         device_id = folder.name
@@ -165,46 +181,61 @@ def main():
             except Exception:
                 pass
 
-        if existing_data:
-            # Preserve existing device json, update commit if needed
+        if existing_data and device_id not in refresh_ids:
+            # Preserve existing device json when debloat.txt is unchanged
             data = existing_data
             name = data.get("name") or tv_info.get("tv") or device_id
             sdk = data.get("tested", {}).get("sdk") if isinstance(data.get("tested"), dict) else None
         else:
-            # Generate from scratch
+            # Generate from scratch or refresh changed debloat.txt while preserving keep/name
             raw_tv = tv_info.get("tv", device_id)
-            # Clean name: before parenthesis, e.g. "Acer AR32HDIGU2841AT 32\" HD"
-            name = raw_tv.split("(")[0].strip().rstrip(",")
-            if not name:
-                name = raw_tv
+            clean_name = raw_tv.split("(")[0].strip().rstrip(",")
+            if not clean_name:
+                clean_name = raw_tv
+            name = (existing_data.get("name") if existing_data else None) or clean_name
 
             os_str = tv_info.get("os", "")
+            existing_tested = existing_data.get("tested", {}) if isinstance(existing_data, dict) else {}
+            if not isinstance(existing_tested, dict):
+                existing_tested = {}
             sdk = get_sdk_from_os(os_str)
+            if sdk is None:
+                sdk = existing_tested.get("sdk")
+
             groups, launcher, build = parse_debloat(debloat_path)
+            if launcher is None and existing_data:
+                launcher = existing_data.get("launcher")
+            if build is None:
+                build = existing_tested.get("build")
 
             # Fire TV launcher is null
             if "fire" in device_id.lower() or "fire os" in os_str.lower():
                 launcher = None
 
+            keep = existing_data.get("keep", []) if isinstance(existing_data, dict) else []
             data = {
                 "schema": 1,
                 "id": device_id,
                 "name": name,
                 "tested": {
-                    "os": os_str or None,
+                    "os": os_str or existing_tested.get("os") or None,
                     "sdk": sdk,
                     "build": build,
                 },
                 "launcher": launcher,
-                "keep": [],
+                "keep": keep,
                 "groups": groups,
                 "source": {
                     "repo": "Gathin23/cleanyourtv",
                     "path": f"examples/{device_id}/debloat.txt",
-                    "commit": CLEAN_COMMIT,
+                    "commit": commit_sha,
                 },
             }
             device_file_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            if existing_data:
+                refreshed_count += 1
+            else:
+                generated_count += 1
 
         # Compute SHA-256
         sha = hashlib.sha256(device_file_path.read_bytes()).hexdigest()
@@ -237,7 +268,7 @@ def main():
         "schema": 1,
         "source": {
             "repo": "Gathin23/cleanyourtv",
-            "commit": CLEAN_COMMIT,
+            "commit": commit_sha,
         },
         "devices": new_device_entries,
         "lists": existing_index.get("lists", {}),
@@ -245,7 +276,10 @@ def main():
     }
 
     INDEX_PATH.write_text(json.dumps(index_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Successfully generated {len(new_device_entries)} device files and updated {INDEX_PATH}")
+    print(
+        f"Successfully synced {len(new_device_entries)} devices "
+        f"({generated_count} new, {refreshed_count} refreshed) and updated {INDEX_PATH}"
+    )
 
 
 if __name__ == "__main__":

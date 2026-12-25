@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "tcl-t6d",
+  "name": "TCL T6D",
+  "tested": {
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "updates"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "TCL diagnostics",
+      "packages": [
+        {
+          "pkg": "com.tcl.logkit",
+          "note": "diagnostic log capture/upload"
+        }
+      ]
+    },
+    {
+      "title": "TCL retail demo",
+      "packages": [
+        {
+          "pkg": "com.tcl.exhibit",
+          "note": "store exhibit/demo mode"
+        },
+        {
+          "pkg": "com.tcl.esticker",
+          "note": "retail e-sticker"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/tcl-t6d/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

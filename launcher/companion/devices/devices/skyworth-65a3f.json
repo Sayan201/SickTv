@@ -11,7 +11,7 @@
   "keep": [],
   "groups": [
     {
-      "title": "(including com.coocaa.os.control and com.coocaa.os.softsettings), com.coocaa.safelauncher,",
+      "title": "com.coocaa.os.upgrade is that family's OTA updater: like the sibling Coocaa lists skyworth-7t864-h5d and",
       "packages": [
         {
           "pkg": "com.tianci.ad"
@@ -38,7 +38,9 @@
           "pkg": "com.skyworth.testtime"
         },
         {
-          "pkg": "com.coocaa.os.upgrade"
+          "pkg": "com.coocaa.os.upgrade",
+          "optional": true,
+          "note": "OTA updater, left enabled: uncomment to disable it and stop updates"
         }
       ]
     }
@@ -46,6 +48,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/skyworth-65a3f/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

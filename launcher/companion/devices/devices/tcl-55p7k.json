@@ -56,8 +56,13 @@
         },
         {
           "pkg": "com.tcl.interactive",
-          "note": "TCL TIAS background service"
-        },
+          "note": "TCL TIAS background service; also Live TV's HbbTV, which the 43T69C"
+        }
+      ]
+    },
+    {
+      "title": "unit needed for the Up-key info panel: see README.md",
+      "packages": [
         {
           "pkg": "com.tcl.messagebox",
           "note": "TCL push messages and promos"
@@ -188,7 +193,12 @@
           "pkg": "com.netflix.tokenmanager",
           "optional": true,
           "note": "Netflix sign-in helper, with com.netflix.ninja off"
-        },
+        }
+      ]
+    },
+    {
+      "title": "# (the 43T69C unit has it off with Netflix on; Netflix signs in and plays)",
+      "packages": [
         {
           "pkg": "com.tcl.miracast",
           "optional": true,
@@ -205,11 +215,66 @@
           "note": "game bar overlay"
         }
       ]
+    },
+    {
+      "title": "Extras, disabled on the 43T69C unit (Italy); left commented here, as they are features some households use",
+      "packages": [
+        {
+          "pkg": "com.google.android.youtube.tv",
+          "optional": true,
+          "note": "YouTube; that unit uses SmartTube, with the remote's YouTube key mapped to it"
+        },
+        {
+          "pkg": "com.tcl.airplay2",
+          "optional": true,
+          "note": "AirPlay"
+        },
+        {
+          "pkg": "com.realtek.airplay2",
+          "optional": true,
+          "note": "AirPlay receiver (Realtek)"
+        }
+      ]
+    },
+    {
+      "title": "Extras, disabled on the 43P7LS unit (Australia); left commented here, as they are features some households use",
+      "packages": [
+        {
+          "pkg": "com.tcl.useragreement",
+          "optional": true,
+          "note": "TCL end-user agreement screens, only needed during setup"
+        },
+        {
+          "pkg": "com.tcl.ui_mediaCenter",
+          "optional": true,
+          "note": "USB media player"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "re-enable if you need the screen reader"
+        },
+        {
+          "pkg": "com.google.android.apps.tv.dreamx",
+          "optional": true,
+          "note": "stock Ambient Mode screensaver; switch screensaver_components"
+        }
+      ]
+    },
+    {
+      "title": "Extra, disabled on the 65C655 Pro unit (Turkey); left commented here, as some households use it",
+      "packages": [
+        {
+          "pkg": "tv.wuaki.apptv",
+          "optional": true,
+          "note": "Rakuten TV"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-55p7k/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -38,7 +38,17 @@
         {
           "pkg": "com.cltv.fast",
           "optional": true,
-          "note": "Finlux: \"Live TVx\" by iWedia, its own TvInputService, not"
+          "note": "Finlux/Telefunken: \"Live TVx\" by iWedia (~112 MB RAM), its own"
+        }
+      ]
+    },
+    {
+      "title": "TvInputService, not the tuner. On Finlux Android 14 it came back",
+      "packages": [
+        {
+          "pkg": "com.mediatek.autopair",
+          "optional": true,
+          "note": "Telefunken (optional, IR remote + BT speaker only): continuous GATT"
         }
       ]
     },
@@ -162,6 +172,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/jvc-android-tv-menlo/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

@@ -177,11 +177,247 @@
           "note": "Pluto TV (disabled, later re-enabled)"
         }
       ]
+    },
+    {
+      "title": "Extra telemetry, diagnostics and recommendation rows",
+      "packages": [
+        {
+          "pkg": "com.amazon.neo.minerva",
+          "optional": true,
+          "note": "metrics pipeline"
+        },
+        {
+          "pkg": "com.amazon.neodelegate",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.neopactservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.tcomm.jackson",
+          "optional": true,
+          "note": "Amazon telemetry transport (tcomm itself stays protected)"
+        },
+        {
+          "pkg": "com.amazon.csm.htmlruntime",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.communication.discovery",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.fireos.cirruscloud",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.rtcsessioncontroller",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.alta.h2clientservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.audiolatencymeasurer",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dpcclient",
+          "optional": true,
+          "note": "device personalization, ad profiles"
+        },
+        {
+          "pkg": "com.amazon.media.recommendations",
+          "optional": true,
+          "note": "sponsored / recommendation rows"
+        },
+        {
+          "pkg": "com.amazon.tv.releasenotes",
+          "optional": true,
+          "note": "\"What's new\" notes"
+        },
+        {
+          "pkg": "com.amazon.tv.notificationcenter",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.tv.localgallery",
+          "optional": true,
+          "note": "local gallery (not the USB media player)"
+        },
+        {
+          "pkg": "com.amazon.naatyam",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.sync.provider.ipc",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.device_remote_config_sync_service",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.ssm",
+          "optional": true,
+          "note": "System Status Monitor"
+        }
+      ]
+    },
+    {
+      "title": "Unused dummy placeholder packages (no launchable activity)",
+      "packages": [
+        {
+          "pkg": "com.amazon.dummy.alarmclock",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dummy.calendar",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dummy.contacts",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dummy.gallery",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dummy.music",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.dummy.settings",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "Alexa voice assistant, consumer services, printing, NFC and firmware update promoter",
+      "packages": [
+        {
+          "pkg": "com.amazon.vizzini.ftvcds",
+          "optional": true,
+          "note": "Alexa voice CDS (com.amazon.vizzini re-enables at boot, omitted)"
+        },
+        {
+          "pkg": "com.amazon.aria",
+          "optional": true,
+          "note": "Alexa surfaces"
+        },
+        {
+          "pkg": "com.amazon.cardinal",
+          "optional": true,
+          "note": "Alexa calling / messaging"
+        },
+        {
+          "pkg": "com.ivona.orchestrator",
+          "optional": true,
+          "note": "Alexa TTS"
+        },
+        {
+          "pkg": "com.ivona.tts.oem",
+          "optional": true,
+          "note": "Alexa TTS"
+        },
+        {
+          "pkg": "com.amazon.aca",
+          "optional": true,
+          "note": "Alexa hints and cues"
+        },
+        {
+          "pkg": "com.amazon.aiondec",
+          "optional": true,
+          "note": "Alexa skill connections"
+        },
+        {
+          "pkg": "com.amazon.alexa.datastore.app",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.alexadirectivebrokerservice",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.alexa.externalmediaplayer.fireos",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.alexamediaplayer.runtime.ftv",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.tv.alexaalerts",
+          "optional": true,
+          "note": "alarms, timers, reminders"
+        },
+        {
+          "pkg": "com.amazon.tv.alexanotifications",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.audiohome",
+          "optional": true,
+          "note": "Alexa Home Theater"
+        },
+        {
+          "pkg": "com.amazon.firetv.androidskillconnectioncapability",
+          "optional": true
+        },
+        {
+          "pkg": "com.amazon.bueller.photos",
+          "optional": true,
+          "note": "Amazon Photos"
+        },
+        {
+          "pkg": "com.amazon.spiderpork",
+          "optional": true,
+          "note": "Amazon Luna"
+        },
+        {
+          "pkg": "com.amazon.spotify.mediabrowserservice",
+          "optional": true,
+          "note": "Spotify over Alexa"
+        },
+        {
+          "pkg": "com.amazon.ftv.profilepicker",
+          "optional": true,
+          "note": "Fire TV profile picker"
+        },
+        {
+          "pkg": "com.amazon.ftv.screensaver",
+          "optional": true,
+          "note": "ambient screensaver"
+        },
+        {
+          "pkg": "com.android.bips",
+          "optional": true,
+          "note": "Built-in Print Service"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "optional": true,
+          "note": "Print Spooler"
+        },
+        {
+          "pkg": "com.android.nfc",
+          "optional": true,
+          "note": "NFC service (unused on TV)"
+        },
+        {
+          "pkg": "com.amazon.tv.forcedotaupdater.v2",
+          "optional": true,
+          "note": "Firmware update promoter (leave commented to keep OTA updates; core OTA packages remain protected)"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-f2-fire-tv-aftma2857f/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

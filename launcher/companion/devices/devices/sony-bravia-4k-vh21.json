@@ -3,7 +3,7 @@
   "id": "sony-bravia-4k-vh21",
   "name": "Sony BRAVIA 4K VH21",
   "tested": {
-    "os": "Android 12",
+    "os": "Google TV 12",
     "sdk": 31,
     "build": "BRAVIA_VH21_M_PA-user"
   },
@@ -42,12 +42,16 @@
           "note": "remote-support session service"
         },
         {
+          "pkg": "com.sony.dtv.sonybugreportsys",
+          "note": "Sony bug report service (third unit)"
+        },
+        {
           "pkg": "com.google.android.feedback"
         }
       ]
     },
     {
-      "title": "Sony ads, promos and recommendation rows",
+      "title": "Sony ads, promos, help and recommendation rows",
       "packages": [
         {
           "pkg": "com.sony.dtv.promos"
@@ -59,6 +63,22 @@
         {
           "pkg": "com.sony.dtv.sonytab",
           "note": "Sony content tab / partner rows"
+        },
+        {
+          "pkg": "com.sony.dtv.smarthelp",
+          "note": "Sony help tile (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.helpguidecontents",
+          "note": "help guide contents (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.ecodashboard",
+          "note": "Eco dashboard tile (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.customersupport",
+          "note": "customer support tile (third unit)"
         }
       ]
     },
@@ -87,6 +107,46 @@
         },
         {
           "pkg": "com.sony.dtv.assistantadapter"
+        }
+      ]
+    },
+    {
+      "title": "screensaver: set basic screensaver first, or the launcher's clock (com.gathin.tvhome/.ClockDream). The third",
+      "packages": [
+        {
+          "pkg": "com.google.android.apps.tv.dreamx",
+          "optional": true,
+          "note": "Ambient screensaver and background sync jobs"
+        }
+      ]
+    },
+    {
+      "title": "app's Play Store page, which has an Enable button)",
+      "packages": [
+        {
+          "pkg": "com.netflix.ninja",
+          "optional": true,
+          "note": "Netflix"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video"
+        },
+        {
+          "pkg": "com.spotify.tv.android",
+          "optional": true,
+          "note": "Spotify"
+        }
+      ]
+    },
+    {
+      "title": "features not used (off on the third unit by choice; other owners can uncomment)",
+      "packages": [
+        {
+          "pkg": "com.sony.dtv.hbbtvplayer",
+          "optional": true,
+          "note": "HbbTV / red button on live TV"
         }
       ]
     },
@@ -141,16 +201,41 @@
           "note": "Sony smart-home / phone-app link (BRAVIA Connect, remote start)"
         },
         {
+          "pkg": "com.sony.dtv.seeds.auth",
+          "note": "Sony seeds authentication service (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.seeds.iot.remotestart",
+          "note": "remote start receiver for seeds IoT (second unit)"
+        },
+        {
           "pkg": "com.sony.dtv.gestureapp",
           "note": "BRAVIA CAM gestures (no camera on this set)"
+        },
+        {
+          "pkg": "com.sony.dtv.sensingcamera.fwupdate",
+          "note": "BRAVIA CAM firmware update checker; no camera on this set, the TV's own updater (systemupdate) stays on (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.sensingcamera.settings",
+          "note": "BRAVIA CAM settings provider (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.distancealert",
+          "note": "BRAVIA CAM proximity/distance alert (second unit)"
+        },
+        {
+          "pkg": "com.sony.dtv.livingfit",
+          "note": "BRAVIA CAM Living Fit feature (second unit)"
         }
       ]
     },
     {
-      "title": "Google TV setup wizard: with launcherx disabled its RecoveryActivity (HOME priority 1) outranks",
+      "title": "On the A80L (VH22) with it off, com.sony.dtv.sonysystemservice asks for its provider every 500 ms and logcat",
       "packages": [
         {
-          "pkg": "com.google.android.tungsten.setupwraith"
+          "pkg": "com.google.android.tungsten.setupwraith",
+          "optional": true
         }
       ]
     }
@@ -158,6 +243,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/sony-bravia-4k-vh21/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

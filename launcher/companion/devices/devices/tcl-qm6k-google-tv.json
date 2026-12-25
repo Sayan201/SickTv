@@ -3,9 +3,9 @@
   "id": "tcl-qm6k-google-tv",
   "name": "TCL QM6K Pro Google TV",
   "tested": {
-    "os": "Android 14",
-    "sdk": null,
-    "build": null
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "UTT2.250416.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -115,12 +115,7 @@
         },
         {
           "pkg": "com.google.android.youtube.tvmusic"
-        }
-      ]
-    },
-    {
-      "title": "Needed for the custom launcher: see quirks above. Disable only AFTER launcher/ is installed.",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.tungsten.setupwraith"
         }
@@ -131,8 +126,8 @@
       "packages": [
         {
           "pkg": "com.netflix.ninja",
-          "note": "Netflix, together with the next line",
-          "optional": true
+          "optional": true,
+          "note": "Netflix, together with the next line"
         },
         {
           "pkg": "com.netflix.tokenmanager",
@@ -140,28 +135,28 @@
         },
         {
           "pkg": "com.google.android.tv.remote.service",
-          "note": "Google TV phone-app remote",
-          "optional": true
+          "optional": true,
+          "note": "Google TV phone-app remote"
         },
         {
           "pkg": "com.google.android.marvin.talkback",
-          "note": "screen reader",
-          "optional": true
+          "optional": true,
+          "note": "screen reader"
         },
         {
           "pkg": "com.google.android.apps.mediashell",
-          "note": "Chromecast",
-          "optional": true
+          "optional": true,
+          "note": "Chromecast"
         },
         {
           "pkg": "com.tcl.gamebar",
-          "note": "game mode / VRR overlay for consoles",
-          "optional": true
+          "optional": true,
+          "note": "game mode / VRR overlay for consoles"
         },
         {
           "pkg": "com.tcl.airplay2",
-          "note": "AirPlay, together with the next two lines",
-          "optional": true
+          "optional": true,
+          "note": "AirPlay, together with the next two lines"
         },
         {
           "pkg": "com.mediatek.AirplayAPK",
@@ -173,13 +168,13 @@
         },
         {
           "pkg": "com.tcl.UpdatePeripheral",
-          "note": "TCL soundbar firmware updates",
-          "optional": true
+          "optional": true,
+          "note": "TCL soundbar firmware updates"
         },
         {
           "pkg": "com.google.android.katniss",
-          "note": "Google Assistant voice",
-          "optional": true
+          "optional": true,
+          "note": "Google Assistant voice"
         }
       ]
     },
@@ -192,13 +187,13 @@
         },
         {
           "pkg": "com.tcl.t_solo",
-          "note": "\"listen alone\" Bluetooth pairing helper",
-          "optional": true
+          "optional": true,
+          "note": "\"listen alone\" Bluetooth pairing helper"
         },
         {
           "pkg": "com.google.android.partnersetup",
-          "note": "partner attribution",
-          "optional": true
+          "optional": true,
+          "note": "partner attribution"
         },
         {
           "pkg": "com.google.android.onetimeinitializer",
@@ -226,6 +221,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-qm6k-google-tv/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

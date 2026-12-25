@@ -4,12 +4,27 @@
   "name": "Hisense HiSmartTV A4",
   "tested": {
     "os": "Android TV 11",
-    "sdk": null,
-    "build": "00.00.00.18"
+    "sdk": 30,
+    "build": "RTT2.221108.001"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
   "groups": [
+    {
+      "title": "Its boot receiver disappeared. These optional choices were made on this unit:",
+      "packages": [
+        {
+          "pkg": "com.google.android.katniss",
+          "optional": true,
+          "note": "Google Assistant and voice search"
+        },
+        {
+          "pkg": "com.hisense.tv.protector",
+          "optional": true,
+          "note": "Device Assistant cleaner"
+        }
+      ]
+    },
     {
       "title": "Group 1: telemetry, ACR and tracking",
       "packages": [
@@ -60,12 +75,7 @@
         {
           "pkg": "com.hisense.alexa",
           "note": "/system/app/HiAlexa"
-        }
-      ]
-    },
-    {
-      "title": "Group 3: preloaded streaming apps, optional. Comment out the ones you use.",
-      "packages": [
+        },
         {
           "pkg": "com.netflix.ninja",
           "note": "the remote's Netflix key does nothing while this is off"
@@ -94,6 +104,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/hisense-hismarttv-a4-android11/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

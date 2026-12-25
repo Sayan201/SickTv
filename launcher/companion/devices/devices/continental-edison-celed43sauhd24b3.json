@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "continental-edison-celed43sauhd24b3",
+  "name": "Continental Edison CELED43SAUHD24B3",
+  "tested": {
+    "os": "Android TV 11",
+    "sdk": 30,
+    "build": "RTM7.230903.141."
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "Manufacturer telemetry and Google feedback",
+      "packages": [
+        {
+          "pkg": "com.vestel.vestelreporter",
+          "note": "Vestel reporting service"
+        },
+        {
+          "pkg": "com.google.android.feedback",
+          "note": "Google feedback and bug reports"
+        },
+        {
+          "pkg": "com.google.android.videos",
+          "optional": true,
+          "note": "Google Play Movies and TV"
+        },
+        {
+          "pkg": "com.google.android.tvlauncher",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/continental-edison-celed43sauhd24b3/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

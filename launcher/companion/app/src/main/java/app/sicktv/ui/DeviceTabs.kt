@@ -13,6 +13,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import app.sicktv.ui.theme.LiquidGlass
+import app.sicktv.ui.theme.LiquidGlassCapsuleDock
+import app.sicktv.ui.theme.LiquidGlassCircleButton
+import app.sicktv.ui.theme.LiquidGlassTabItem
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -67,8 +71,6 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import app.sicktv.ui.theme.GlassDock
-import app.sicktv.ui.theme.GlassDockItem
 import app.sicktv.ui.theme.GlassCard
 import app.sicktv.ui.theme.GlassButton
 import androidx.compose.material3.SnackbarHost
@@ -99,6 +101,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -114,10 +117,14 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -298,127 +305,102 @@ fun DeviceTabsScreen(
         label = "wallpaperScale",
     )
 
+    val backdropLayer = rememberGraphicsLayer()
+    var backdropOriginInRoot by remember { mutableStateOf(Offset.Zero) }
+    val captureBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
     Box(Modifier.fillMaxSize()) {
-        // Dynamic companion wallpaper background with thick optical glass morphing
-        val wallpaperRes = when (state.wallpaper) {
-            "zangetsu" -> R.drawable.bg_wallpaper
-            "aurora" -> R.drawable.bg_wallpaper_aurora
-            else -> R.drawable.bg_wallpaper_nebula
-        }
-        Image(
-            painter = painterResource(wallpaperRes),
-            contentDescription = null,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    scaleX = wallpaperScale
-                    scaleY = wallpaperScale
-                },
-            contentScale = ContentScale.Crop,
-        )
-        // Luminous crystal glass scrim: gives deep OLED contrast while letting crystal surfaces refract underlying wallpaper
+        // Captured backdrop: wallpaper, scrim, and Scaffold content (excluding the floating dock)
+        // so the lower capsule liquid glass refracts live scrolling content beneath it.
         Box(
             Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0x6606060C),
-                            Color(0x2806060C),
-                            Color(0x4806060C),
-                        ),
-                    ),
+                .then(
+                    if (captureBackdrop) {
+                        Modifier
+                            .onGloballyPositioned { coords ->
+                                backdropOriginInRoot = coords.positionInRoot()
+                            }
+                            .drawWithContent {
+                                backdropLayer.record {
+                                    this@drawWithContent.drawContent()
+                                }
+                                drawLayer(backdropLayer)
+                            }
+                    } else {
+                        Modifier
+                    },
                 ),
-        )
-        Scaffold(
-            containerColor = Color.Transparent,
-            // Lifted so a snackbar message isn't hidden behind the floating dock.
-            snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = 76.dp)) },
-            // Install on Apps and upload on Files as crisp white GlassFab; Launcher has install shortcut
-            floatingActionButton = {
-                if (!offline) when (tab) {
-                    TvTab.Apps -> {
-                        if (appsFilesSubTab == 0) {
-                            app.sicktv.ui.theme.GlassFab(onClick = actions.pickApp, icon = Icons.Default.Add, text = stringResource(R.string.tabs_install_app))
-                        } else {
-                            app.sicktv.ui.theme.GlassFab(onClick = { actions.pickFile(ui.files.folder) }, icon = TileIcons.Upload, text = stringResource(R.string.tabs_upload_files))
-                        }
-                    }
-                    TvTab.Launcher -> {
-                        app.sicktv.ui.theme.GlassFab(onClick = actions.installLauncher, icon = Icons.Default.Add, text = stringResource(R.string.launcher_install_preferred))
-                    }
-                    else -> {}
-                }
-            },
-            topBar = {
-                if (searching) {
-                    SearchHeader(state.query, actions.query, onClose = closeSearch)
-                } else {
-                    TopAppBar(
-                        // Each tab shows the TV big below, and in the bar once it has scrolled under it.
-                        title = { TvBarTitle(device, collapse = { collapse }, morph = morph) },
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = Color.Transparent,
-                            titleContentColor = Color.White,
-                            actionIconContentColor = Color(0xCCFFFFFF),
+        ) {
+            // Dynamic companion wallpaper background with thick optical glass morphing
+            val wallpaperRes = when (state.wallpaper) {
+                "zangetsu" -> R.drawable.bg_wallpaper
+                "aurora" -> R.drawable.bg_wallpaper_aurora
+                else -> R.drawable.bg_wallpaper_nebula
+            }
+            Image(
+                painter = painterResource(wallpaperRes),
+                contentDescription = null,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        scaleX = wallpaperScale
+                        scaleY = wallpaperScale
+                    },
+                contentScale = ContentScale.Crop,
+            )
+            // Luminous crystal glass scrim: gives deep OLED contrast while letting crystal surfaces refract underlying wallpaper
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color(0x6606060C),
+                                Color(0x2806060C),
+                                Color(0x4806060C),
+                            ),
                         ),
-                        actions = { AppMenu(state, actions) },
-                    )
-                }
-            },
-            bottomBar = {
-                // The floating Zangetsu dock capsule (Overview, Apps, Launcher, Tweaks)
-                // paired with the standalone floating 3D Ruby Remote Orb on the right.
-                val targetTabIdx = when (tab) {
-                    TvTab.Overview -> 0
-                    TvTab.Apps -> 1
-                    TvTab.Launcher -> 2
-                    TvTab.Tweaks -> 3
-                }
-                val animatedTabIdx by androidx.compose.animation.core.animateFloatAsState(
-                    targetValue = targetTabIdx.toFloat(),
-                    animationSpec = androidx.compose.animation.core.spring(
-                        dampingRatio = 0.72f,
-                        stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow,
                     ),
-                    label = "tabGlide",
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    GlassDock(
-                        shape = CircleShape,
-                        indicatorIndex = animatedTabIdx,
-                        targetIndex = targetTabIdx.toFloat(),
-                        itemCount = 4,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        TvTab.entries.forEach { t ->
-                            GlassDockItem(
-                                selected = tab == t,
-                                onClick = {
-                                    // Leaving Apps closes the search, so the list isn't still filtered on return.
-                                    if (t != TvTab.Apps && searching) closeSearch()
-                                    tab = t
-                                },
-                                icon = { Icon(t.icon(), contentDescription = null, Modifier.size(22.dp)) },
-                                label = stringResource(t.label),
-                            )
+            )
+            Scaffold(
+                containerColor = Color.Transparent,
+                // Lifted so snackbar messages and FABs stay clear above the floating liquid glass capsule.
+                snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = 86.dp)) },
+                floatingActionButton = {
+                    if (!offline) Box(Modifier.padding(bottom = 82.dp)) {
+                        when (tab) {
+                            TvTab.Apps -> {
+                                if (appsFilesSubTab == 0) {
+                                    app.sicktv.ui.theme.GlassFab(onClick = actions.pickApp, icon = Icons.Default.Add, text = stringResource(R.string.tabs_install_app))
+                                } else {
+                                    app.sicktv.ui.theme.GlassFab(onClick = { actions.pickFile(ui.files.folder) }, icon = TileIcons.Upload, text = stringResource(R.string.tabs_upload_files))
+                                }
+                            }
+                            TvTab.Launcher -> {
+                                app.sicktv.ui.theme.GlassFab(onClick = actions.installLauncher, icon = Icons.Default.Add, text = stringResource(R.string.launcher_install_preferred))
+                            }
+                            else -> {}
                         }
                     }
-                    Spacer(Modifier.width(8.dp))
-                    RemoteButton(
-                        enabled = !offline,
-                        onClick = actions.remote,
-                        modifier = Modifier.testTag("barRemote"),
-                    )
-                }
-            },
-        ) { pad ->
+                },
+                topBar = {
+                    if (searching) {
+                        SearchHeader(state.query, actions.query, onClose = closeSearch)
+                    } else {
+                        TopAppBar(
+                            // Each tab shows the TV big below, and in the bar once it has scrolled under it.
+                            title = { TvBarTitle(device, collapse = { collapse }, morph = morph) },
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = Color.Transparent,
+                                titleContentColor = Color.White,
+                                actionIconContentColor = Color(0xCCFFFFFF),
+                            ),
+                            actions = { AppMenu(state, actions) },
+                        )
+                    }
+                },
+            ) { pad ->
             // Worked out again only when what they're made from changes, not on every redraw of the page.
             val procs = ui.snapshot?.procs.orEmpty()
             val debloat = remember(ui.history, ui.apps, ui.lists) { debloatState(ui) }
@@ -446,8 +428,8 @@ fun DeviceTabsScreen(
                     // Sideways swipes step through Running, Installed and Built-in, as the buttons do.
                     .then(if (tab == TvTab.Apps && appsFilesSubTab == 0 && !searching) Modifier.swipeTabs(appsTab.ordinal, AppsTab.entries.size) { appsTab = AppsTab.entries[it] } else Modifier),
                 state = list,
-                // Content scrolls under the floating liquid glass dock, with bottom padding clearing the dock at rest
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = pad.calculateBottomPadding() + 16.dp),
+                // Content scrolls under the floating liquid glass capsule, with bottom padding clearing it at rest.
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = pad.calculateBottomPadding() + 96.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val snap = ui.snapshot
@@ -614,9 +596,45 @@ fun DeviceTabsScreen(
             if (!offline) ui.request?.let { RequestDialog(it, ui.busy == ANSWERING, actions.answerRequest, actions.dismissRequest, actions.closeAlert) }
             ui.sideload?.let { SideloadDialog(it, actions) }
             ui.transfer?.let { TransferDialog(it, actions.cancelTransfer) }
+            }
         }
         // Over everything, so the cookie and name can pass from the list into the bar.
         if (!searching) HeroMorphOverlay(device, morph) { collapse }
+
+        // NexText lower capsule liquid glass dock + circular crystal remote button, overlaid
+        // outside backdropLayer so the shader refracts live scrolling content cleanly.
+        val dockTabs = TvTab.entries.map { t ->
+            LiquidGlassTabItem(
+                label = stringResource(t.label),
+                icon = t.icon(),
+            )
+        }
+        LiquidGlassCapsuleDock(
+            selectedTab = tab.ordinal,
+            tabs = dockTabs,
+            accentColor = LiquidGlass.NeonCrimson,
+            backdropLayer = if (captureBackdrop) backdropLayer else null,
+            backdropOriginInRoot = backdropOriginInRoot,
+            onSelectTab = { index ->
+                val target = TvTab.entries[index]
+                // Leaving Apps closes the search, so the list isn't still filtered on return.
+                if (target != TvTab.Apps && searching) closeSearch()
+                tab = target
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+            trailingButton = {
+                LiquidGlassCircleButton(
+                    icon = TileIcons.Remote,
+                    contentDescription = stringResource(R.string.tabs_remote),
+                    accentColor = LiquidGlass.NeonCrimson,
+                    backdropLayer = if (captureBackdrop) backdropLayer else null,
+                    backdropOriginInRoot = backdropOriginInRoot,
+                    enabled = !offline,
+                    onClick = actions.remote,
+                    modifier = Modifier.testTag("barRemote"),
+                )
+            },
+        )
     }
 }
 
@@ -1006,95 +1024,6 @@ internal fun offerLauncherCard(ui: DeviceUi, debloat: DebloatState, fire: Boolea
         is Suggestions.NoList -> true
         else -> false
     } && offerLauncher(ui.apps, ui.launcherCardHidden, fire)
-
-/**
- * 3D Ruby Glass Remote Orb floating alongside the Zangetsu dock capsule.
- * Styled after the circular volumetric crimson ruby orb from the Zangetsu design reference.
- */
-@Composable
-private fun RemoteButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val rubyBrush = Brush.radialGradient(
-        colors = listOf(
-            Color(0xFFFF4D62),
-            Color(0xFFE0001B),
-            Color(0xFF88000E),
-            Color(0xFF380006),
-        ),
-        radius = 95f,
-    )
-    val disabledBrush = Brush.verticalGradient(
-        colors = listOf(Color(0xFF222228), Color(0xFF141418)),
-    )
-    val borderStroke = if (enabled) {
-        BorderStroke(
-            0.75.dp,
-            Brush.verticalGradient(
-                listOf(Color(0xCCFFFFFF), Color(0x60FF4D57), Color(0x20FF4D57)),
-            ),
-        )
-    } else {
-        BorderStroke(0.5.dp, Color(0x1EFFFFFF))
-    }
-
-    Box(
-        modifier = modifier
-            .size(56.dp)
-            .then(
-                if (enabled) {
-                    Modifier.shadow(
-                        elevation = 14.dp,
-                        shape = CircleShape,
-                        spotColor = Color(0x66FF4D57),
-                        ambientColor = Color(0x33000000),
-                    )
-                } else Modifier,
-            )
-            .clip(CircleShape)
-            .background(if (enabled) rubyBrush else disabledBrush, CircleShape)
-            .border(borderStroke, CircleShape)
-            .clickable(
-                enabled = enabled,
-                onClick = onClick,
-                onClickLabel = stringResource(R.string.tabs_remote),
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (enabled) {
-            // 3D Glass spherical highlight arc (top gloss gleam)
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.52f)
-                    .align(Alignment.TopCenter)
-                    .clip(RoundedCornerShape(topStartPercent = 100, topEndPercent = 100))
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(Color(0x55FFFFFF), Color(0x10FFFFFF), Color.Transparent),
-                        ),
-                    ),
-            )
-            // Bottom shadow rim for 3D orb volume and refraction depth
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.40f)
-                    .align(Alignment.BottomCenter)
-                    .clip(RoundedCornerShape(bottomStartPercent = 100, bottomEndPercent = 100))
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(Color.Transparent, Color(0x44000000)),
-                        ),
-                    ),
-            )
-        }
-        Icon(
-            imageVector = TileIcons.Remote,
-            contentDescription = stringResource(R.string.tabs_remote),
-            modifier = Modifier.size(24.dp),
-            tint = if (enabled) Color.White else Color(0x55FFFFFF),
-        )
-    }
-}
 
 /**
  * The list in one line of plain text, with See changes beside it. When apps SickTv turned off

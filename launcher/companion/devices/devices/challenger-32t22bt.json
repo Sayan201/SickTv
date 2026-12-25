@@ -100,14 +100,10 @@
         {
           "pkg": "com.android.browser",
           "note": "Outdated stock browser (AOSP)"
-        }
-      ]
-    },
-    {
-      "title": "Stock launcher (disable only after installing and setting an alternative launcher as Home)",
-      "packages": [
+        },
         {
-          "pkg": "com.cvte.tv.launcher"
+          "pkg": "com.cvte.tv.launcher",
+          "optional": true
         }
       ]
     }
@@ -115,6 +111,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/challenger-32t22bt/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

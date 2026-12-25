@@ -3,9 +3,9 @@
   "id": "xiaomi-tv-a-pro-2026",
   "name": "Xiaomi TV A Pro 75\" 2026",
   "tested": {
-    "os": "Android 14",
+    "os": "Google TV 14",
     "sdk": 34,
-    "build": null
+    "build": "UKN1.240806.017.V816.0.25.3.10.URTMIXM."
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -64,7 +64,7 @@
         },
         {
           "pkg": "com.xiaomi.mitv.updateservice",
-          "note": "firmware updates: re-enable these three to check for one"
+          "note": "firmware updates: re-enable these three to check for one (kept enabled on the 55\" unit)"
         },
         {
           "pkg": "com.mitv.upgrader"
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "title": "Google TV setup wizard: only its RecoveryActivity matters after setup, see the quirk above.",
+      "title": "On the 55\" unit setupwraith owned the saved Wi-Fi network (dumpsys wifi | grep -o 'cname=[^ ]*'): the",
       "packages": [
         {
           "pkg": "com.google.android.tungsten.setupwraith"
@@ -83,10 +83,11 @@
       ]
     },
     {
-      "title": "Personal choice: Chromecast built-in (AirPlay, Miracast and Mi Cast kept)",
+      "title": "reads like a Stremio server fault and is not one. `pm enable --user 0",
       "packages": [
         {
-          "pkg": "com.google.android.apps.mediashell"
+          "pkg": "com.google.android.apps.mediashell",
+          "optional": true
         }
       ]
     },
@@ -117,13 +118,77 @@
       "packages": [
         {
           "pkg": "com.google.android.videos",
-          "note": "Google TV / Play Movies app",
-          "optional": true
+          "optional": true,
+          "note": "Google TV / Play Movies app (disabled on the 55\" unit)"
         },
         {
           "pkg": "com.google.android.apps.tv.dreamx",
-          "note": "Google ambient screensaver (switch to the Clock dream first)",
+          "optional": true,
+          "note": "Google ambient screensaver (switch to the Clock dream first; disabled on the 55\" unit)"
+        },
+        {
+          "pkg": "com.apple.atve.androidtv.appletv",
+          "optional": true,
+          "note": "Apple TV app (preloaded)"
+        },
+        {
+          "pkg": "com.mxtech.videoplayer.television",
+          "optional": true,
+          "note": "MX Player (preloaded)"
+        },
+        {
+          "pkg": "com.android.printspooler",
+          "optional": true,
+          "note": "print service"
+        },
+        {
+          "pkg": "com.google.android.syncadapters.calendar",
           "optional": true
+        },
+        {
+          "pkg": "com.android.tv.feedbackconsent",
+          "optional": true,
+          "note": "feedback consent prompt"
+        },
+        {
+          "pkg": "com.android.healthconnect.controller",
+          "optional": true,
+          "note": "Health Connect"
+        },
+        {
+          "pkg": "com.android.dynsystem",
+          "optional": true,
+          "note": "Dynamic System Updates installer"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "optional": true,
+          "note": "partner setup leftover"
+        },
+        {
+          "pkg": "com.google.android.marvin.talkback",
+          "optional": true,
+          "note": "TalkBack screen reader: keep it if anyone at home uses it"
+        },
+        {
+          "pkg": "com.xiaomo.tv.milegal",
+          "optional": true,
+          "note": "Xiaomi legal pages"
+        },
+        {
+          "pkg": "com.mitv.toolhouse",
+          "optional": true,
+          "note": "Xiaomi tool box"
+        },
+        {
+          "pkg": "com.xiaomi.mitv.manualhelp",
+          "optional": true,
+          "note": "Xiaomi manual / help"
+        },
+        {
+          "pkg": "com.android.dreams.basic",
+          "optional": true,
+          "note": "basic colour screensaver"
         }
       ]
     }
@@ -131,6 +196,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-tv-a-pro-2026/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

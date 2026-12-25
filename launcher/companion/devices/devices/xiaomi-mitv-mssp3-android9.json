@@ -5,7 +5,7 @@
   "tested": {
     "os": "Android TV 9",
     "sdk": 28,
-    "build": null
+    "build": "PI.7524"
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -21,6 +21,9 @@
         },
         {
           "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.google.android.tv.bugreportsender"
         }
       ]
     },
@@ -59,7 +62,8 @@
         },
         {
           "pkg": "com.xiaomi.mitv.updateservice",
-          "note": "firmware updates: re-enable to check for one"
+          "optional": true,
+          "note": "firmware updates: better left enabled (docs/DOS-AND-DONTS.md); uncomment to switch it off"
         }
       ]
     },
@@ -107,6 +111,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/xiaomi-mitv-mssp3-android9/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

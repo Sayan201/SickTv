@@ -110,6 +110,26 @@
       ]
     },
     {
+      "title": "Eighth unit only, one day of use; uncomment the ones you want off",
+      "packages": [
+        {
+          "pkg": "com.tcl.smartlink.core",
+          "optional": true,
+          "note": "TCL's silent app installer"
+        },
+        {
+          "pkg": "com.tcl.android.webview",
+          "optional": true,
+          "note": "spare webview (Google's WebView stays)"
+        },
+        {
+          "pkg": "com.mediatek.support.webview",
+          "optional": true,
+          "note": "spare webview"
+        }
+      ]
+    },
+    {
       "title": "Alexa and AirPlay, off by choice",
       "packages": [
         {
@@ -160,6 +180,21 @@
       ]
     },
     {
+      "title": "Sixth unit only: installed in /data/app, not the firmware, so not on every set; off there by choice",
+      "packages": [
+        {
+          "pkg": "tv.pluto.android",
+          "optional": true,
+          "note": "Pluto TV"
+        },
+        {
+          "pkg": "com.roku.web.trc",
+          "optional": true,
+          "note": "Roku's free streaming app (The Roku Channel)"
+        }
+      ]
+    },
+    {
       "title": "Stock launcher, off once the new launcher is Home",
       "packages": [
         {
@@ -180,6 +215,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-g08-us-google-tv/debloat.txt",
-    "commit": "ddc3b2cdce299a5f30aa2da2437edc40f3cf6f2e"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

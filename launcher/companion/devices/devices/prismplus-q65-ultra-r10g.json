@@ -3,21 +3,18 @@
   "id": "prismplus-q65-ultra-r10g",
   "name": "PRISM+ Q65 Ultra 2026 QLED 4K AI Google TV",
   "tested": {
-    "os": "Android TV 14",
-    "sdk": null,
-    "build": null
+    "os": "Google TV 14",
+    "sdk": 34,
+    "build": "UKR1.251010.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
   "groups": [
     {
-      "title": "Launcher partner customization and Google partner setup",
+      "title": "Launcher partner customization",
       "packages": [
         {
           "pkg": "com.realtek.leanbacklauncher.partnercustomizer"
-        },
-        {
-          "pkg": "com.google.android.partnersetup"
         },
         {
           "pkg": "android.autoinstalls.config.google.gtvpai",
@@ -36,10 +33,6 @@
           "note": "ambient mode screensaver"
         },
         {
-          "pkg": "com.apps.scast",
-          "note": "likely screen mirroring"
-        },
-        {
           "pkg": "com.apps.wifihotspot"
         },
         {
@@ -50,6 +43,46 @@
         },
         {
           "pkg": "com.android.printspooler"
+        },
+        {
+          "pkg": "com.android.tv.feedbackconsent"
+        },
+        {
+          "pkg": "com.google.android.katniss"
+        }
+      ]
+    },
+    {
+      "title": "Realtek system services",
+      "packages": [
+        {
+          "pkg": "com.realtek.connecteddevices"
+        },
+        {
+          "pkg": "com.realtek.connecteddevices.overlay"
+        },
+        {
+          "pkg": "com.realtek.energymode",
+          "note": "disabled on this set with no issue seen"
+        },
+        {
+          "pkg": "com.realtek.rtkvirtualkeyboard",
+          "optional": true,
+          "note": "Realtek on-screen keyboard; off on this set (latin IME kept), left on here: lists never disable a keyboard"
+        }
+      ]
+    },
+    {
+      "title": "Privacy Sandbox and on-device personalization",
+      "packages": [
+        {
+          "pkg": "com.android.adservices.api"
+        },
+        {
+          "pkg": "com.android.federatedcompute.services"
+        },
+        {
+          "pkg": "com.android.ondevicepersonalization.services"
         }
       ]
     },
@@ -85,6 +118,9 @@
           "pkg": "com.apps.mk.gameui"
         },
         {
+          "pkg": "com.apps.mk.sk"
+        },
+        {
           "pkg": "com.apps.puresound"
         },
         {
@@ -93,14 +129,13 @@
         {
           "pkg": "com.wbd.stream",
           "note": "Max, off by choice"
-        }
-      ]
-    },
-    {
-      "title": "Stock home. Disable only after the new launcher is installed and running, or Home lands on a factory test app.",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.apps.tv.launcherx"
+        },
+        {
+          "pkg": "com.google.android.tungsten.setupwraith",
+          "note": "setup wizard; com.realtek.systemservice re-enables it at every boot"
         }
       ]
     }
@@ -108,6 +143,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/prismplus-q65-ultra-r10g/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

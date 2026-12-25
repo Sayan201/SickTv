@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "philips-32e1s5900",
+  "name": "Philips 32E1S5900",
+  "tested": {
+    "os": "Android TV 9",
+    "sdk": 28,
+    "build": "PPR1.180610.011"
+  },
+  "launcher": null,
+  "keep": [],
+  "groups": [
+    {
+      "title": "Telemetry, promotion and BestV background services",
+      "packages": [
+        {
+          "pkg": "com.funshion.publicity",
+          "note": "欢视 promotional content"
+        },
+        {
+          "pkg": "tv.fun.master",
+          "note": "BestV master service"
+        },
+        {
+          "pkg": "tv.fun.ottsecurity",
+          "note": "BestV security module; SYSTEM_ALERT_WINDOW + BOOT_COMPLETED"
+        },
+        {
+          "pkg": "com.tpv.collectmac",
+          "note": "TPV MAC/report service; BootCompleteReceiver + ReportDataService,"
+        }
+      ]
+    },
+    {
+      "title": "Disabling both gives up system OTA, and with it the automatic re-install of the BestV launcher",
+      "packages": [
+        {
+          "pkg": "tv.fun.tvupgrade",
+          "note": "BestV upgrader; can re-install com.bestv.ott"
+        },
+        {
+          "pkg": "com.tpv.xmic.ota",
+          "note": "TPV board OTA; INSTALL_PACKAGES + WRITE_SECURE_SETTINGS"
+        }
+      ]
+    },
+    {
+      "title": "The store and the preloaded grid apps the owner did not want",
+      "packages": [
+        {
+          "pkg": "tv.fun.appstore",
+          "optional": true,
+          "note": "电视应用商店 / app store; INSTALL_PACKAGES + DELETE_PACKAGES"
+        },
+        {
+          "pkg": "tv.fun.children",
+          "optional": true,
+          "note": "儿童乐园 / children's zone"
+        },
+        {
+          "pkg": "com.shafa.market",
+          "optional": true,
+          "note": "沙发管家, a third-party TV app store"
+        }
+      ]
+    },
+    {
+      "title": "Stock launcher - apply this line only after the new launcher is installed and is Home",
+      "packages": [
+        {
+          "pkg": "com.bestv.ott",
+          "note": "百视通 / BestV home"
+        }
+      ]
+    },
+    {
+      "title": "com.tpv.app.recommendation, tv.newtv.loginservice, com.tpv.asc.aiot, org.droidtv.camera.cn,",
+      "packages": [
+        {
+          "pkg": "com.tpv.asc.videocall.cn",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "Present but left alone, not verified by anyone yet:",
+      "packages": [
+        {
+          "pkg": "tv.fun.sdkmanager",
+          "optional": true,
+          "note": "the SDK manager that installed the preloaded content apps"
+        },
+        {
+          "pkg": "com.dfm",
+          "optional": true,
+          "note": "/system/app/DFM, v2.04: claims HOME and asks ACCESS_SUPERUSER,"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/philips-32e1s5900/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

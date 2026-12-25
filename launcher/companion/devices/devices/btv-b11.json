@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "btv-b11",
+  "name": "BTV B11",
+  "tested": {
+    "os": "Android TV 9",
+    "sdk": 28,
+    "build": "PPR1.180610.011.20210527"
+  },
+  "launcher": "com.bb.launcher2",
+  "keep": [],
+  "groups": [
+    {
+      "title": "Telemetry and silent installers",
+      "packages": [
+        {
+          "pkg": "com.android.icore",
+          "note": "not an Android package: obfuscated, in /data/app, INSTALL/DELETE_PACKAGES, location, starts at boot"
+        },
+        {
+          "pkg": "com.factorytools.factorystability",
+          "note": "factory stress tool with INSTALL_PACKAGES (disabled only, never opened)"
+        },
+        {
+          "pkg": "com.google.android.feedback"
+        },
+        {
+          "pkg": "com.google.android.apps.pixelmigrate",
+          "note": "Pixel data migration, meaningless on a box"
+        }
+      ]
+    },
+    {
+      "title": "off on this box by the owner's choice; uncomment to disable",
+      "packages": [
+        {
+          "pkg": "com.bb.ota",
+          "optional": true
+        },
+        {
+          "pkg": "com.bb.otaback",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "title": "off on this box by the owner's choice; uncomment to disable",
+      "packages": [
+        {
+          "pkg": "com.droid.stbbtvapp",
+          "optional": true,
+          "note": "\"VIVO TV\": showed a \"service under maintenance\" screen"
+        }
+      ]
+    },
+    {
+      "title": "Casting (off by the owner's choice; keep them if you cast from a phone)",
+      "packages": [
+        {
+          "pkg": "com.droidlogic.miracast"
+        },
+        {
+          "pkg": "com.droidlogic.mediacenter",
+          "note": "\"Chromecast+\", a DLNA renderer"
+        }
+      ]
+    },
+    {
+      "title": "Services a box has no use for",
+      "packages": [
+        {
+          "pkg": "com.android.dreams.phototable"
+        },
+        {
+          "pkg": "com.android.camera2"
+        },
+        {
+          "pkg": "com.android.smspush"
+        },
+        {
+          "pkg": "com.android.chrome"
+        },
+        {
+          "pkg": "com.android.gallery3d"
+        },
+        {
+          "pkg": "com.android.music"
+        },
+        {
+          "pkg": "com.android.deskclock"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "path": "examples/btv-b11/debloat.txt",
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
+  }
+}

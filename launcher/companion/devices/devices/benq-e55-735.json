@@ -4,8 +4,8 @@
   "name": "BenQ E55-735",
   "tested": {
     "os": "Google TV 14",
-    "sdk": null,
-    "build": null
+    "sdk": 34,
+    "build": "UKNV.260506.001"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -56,12 +56,7 @@
         },
         {
           "pkg": "com.google.android.youtube.tvmusic"
-        }
-      ]
-    },
-    {
-      "title": "Stock home. Disable only after the new launcher is installed and set as home.",
-      "packages": [
+        },
         {
           "pkg": "com.google.android.tungsten.setupwraith",
           "note": "its RecoveryActivity otherwise takes over Home"
@@ -75,6 +70,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/benq-e55-735/debloat.txt",
-    "commit": "575d73f0f30c329aa7ebaea2bc863943fd9bf7f9"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

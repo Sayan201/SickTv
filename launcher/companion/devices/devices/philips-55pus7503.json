@@ -3,9 +3,9 @@
   "id": "philips-55pus7503",
   "name": "Philips 55PUS7503/12",
   "tested": {
-    "os": "Android TV 8.0.0",
+    "os": "Android TV 8.0",
     "sdk": 26,
-    "build": "4718"
+    "build": "build."
   },
   "launcher": "com.google.android.tvlauncher",
   "keep": [],
@@ -52,6 +52,56 @@
         },
         {
           "pkg": "com.google.android.leanbacklauncher.recommendations"
+        },
+        {
+          "pkg": "tv.inscape.tvclient.inscapeacr",
+          "note": "Inscape ACR: identifies what is on screen, HDMI included"
+        },
+        {
+          "pkg": "org.droidtv.candeebug",
+          "note": "\"DAC\" analytics (runs together with org.droidtv.gel)"
+        },
+        {
+          "pkg": "org.droidtv.gel",
+          "note": "\"GEL\" analytics"
+        },
+        {
+          "pkg": "org.droidtv.tv.frameworklogger",
+          "note": "Framework and reboot logging"
+        },
+        {
+          "pkg": "com.google.android.partnersetup",
+          "note": "Google Partner Setup: RLZ attribution pings"
+        }
+      ]
+    },
+    {
+      "title": "The 55OLED903/12 owner uncommented the first three (stickers, Twitter sharing, NetTV gallery)",
+      "packages": [
+        {
+          "pkg": "org.droidtv.sticker",
+          "optional": true,
+          "note": "Philips store-demo stickers"
+        },
+        {
+          "pkg": "org.droidtv.twittershare",
+          "optional": true,
+          "note": "Philips Twitter sharing"
+        },
+        {
+          "pkg": "org.droidtv.nettv.market",
+          "optional": true,
+          "note": "Philips NetTV app gallery; Play Store kept"
+        },
+        {
+          "pkg": "com.amazon.amazonvideo.livingroom",
+          "optional": true,
+          "note": "Prime Video; owner choice, keep if used"
+        },
+        {
+          "pkg": "org.droidtv.amazonalexa",
+          "optional": true,
+          "note": "Alexa; owner choice, Google Assistant kept"
         }
       ]
     }
@@ -59,6 +109,6 @@
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/philips-55pus7503/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }

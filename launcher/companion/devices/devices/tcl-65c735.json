@@ -5,7 +5,7 @@
   "tested": {
     "os": "Google TV 11",
     "sdk": 30,
-    "build": null
+    "build": "AR2101"
   },
   "launcher": "com.google.android.apps.tv.launcherx",
   "keep": [],
@@ -15,8 +15,13 @@
       "packages": [
         {
           "pkg": "com.tcl.ttvs",
-          "note": "TCL BI/awareness/identifier services"
-        },
+          "note": "TCL BI/awareness/identifier services; on AR2101 the system"
+        }
+      ]
+    },
+    {
+      "title": "updater lives here too: disabling it stops OTA updates",
+      "packages": [
         {
           "pkg": "com.tcl.guard",
           "note": "TGuard: device-use tracking, \"health info\", memory cleaner"
@@ -28,6 +33,11 @@
         {
           "pkg": "com.google.android.partnersetup",
           "note": "partner-app attribution"
+        },
+        {
+          "pkg": "com.tcl.logkit",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745, 55C735: TCL diagnostics/log collector"
         }
       ]
     },
@@ -61,6 +71,21 @@
         {
           "pkg": "com.tcl.esticker",
           "note": "retail demo stickers"
+        },
+        {
+          "pkg": "com.tcl.channelplus",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745, 55C735: TCL's free ad-supported channels"
+        },
+        {
+          "pkg": "com.tcl.useragreement",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745, 55C735: agreement screen shown once during setup"
+        },
+        {
+          "pkg": "android.autoinstalls.config.google.gtvpai",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745, 55C735: partner app auto-installer"
         }
       ]
     },
@@ -69,8 +94,8 @@
       "packages": [
         {
           "pkg": "au.com.stan.and",
-          "note": "Stan (AU): disabled by the firmware on arrival, shell may not touch it",
-          "optional": true
+          "optional": true,
+          "note": "Stan (AU): disabled by the firmware on arrival, shell may not touch it"
         },
         {
           "pkg": "tv.wuaki.apptv",
@@ -112,6 +137,26 @@
         },
         {
           "pkg": "com.google.android.onetimeinitializer"
+        },
+        {
+          "pkg": "com.tcl.ocean.instructions",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745, 55C735: e-manual"
+        },
+        {
+          "pkg": "com.tcl.browser",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745, 55C735: TCL browser"
+        },
+        {
+          "pkg": "com.tcl.android.webview",
+          "optional": true,
+          "note": "55C728, 65C745: TCL's WebView (the active one is com.google.android.webview)"
+        },
+        {
+          "pkg": "com.tcl.t_solo",
+          "optional": true,
+          "note": "55C728, 65C745: Bluetooth \"listen alone\""
         }
       ]
     },
@@ -141,6 +186,11 @@
         {
           "pkg": "com.mediatek.AirplayAPK",
           "note": "AirPlay"
+        },
+        {
+          "pkg": "com.tcl.miracast",
+          "optional": true,
+          "note": "55C728, 65C935, 65C745: Miracast mirroring, off by choice"
         }
       ]
     },
@@ -152,11 +202,21 @@
           "note": "first-run wizard; its RecoveryActivity claims HOME. Re-enable"
         }
       ]
+    },
+    {
+      "title": "tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.ClockDream'",
+      "packages": [
+        {
+          "pkg": "com.google.android.apps.tv.dreamx",
+          "optional": true,
+          "note": "55C728, 65C745: Google TV ambient mode screensaver and smart-home panel"
+        }
+      ]
     }
   ],
   "source": {
     "repo": "Gathin23/cleanyourtv",
     "path": "examples/tcl-65c735/debloat.txt",
-    "commit": "0c5ffc72be60f67fca2682528d59313632dcff27"
+    "commit": "d91ee8b08864e39164218bc880ddebe323ac41c1"
   }
 }
