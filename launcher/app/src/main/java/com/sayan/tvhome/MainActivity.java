@@ -608,6 +608,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         View btnSettings = findViewById(R.id.btnSettings);
         settingsDot = findViewById(R.id.settingsDot);
         btnInputs.setOnClickListener(v -> showInputs());
+        if (stats != null) {
+            stats.setOnClickListener(v -> clearCachesFromStatsTile());
+            stats.setOnLongClickListener(v -> {
+                openStorageSettings();
+                return true;
+            });
+            stats.setOnFocusChangeListener((view, focused) -> {
+                applyStatsTint(focused);
+                if (advancedEffects) {
+                    view.animate().scaleX(focused ? 1.04f : 1f).scaleY(focused ? 1.04f : 1f)
+                            .setDuration(160).start();
+                }
+            });
+        }
         btnWifi.setOnClickListener(v -> onWifiPillClicked());
         btnWifi.setOnLongClickListener(v -> {
             open(systemIntent(Settings.ACTION_WIFI_SETTINGS));
@@ -635,12 +649,22 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 focusTile(lastFocused % COLUMNS);
                 return true;
             }
-            int firstButton = btnInputs.getVisibility() == View.VISIBLE ? R.id.btnInputs : R.id.btnWifi;
+            int firstButton = stats != null && stats.getVisibility() == View.VISIBLE
+                    ? R.id.stats
+                    : (btnInputs.getVisibility() == View.VISIBLE ? R.id.btnInputs : R.id.btnWifi);
             int leftButton = rtlMenuBar ? R.id.btnSettings : firstButton;
             int rightButton = rtlMenuBar ? firstButton : R.id.btnSettings;
-            if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) return v.getId() == leftButton;
+            if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
+                if (v.getId() == R.id.stats && !rtlMenuBar
+                        && weatherPill != null && weatherPill.getVisibility() == View.VISIBLE) {
+                    weatherPill.requestFocus();
+                    return true;
+                }
+                return v.getId() == leftButton;
+            }
             return keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && v.getId() == rightButton;
         };
+        if (stats != null) stats.setOnKeyListener(pillKeys);
         btnInputs.setOnKeyListener(pillKeys);
         btnWifi.setOnKeyListener(pillKeys);
         btnSettings.setOnKeyListener(pillKeys);
@@ -888,18 +912,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // Stats pill
         if (stats != null) {
             stats.setBackgroundResource(isBright ? R.drawable.pill_bg_dark : R.drawable.pill_bg);
-            if (statsCpu != null) statsCpu.setTextColor(isBright ? 0xE61A1A1A : 0xD9FFFFFF);
-            if (statsMemory != null) statsMemory.setTextColor(isBright ? 0xE61A1A1A : 0xD9FFFFFF);
-            if (stats instanceof ViewGroup) {
-                ViewGroup vg = (ViewGroup) stats;
-                int iconColor = isBright ? 0xE61A1A1A : 0xD9FFFFFF;
-                for (int i = 0; i < vg.getChildCount(); i++) {
-                    View child = vg.getChildAt(i);
-                    if (child instanceof ImageView) {
-                        ((ImageView) child).setImageTintList(ColorStateList.valueOf(iconColor));
-                    }
-                }
-            }
+            applyStatsTint(stats.hasFocus());
         }
 
         // Top Buttons (Inputs, Wi-Fi, Reorder, Settings)
@@ -1886,6 +1899,216 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private HandlerThread statsThread;
     /** The current run's handler; a run whose handler is no longer this one stops (volatile: read off-thread). */
     private volatile Handler statsBg;
+    private volatile boolean cacheClearRunning;
+
+    private void applyStatsTint(boolean focused) {
+        if (stats == null) return;
+        int color = isBrightWallpaperTheme
+                ? (focused ? 0xFFFFFFFF : 0xE61A1A1A)
+                : (focused ? 0xFF111111 : 0xD9FFFFFF);
+        if (statsCpu != null) statsCpu.setTextColor(color);
+        if (statsMemory != null) statsMemory.setTextColor(color);
+        if (stats instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) stats;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                View child = vg.getChildAt(i);
+                if (child instanceof ImageView) {
+                    ((ImageView) child).setImageTintList(ColorStateList.valueOf(color));
+                }
+            }
+        }
+    }
+
+    private void refreshStatsNow() {
+        Handler bg = statsBg;
+        if (bg == null || !showStats) return;
+        bg.post(() -> {
+            if (statsBg != bg) return;
+            int[] readings = readStatsValues();
+            handler.post(() -> {
+                if (showStats && stats != null && statsBg == bg) {
+                    updateStatsViews(readings);
+                }
+            });
+        });
+    }
+
+    private void updateStatsViews(int[] readings) {
+        if (stats == null || statsCpu == null || statsMemory == null) return;
+        statsCpu.setText(statsValue(readings[0]));
+        statsMemory.setText(statsValue(readings[1]));
+        String cpuDescription = readings[0] >= 0
+                ? getString(R.string.stats_cpu_accessibility, readings[0])
+                : getString(R.string.stats_cpu_unavailable);
+        String memoryDescription = readings[1] >= 0
+                ? getString(R.string.stats_memory_accessibility, readings[1])
+                : getString(R.string.stats_memory_unavailable);
+        stats.setContentDescription(cpuDescription + ", " + memoryDescription
+                + ". " + getString(R.string.cache_clear_action_hint));
+    }
+
+    private void openStorageSettings() {
+        Intent storage = new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS);
+        if (storage.resolveActivity(getPackageManager()) != null) {
+            open(storage);
+        } else {
+            open(systemIntent(Settings.ACTION_SETTINGS));
+        }
+    }
+
+    /**
+     * Hybrid cache clear on the CPU/MEM tile: attempts {@code pm trim-caches 999G} over local
+     * loopback ADB ({@code 127.0.0.1:5555}), clears the launcher's own cache, and asks Android to
+     * reclaim idle background processes. If ADB is unavailable or declined, falls back cleanly.
+     */
+    private void clearCachesFromStatsTile() {
+        if (cacheClearRunning) return;
+        cacheClearRunning = true;
+        if (stats != null) stats.setAlpha(0.6f);
+
+        new Thread(() -> {
+            boolean adbCleared = false;
+            long cacheFreedKb = -1L;
+            long ramBefore = availableMemoryBytes();
+
+            try {
+                java.security.KeyPair keys = LocalAdbClient.loadOrCreateKeyPair(getFilesDir());
+                try (LocalAdbClient adb = LocalAdbClient.connect(
+                        LocalAdbClient.DEFAULT_HOST,
+                        LocalAdbClient.DEFAULT_PORT,
+                        LocalAdbClient.DEFAULT_CONNECT_TIMEOUT_MS,
+                        LocalAdbClient.DEFAULT_AUTH_TIMEOUT_MS,
+                        keys,
+                        () -> handler.post(() -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                Toast.makeText(MainActivity.this,
+                                        R.string.cache_clear_adb_prompt, Toast.LENGTH_LONG).show();
+                            }
+                        }))) {
+                    long beforeFreeKb = LocalAdbClient.parseDataFreeKb(adb.shell("df -k /data"));
+                    String trimOutput = adb.shell("pm trim-caches 999G 2>&1");
+                    if (!LocalAdbClient.isTrimError(trimOutput)) {
+                        long afterFreeKb = LocalAdbClient.parseDataFreeKb(adb.shell("df -k /data"));
+                        adbCleared = true;
+                        if (beforeFreeKb >= 0 && afterFreeKb >= 0) {
+                            cacheFreedKb = Math.max(0L, afterFreeKb - beforeFreeKb);
+                        }
+                    }
+                }
+            } catch (IOException | RuntimeException ignored) {
+                // Local ADB closed, unauthorized, or refused: fall back to launcher cache + RAM reclaim.
+            }
+
+            clearCacheDir(getCacheDir(), "launcher_update.apk");
+            clearCacheDir(getExternalCacheDir(), null);
+            killBackgroundApps();
+            try {
+                Thread.sleep(250);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            long ramAfter = availableMemoryBytes();
+            long ramFreedBytes = (ramBefore >= 0 && ramAfter >= 0)
+                    ? Math.max(0L, ramAfter - ramBefore)
+                    : 0L;
+
+            final boolean finalAdbCleared = adbCleared;
+            final long finalCacheFreedKb = cacheFreedKb;
+            final long finalRamFreedBytes = ramFreedBytes;
+            handler.post(() -> {
+                if (stats != null) stats.setAlpha(1f);
+                cacheClearRunning = false;
+                refreshStatsNow();
+                if (isFinishing() || isDestroyed()) return;
+
+                String message;
+                if (finalAdbCleared) {
+                    if (finalCacheFreedKb > 0 && finalRamFreedBytes >= 1024L * 1024L) {
+                        message = getString(R.string.cache_cleared_freed_with_ram,
+                                formatStorageBytes(finalCacheFreedKb * 1024L),
+                                formatStorageBytes(finalRamFreedBytes));
+                    } else if (finalCacheFreedKb > 0) {
+                        message = getString(R.string.cache_cleared_freed,
+                                formatStorageBytes(finalCacheFreedKb * 1024L));
+                    } else {
+                        message = getString(R.string.cache_cleared_all);
+                    }
+                } else if (finalRamFreedBytes >= 1024L * 1024L) {
+                    message = getString(R.string.cache_cleared_fallback_ram,
+                            formatStorageBytes(finalRamFreedBytes));
+                } else {
+                    message = getString(R.string.cache_cleared_fallback_own);
+                }
+                Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
+            });
+        }, "cache-clear").start();
+    }
+
+    private long availableMemoryBytes() {
+        try {
+            android.app.ActivityManager manager =
+                    (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            if (manager == null) return -1L;
+            android.app.ActivityManager.MemoryInfo info = new android.app.ActivityManager.MemoryInfo();
+            manager.getMemoryInfo(info);
+            return info.availMem;
+        } catch (Exception ignored) {
+            return -1L;
+        }
+    }
+
+    private void killBackgroundApps() {
+        try {
+            android.app.ActivityManager manager =
+                    (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            if (manager == null) return;
+            String self = getPackageName();
+            List<ApplicationInfo> apps = getPackageManager().getInstalledApplications(0);
+            for (ApplicationInfo info : apps) {
+                if (info == null || info.packageName == null) continue;
+                if (info.packageName.equals(self) || info.packageName.equals("android")) continue;
+                if ((info.flags & ApplicationInfo.FLAG_PERSISTENT) != 0) continue;
+                try {
+                    manager.killBackgroundProcesses(info.packageName);
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void clearCacheDir(File dir, String preserveName) {
+        if (dir == null || !dir.isDirectory()) return;
+        File[] children = dir.listFiles();
+        if (children == null) return;
+        for (File child : children) {
+            if (preserveName != null && preserveName.equals(child.getName())) continue;
+            deleteRecursively(child);
+        }
+    }
+
+    private static void deleteRecursively(File target) {
+        if (target == null) return;
+        if (target.isDirectory()) {
+            File[] children = target.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    deleteRecursively(child);
+                }
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        target.delete();
+    }
+
+    private static String formatStorageBytes(long bytes) {
+        if (bytes >= 1024L * 1024 * 1024) {
+            double gb = bytes / (1024.0 * 1024 * 1024);
+            return String.format(Locale.US, gb >= 10 ? "%.0f GB" : "%.1f GB", gb);
+        }
+        long mb = Math.max(1L, Math.round(bytes / (1024.0 * 1024)));
+        return mb + " MB";
+    }
 
     private void startStats() {
         if (statsThread != null) return;
@@ -1906,15 +2129,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 int[] readings = readStatsValues();
                 handler.post(() -> {
                     if (showStats && stats != null && statsBg == bg) {
-                        statsCpu.setText(statsValue(readings[0]));
-                        statsMemory.setText(statsValue(readings[1]));
-                        String cpuDescription = readings[0] >= 0
-                                ? getString(R.string.stats_cpu_accessibility, readings[0])
-                                : getString(R.string.stats_cpu_unavailable);
-                        String memoryDescription = readings[1] >= 0
-                                ? getString(R.string.stats_memory_accessibility, readings[1])
-                                : getString(R.string.stats_memory_unavailable);
-                        stats.setContentDescription(cpuDescription + ", " + memoryDescription);
+                        updateStatsViews(readings);
                     }
                 });
                 if (statsBg == bg) bg.postDelayed(this, STATS_MS);

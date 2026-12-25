@@ -117,4 +117,11 @@
     <string name="screensaver_idle_state">שומר מסך פעיל: %1$s</string>
     <string name="available_networks">רשתות זמינות</string>
     <string name="no_networks_found">לא נמצאו רשתות נוספות</string>
+    <string name="cache_clear_adb_prompt">אשר ניפוי באגים ב-USB בטלוויזיה כדי לנקות את כל המטמון</string>
+    <string name="cache_cleared_freed">נוקו %1$s מטמון</string>
+    <string name="cache_cleared_all">כל מטמון האפליקציות נוקה</string>
+    <string name="cache_cleared_freed_with_ram">נוקו %1$s מטמון · פונו %2$s RAM</string>
+    <string name="cache_cleared_fallback_ram">פונו %1$s RAM · הפעל ADB 5555 לכל המטמון</string>
+    <string name="cache_cleared_fallback_own">מטמון המסך נוקה · הפעל ADB 5555 לכל המטמון</string>
+    <string name="cache_clear_action_hint">לחץ לניקוי מטמון, לחץ ארוך לאחסון</string>
 </resources>

@@ -387,7 +387,9 @@
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:background="@drawable/pill_bg"
-                    android:focusable="false"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:nextFocusDown="@+id/grid"
                     android:importantForAccessibility="yes"
                     android:visibility="gone">
 
